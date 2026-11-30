@@ -83,6 +83,10 @@ public class EffectScript : MonoBehaviour {
                     JustSound.pitch = Random.Range(0.75f, 1f);
                 }
                 break;
+            case "Boomwhacker0": case "Boomwhacker1": case "Boomwhacker2": case "Boomwhacker3": case "Boomwhacker4": case "Boomwhacker5": case "Boomwhacker6":
+                JustSoundsClip = EffectName;
+                Lifetime = 2f;
+                break;
             case "BullethitGrass":
 
                 BullethitGrass.SetActive(true);

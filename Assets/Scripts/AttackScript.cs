@@ -54,6 +54,7 @@ public class AttackScript : MonoBehaviour {
     public float MeleeDurability = 0f;
     public int WchichItemWasHeld = 0;
     public float SpecialGunSpread = -1f;
+    public int BoomwhackerScale = 0;
     Vector3 HittedPositon;
     public bool GunFire = true;
     public bool CanHurtSelf = false;
@@ -609,6 +610,46 @@ public class AttackScript : MonoBehaviour {
                 AttackMechanic = "HitScan";
                 AttackType = "Melee";
                 break;
+            case "Baton":
+                AttackMobDamage = Random.Range(10f, 20f);
+                AttackPushForce = new float[] { 6f, 0f };
+                AttackPropertyDamage = Random.Range(2f, 5f);
+                AttackDistance = 2f;
+                AttackMechanic = "HitScan";
+                AttackType = "Melee";
+                break;
+            case "Boomwhacker":
+                AttackMobDamage = Random.Range(2f, 5f);
+                AttackPushForce = new float[] { 1f, 0f };
+                AttackPropertyDamage = Random.Range(2f, 5f);
+                AttackDistance = 2f;
+                AttackMechanic = "HitScan";
+                AttackType = "Melee";
+                break;
+            case "BoxingGloves":
+                AttackMobDamage = Random.Range(5f, 15f);
+                AttackPushForce = new float[] { 6f, 0f };
+                AttackPropertyDamage = Random.Range(2f, 5f);
+                AttackDistance = 2f;
+                AttackMechanic = "HitScan";
+                AttackType = "Melee";
+                break;
+            case "Bouquet":
+                AttackMobDamage = 0f;
+                AttackPushForce = new float[] { 1f, 0f };
+                AttackPropertyDamage = 0f;
+                AttackDistance = 2f;
+                AttackMechanic = "HitScan";
+                AttackType = "Melee";
+                break;
+            case "Prod":
+                AttackMobDamage = Random.Range(1f, 2f);
+                AttackPushForce = new float[] { 0f, 0f };
+                AttackPropertyDamage = 0f;
+                AttackDistance = 2f;
+                AttackMechanic = "HitScan";
+                AttackType = "Electricity";
+                break;
             default:
                 Destroy(this.gameObject);
                 break;
@@ -638,7 +679,7 @@ public class AttackScript : MonoBehaviour {
         // Gunfires
         string[] GunfiresoundSettings = {""};
         switch(GunName){
-            case "Flashlight": case "Knife": case  "Bayonet": case  "Crowbar": case  "FireAxe": case  "Machete": case  "BaseballBat": case "SapphireSpear": case "Katana": case "Spear": case "FryingPan": case "Sledgehammer": case "Plunger": case "Shovel": case "StoneAxe": case "Fokos": case "Sword": case "Pickaxe": case "Torch":
+            case "Flashlight": case "Knife": case  "Bayonet": case  "Crowbar": case  "FireAxe": case  "Machete": case  "BaseballBat": case "SapphireSpear": case "Katana": case "Spear": case "FryingPan": case "Sledgehammer": case "Plunger": case "Shovel": case "StoneAxe": case "Fokos": case "Sword": case "Pickaxe": case "Torch": case "Baton": case "Boomwhacker": case "BoxingGloves": case "Bouquet":
                 string[] Swings = {"Swing1", "Swing2", "Swing3"};
                 GunfiresoundSettings = new string[]{ Swings[(int)Random.Range(0f, 2.9f)], "100", "Invisible" };
                 break;
@@ -679,6 +720,9 @@ public class AttackScript : MonoBehaviour {
                     LightningBolt.transform.Rotate(new Vector3(0f, 0f, Random.Range(0f, 360f)));
                     LightningBolt.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, Random.Range(0f, 1f));
                 }
+                break;
+            case "Prod":
+                GunfiresoundSettings = new string[]{ "LightningBolt", "100", "Invisible" };
                 break;
             case "FlameThrower":
             GameObject Gunfire8 = Instantiate(EffectPrefab) as GameObject;
@@ -756,6 +800,8 @@ public class AttackScript : MonoBehaviour {
                 if(GunfiresoundSettings[2] == "Invisible"){
                     this.transform.position += this.transform.forward / 10f;
                     if(Lifetime[1] < GetGunFireClip.length) Lifetime[1] = GetGunFireClip.length;
+
+                    // In case of an error, go check RoundScript Attack() function
                     GunFireObj.clip = GetGunFireClip;
                     GunFireObj.maxDistance = float.Parse(GunfiresoundSettings[1]);
                     GunFireObj.Play();
@@ -1064,32 +1110,41 @@ public class AttackScript : MonoBehaviour {
                 }
             } else if (ObjectHit.transform.root != null && ObjectHit.transform.root.tag == "Mob") {
                 int Ach_Knife = 0;
-                if (ObjectHit.transform.root.GetComponent<MobScript>() != null && ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[0] > 0f) {
-                    if((GunName == "Knife" || GunName == "Bayonet") && ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[0] == ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[1]) Ach_Knife = 1;
+                if (ObjectHit.transform.root.TryGetComponent<MobScript>(out MobScript MS) && MS.MobHealth[0] > 0f) {
+                    if((GunName == "Knife" || GunName == "Bayonet") && MS.MobHealth[0] == MS.MobHealth[1]) Ach_Knife = 1;
                     float DamageMultip = 1f;
                     if (ObjectHit.name == "HEAD") {
                         DamageMultip = 2f;
                     } else if (ObjectHit.name != "TORSO") {
                         DamageMultip = 0.5f;
                     }
-                    if (ObjectHit.transform.root.GetComponent<MobScript>().Angered <= 0f && ObjectHit.transform.root.GetComponent<MobScript>().Curious <= 0f && ObjectHit.transform.root.GetComponent<MobScript>().Panic <= 0f) {
+                    if (MS.Angered <= 0f && MS.Curious <= 0f && MS.Panic <= 0f) {
                         if (AttackType == "Gun" || AttackType == "Melee") {
                             DamageMultip *= 2f;
                         }
                     }
-                    ObjectHit.transform.root.GetComponent<MobScript>().Hurt(AttackMobDamage * DamageMultip, Attacker, true, HittedPositon, AttackType, ObjectHit);
-                    ObjectHit.transform.root.GetComponent<MobScript>().PushbackForce = new Vector3(this.transform.forward.x * AttackPushForce[0], AttackPushForce[1], this.transform.forward.z * AttackPushForce[0]);
-                    ObjectHit.transform.root.GetComponent<MobScript>().ReturnPushBack = 1f;
-                    if(Ach_Knife == 1 && ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[0] <= 0f) GS.PS.AchProg("Ach_Shanked", "0");
+
+                    MS.Hurt(AttackMobDamage * DamageMultip, Attacker, true, HittedPositon, AttackType, ObjectHit);
+                    MS.PushbackForce = new Vector3(this.transform.forward.x * AttackPushForce[0], AttackPushForce[1], this.transform.forward.z * AttackPushForce[0]);
+                    MS.ReturnPushBack = 1f;
+                    
+                    if(Ach_Knife == 1 && MS.MobHealth[0] <= 0f) 
+                        GS.PS.AchProg("Ach_Shanked", "0");
+                    
                     int Chance = Random.Range(0, 100);
                     if (GunName == "FlameThrower") {
-                        ObjectHit.transform.root.GetComponent<MobScript>().Fire = Mathf.Clamp(ObjectHit.transform.root.GetComponent<MobScript>().Fire + 5f, 15f, 100f);
+                        MS.Fire = Mathf.Clamp(MS.Fire + 5f, 15f, 100f);
                     } else if (GunName == "Torch") {
-                        ObjectHit.transform.root.GetComponent<MobScript>().Fire = Mathf.Clamp(ObjectHit.transform.root.GetComponent<MobScript>().Fire + Mathf.Max(Random.Range(-1, 4) * 5, 0f), 15f, 100f);
+                        MS.Fire = Mathf.Clamp(MS.Fire + Mathf.Max(Random.Range(-1, 4) * 5, 0f), 15f, 100f);
                     } else if (GunName == "FireExtinguisher") {
-                        ObjectHit.transform.root.GetComponent<MobScript>().Fire = Mathf.Clamp(ObjectHit.transform.root.GetComponent<MobScript>().Fire - 5f, 0f, 100f);
+                        MS.Fire = Mathf.Clamp(MS.Fire - 5f, 0f, 100f);
                     } else if (GunName == "FryingPan" && Chance < 25) {
-                        ObjectHit.transform.root.GetComponent<MobScript>().React("Blinded", 2f, this.transform.position);
+                        MS.React("Shocked", 2f, this.transform.position);
+                    } else if (GunName == "Bouquet" && Chance < 25) {
+                        Attacker.GetComponent<PlayerScript>().InvGet(WchichItemWasHeld, 1);
+                        MS.React("Bouquet", 4f, this.transform.position);
+                    } else if (GunName == "Prod") {
+                        MS.React("Shocked", 4f, this.transform.position);
                     }
                 }
             } else if (ObjectHit.layer == 11 && ObjectHit.transform.parent && ObjectHit.transform.parent.TryGetComponent<InteractableScript>(out InteractableScript IS)) {
@@ -1119,9 +1174,13 @@ public class AttackScript : MonoBehaviour {
                 LightningBolt.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, Random.Range(0f, 1f));
             }
 
-            if (GunName == "FryingPan") {
+            if (GunName == "FryingPan" || GunName == "Boomwhacker") {
                 GameObject BulletHit = Instantiate(EffectPrefab) as GameObject;
-                BulletHit.GetComponent<EffectScript>().EffectName = "FryingPan";
+
+                BulletHit.GetComponent<EffectScript>().EffectName = GunName;
+                if (GunName == "Boomwhacker")
+                    BulletHit.GetComponent<EffectScript>().EffectName += BoomwhackerScale;
+
                 BulletHit.transform.position = PointHit;
                 BulletHit.transform.LookAt(this.transform.position - this.transform.forward * 1f);
             }

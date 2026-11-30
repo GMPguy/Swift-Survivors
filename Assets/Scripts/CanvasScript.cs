@@ -461,6 +461,8 @@ public class CanvasScript : MonoBehaviour {
                                         Inventory.transform.GetChild(InventoryCheck).transform.GetChild(0).GetComponent<Image>().color = Color.HSVToRGB(ItemHeld.GetFloat(JType.Item_Color) / 10f, 1f, 1f);
                                     } else if (ItemHeld.GetInt(JType.ID) == 187) {
                                         Inventory.transform.GetChild(InventoryCheck).transform.GetChild(0).GetComponent<Image>().color = PlantScript.GetBerryColor(ItemHeld.GetFloat(JType.VariableA));
+                                    } else if (ItemHeld.GetInt(JType.ID) == 191) {
+                                        Inventory.transform.GetChild(InventoryCheck).transform.GetChild(0).GetComponent<Image>().color = ItemScript.GetBoomwhackerColor(ItemHeld.GetInt(JType.Item_Color));
                                     } else {
                                         Inventory.transform.GetChild(InventoryCheck).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
                                     }
@@ -1385,13 +1387,13 @@ public class CanvasScript : MonoBehaviour {
         int id = ItemInfos.GetInt(JType.ID);
         switch(id){
             case 0: Infos = new string[]{}; break;
-            case  14: case  15: case  16: case  27: case  28: case  993: case 88: case 95: case 96: case 115: case 132: case 134: case 136: case 138: case 152: case 153: case 154: case 155: case 156:
+            case 14: case 15: case 16: case 27: case 28: case 993: case 88: case 95: case 96: case 115: case 132: case 134: case 136: case 138: case 152: case 153: case 154: case 155: case 156: case 189: case 191: case 192: case 193:
                 // Mele weapons
                 Infos = new string[]{
                     GS.ItemCache[id].getName(),
                     GS.SetString("Durability: ", "Wytrzymałość: ") + (int)ItemInfos.GetFloat(JType.VariableA) + "%"};
                 break;
-            case 2: case 68: case 100: case 127: case 128: case 130: case 177: case 997:
+            case 2: case 68: case 100: case 127: case 128: case 130: case 177: case 997: case 190:
                 // Power stuff
                 Infos = new string[]{
                     GS.ItemCache[id].getName(),
@@ -1604,6 +1606,7 @@ public class CanvasScript : MonoBehaviour {
                     JClass ItemHeld = MainPlayer.Inventory[MainPlayer.CurrentItemHeld];
                     if (ItemHeld.GetInt(JType.ID) > 0) {
                         if (ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().sprite.name.Substring(1) != ItemHeld.GetInt(JType.ID).ToString() || ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().color.a <= 0f) {
+                            // Actual sprites
                             foreach (Sprite GetSprite in ItemIcons) {
                                 if (GetSprite.name.Substring(1) == ItemHeld.GetInt(JType.ID).ToString()) {
                                     ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().sprite = GetSprite;
@@ -1611,11 +1614,15 @@ public class CanvasScript : MonoBehaviour {
                                         ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().color = Color.HSVToRGB(ItemHeld.GetFloat(JType.Item_Color) / 10f, 1f, 1f);
                                     } else if (ItemHeld.GetInt(JType.ID) == 187) {
                                         ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().color = PlantScript.GetBerryColor(ItemHeld.GetFloat(JType.VariableA));
+                                    } else if (ItemHeld.GetInt(JType.ID) == 191) {
+                                        ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().color = ItemScript.GetBoomwhackerColor(ItemHeld.GetInt(JType.Item_Color));
                                     } else {
                                         ITItemHeldInfo.transform.GetChild(0).transform.GetChild(0).GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f);
                                     }
                                 }
                             }
+
+                            // Sbu sprites for certain colored item sprites
                             if (ItemHeld.GetInt(JType.ID) == 11 || ItemHeld.GetInt(JType.ID) == 12 || ItemHeld.GetInt(JType.ID) == 13 || ItemHeld.GetInt(JType.ID) == 187) {
                                 foreach (Sprite GetSubSprite in SubItemIcons) {
                                     if (GetSubSprite.name.Substring(2) == ItemHeld.GetInt(JType.ID).ToString()) {

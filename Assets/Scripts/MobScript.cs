@@ -31,6 +31,7 @@ public class MobScript : MonoBehaviour {
     public float Blinded = 0f;
     public bool Plunged = false;
     public GameObject[] Plungers;
+    public int FrenStatus = 0; // No fren, maybe fren, fren
     // Buffs
     // Main Variables
 
@@ -65,6 +66,7 @@ public class MobScript : MonoBehaviour {
     public string WhichSubModels;
     public GameObject Humanoid;
     public GameObject[] HumanoidBodyParts;
+    public Transform HumanoidTool;
     // Mob Models
     public GameObject CurrentWaypoint;
     // References
@@ -297,6 +299,7 @@ public class MobScript : MonoBehaviour {
                 SelectedMobModel = Humanoid;
                 MobAudio = "Bandit";
                 MobColor = new Color32(255, 0, 0, 255);
+                FrenStatus = 1;
                 break;
             case 3:
                 // Survivor
@@ -393,6 +396,7 @@ public class MobScript : MonoBehaviour {
                 SelectedMobModel = Humanoid;
                 MobAudio = "";
                 MobColor = new Color32(0, 175, 0, 255);
+                FrenStatus = 1;
                 break;
             case 4:
                 // Fast Mutant
@@ -766,10 +770,8 @@ public class MobScript : MonoBehaviour {
                                 }
                             }
                         } else if (FoundBodyPart.name == "Tools" && ItemHeld != null && ItemHeld.GetInt(JType.ID) > 0) {
-                            Transform newItem = RS.GetItemModel(ItemHeld.GetInt(JType.ID).ToString(), ItemHeld).transform;
-                            newItem.SetParent(FoundBodyPart);
-                            newItem.localPosition = Vector3.zero;
-                            newItem.localEulerAngles = newItem.eulerAngles;
+                            HumanoidTool = FoundBodyPart;
+                            ChangeMobTool(ItemHeld.GetInt(JType.ID).ToString(), ItemHeld);
                         } else if (FoundBodyPart.GetComponent<MeshRenderer>() != null) {
                             if (phantomMaterial) {
                                 Material[] mats = FoundBodyPart.GetComponent<MeshRenderer>().materials;
@@ -857,15 +859,23 @@ public class MobScript : MonoBehaviour {
         if (CantDoAnything > 0f) {
             CantDoAnything -= deltaTime;
         }
+
         if (Panic > 0f) {
             Panic -= deltaTime;
         }
+        
         if (Angered > 0f) {
-            Angered -= deltaTime;
+            if (FrenStatus == 2) {
+                Panic = Angered;
+                Angered = 0;
+            } else
+                Angered -= deltaTime;
         }
+
         if (Curious > 0f) {
             Curious -= deltaTime;
         }
+
         if (Fire > 0f || (TypeOfMob == 11f && State == 0)) {
             if (TypeOfMob != 11f) {
                 Hurt(deltaTime * 2f, null, false, Vector3.zero, "Fire");
@@ -1152,7 +1162,7 @@ public class MobScript : MonoBehaviour {
                             React("Panic", 15f, Aggresor.transform.position - EyeSight.transform.forward * 50f + new Vector3(Random.Range(-12f, 12f), 0f, Random.Range(-12f, 12f)));
                             if(TypeOfMob == 2 && AttackType == "Melee" && AnimationSet == "HumanoidGun" && Aggresor && Aggresor.tag == "Player") GS.PS.AchProg("Ach_BeatIntoSubmission", "0");
                         }
-                        if (TypeOfDamage == "Gun" && AnimationSet == "HumanoidMelee" && Aggresor) {
+                        if ((TypeOfDamage == "Gun" && AnimationSet == "HumanoidMelee" && Aggresor) || FrenStatus == 2) {
                             React("Panic", 15f, Aggresor.transform.position - EyeSight.transform.forward * 50f + new Vector3(Random.Range(-12f, 12f), 0f, Random.Range(-12f, 12f)));
                         }
                     }
@@ -1411,6 +1421,17 @@ public class MobScript : MonoBehaviour {
                 Curious = 0f;
                 Panic = HowLong;
                 AiMovePosition = Where;
+            } else if (How == "Shocked") {
+                Blinded = HowLong;
+                Anim.Play(AnimationSet + "Shock", 0, 0f);
+                Anim.speed = 1f / HowLong;
+            } else if (How == "Bouquet" && FrenStatus == 1) {
+                FrenStatus = 2;
+                Anim.Play("HumanoidFren", 0, 0f);
+                Anim.speed = 1f / HowLong;
+                CantDoAnything = HowLong;
+                ChangeMobTool("193");
+                ChangeMobColor(new Color32 (0, 255, 0, 255));
             }
 
         }
@@ -1428,6 +1449,9 @@ public class MobScript : MonoBehaviour {
         }
 
         if (AiTarget != null) {
+
+            if (FrenStatus == 2)
+                AiTarget = null;
 
             float DetectA = DetectionRange[1];
             if (AiTarget.tag == "Player") {
@@ -1714,107 +1738,111 @@ public class MobScript : MonoBehaviour {
             // Find Targets
             if ((Philosophy == "Mutant" || Philosophy == "Bandit" || Philosophy == "Survivor" || Philosophy == "Guard") && Check == true) {
 
-                float[] PlayerDistance = new float[] { 1f, 0.5f };
-                if (RS.MainPlayer.Health[0] <= 0f || (RS.MainPlayer.InBox == true && RS.MainPlayer.IsCrouching >= 1f)) {
-                    PlayerDistance = new float[] { 0f, 0f };
-                } else if (RS.MainPlayer.IsCrouching >= 1f) {
-                    PlayerDistance = new float[] { 0.5f, 0f };
-                } else {
-                    PlayerDistance = new float[] { 1f, 0.5f };
-                }
+                if (FrenStatus != 2) {
 
-                Vector3 FromPosition = Vector3.zero;
-                List<GameObject> Targets = new List<GameObject>();
-                if (Philosophy == "Mutant") {
-                    FromPosition = this.transform.position;
-
-                    if (PlayerDistance[0] > 0f) {
-                        Targets.Add(RS.MainPlayer.gameObject);
+                    float[] PlayerDistance = new float[] { 1f, 0.5f };
+                    if (RS.MainPlayer.Health[0] <= 0f || (RS.MainPlayer.InBox == true && RS.MainPlayer.IsCrouching >= 1f)) {
+                        PlayerDistance = new float[] { 0f, 0f };
+                    } else if (RS.MainPlayer.IsCrouching >= 1f) {
+                        PlayerDistance = new float[] { 0.5f, 0f };
+                    } else {
+                        PlayerDistance = new float[] { 1f, 0.5f };
                     }
-                    foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                        if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2 || FoundMob.GetComponent<MobScript>().TypeOfMob == 3 || FoundMob.GetComponent<MobScript>().TypeOfMob == 8) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
-                            Targets.Add(FoundMob);
+
+                    Vector3 FromPosition = Vector3.zero;
+                    List<GameObject> Targets = new List<GameObject>();
+                    if (Philosophy == "Mutant") {
+                        FromPosition = this.transform.position;
+
+                        if (PlayerDistance[0] > 0f) {
+                            Targets.Add(RS.MainPlayer.gameObject);
                         }
-                    }
-
-                } else if (Philosophy == "Bandit") {
-                    FromPosition = this.transform.position;
-
-                    if (PlayerDistance[0] > 0f) {
-                        Targets.Add(RS.MainPlayer.gameObject);
-                    }
-                    foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                        if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 3 || (mobOrigins == "RaidBandits" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
-                            Targets.Add(FoundMob);
+                        foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
+                            if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2 || FoundMob.GetComponent<MobScript>().TypeOfMob == 3 || FoundMob.GetComponent<MobScript>().TypeOfMob == 8) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                                Targets.Add(FoundMob);
+                            }
                         }
-                    }
 
-                } else if (Philosophy == "Survivor") {
-                    FromPosition = this.transform.position;
+                    } else if (Philosophy == "Bandit") {
+                        FromPosition = this.transform.position;
 
-                    if (PlayerDistance[0] > 0f && MobColor.ToString() == new Color32(255, 0, 0, 255).ToString()) {
-                        Targets.Add(RS.MainPlayer.gameObject);
-                    }
-                    foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                        if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2f || (mobOrigins == "RaidSurvivors" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
-                            Targets.Add(FoundMob);
+                        if (PlayerDistance[0] > 0f) {
+                            Targets.Add(RS.MainPlayer.gameObject);
                         }
-                    }
-
-                } else if (Philosophy == "Guard") {
-                    FromPosition = StartPosition;
-
-                    if (RS.MainPlayer.GetComponent<PlayerScript>().Health[0] > 0f) {
-                        Targets.Add(RS.MainPlayer.gameObject);
-                    }
-                    foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                        if (FoundMob.GetComponent<MobScript>().TypeOfMob != 8f && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
-                            Targets.Add(FoundMob);
+                        foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
+                            if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 3 || (mobOrigins == "RaidBandits" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                                Targets.Add(FoundMob);
+                            }
                         }
-                    }
 
-                }
-                // Find Targets
+                    } else if (Philosophy == "Survivor") {
+                        FromPosition = this.transform.position;
 
-                // Acquire Targets
-                foreach (GameObject PotentialFoe in Targets) {
-                    float DetectA = DetectionRange[0];
-                    EyeSight.transform.LookAt(PotentialFoe.transform.position);
-                    if (PotentialFoe.tag == "Player" && PotentialFoe.GetComponent<PlayerScript>().State == 1) {
-                        float Angle = Quaternion.Angle(Quaternion.Euler(new Vector3(0f, this.transform.eulerAngles.y, 0f)), Quaternion.Euler(new Vector3(0f, EyeSight.transform.eulerAngles.y, 0f)));
-                        if (Angle < 90f) {
-                            DetectA = DetectionRange[0] * PlayerDistance[0];
-                        } else {
-                            DetectA = DetectionRange[0] * PlayerDistance[1];
+                        if (PlayerDistance[0] > 0f && MobColor.ToString() == new Color32(255, 0, 0, 255).ToString()) {
+                            Targets.Add(RS.MainPlayer.gameObject);
                         }
+                        foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
+                            if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2f || (mobOrigins == "RaidSurvivors" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                                Targets.Add(FoundMob);
+                            }
+                        }
+
+                    } else if (Philosophy == "Guard") {
+                        FromPosition = StartPosition;
+
+                        if (RS.MainPlayer.GetComponent<PlayerScript>().Health[0] > 0f) {
+                            Targets.Add(RS.MainPlayer.gameObject);
+                        }
+                        foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
+                            if (FoundMob.GetComponent<MobScript>().TypeOfMob != 8f && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                                Targets.Add(FoundMob);
+                            }
+                        }
+
                     }
-                    if (RS.TimeOfDay[0] == 0) {
-                        DetectA /= 2f;
-                    }
-                    if (Vector3.Distance(PotentialFoe.transform.position, FromPosition) < DetectA) {
-                        Ray CheckForTarget = new Ray(EyeSight.transform.position, EyeSight.transform.forward);
-                        RaycastHit CheckForTargetHIT;
-                        if (Physics.Raycast(CheckForTarget, out CheckForTargetHIT, DetectA)) {
-                            if (CheckForTargetHIT.collider.gameObject == PotentialFoe) {
-                                Angered = 10f;
-                                Curious = 0f;
-                                PreventJamming[0] = 0;
-                                ToAttack[0] = 0;
-                                AiTarget = PotentialFoe;
-                                // Warns others
-                                foreach (GameObject Alerted in GameObject.FindGameObjectsWithTag("Mob")) {
-                                    if (Alerted.GetComponent<MobScript>().Angered <= 0f && Alerted.GetComponent<MobScript>().TypeOfMob == TypeOfMob && Vector3.Distance(this.transform.position, Alerted.transform.position) < 25f && PotentialFoe != null) {
-                                        Alerted.GetComponent<MobScript>().Angered = 10f;
-                                        Alerted.GetComponent<MobScript>().Curious = 0f;
-                                        Alerted.GetComponent<MobScript>().AiTarget = PotentialFoe;
-                                        Alerted.GetComponent<MobScript>().AiMovePosition = transform.position;
+                    // Find Targets
+
+                    // Acquire Targets
+                    foreach (GameObject PotentialFoe in Targets) {
+                        float DetectA = DetectionRange[0];
+                        EyeSight.transform.LookAt(PotentialFoe.transform.position);
+                        if (PotentialFoe.tag == "Player" && PotentialFoe.GetComponent<PlayerScript>().State == 1) {
+                            float Angle = Quaternion.Angle(Quaternion.Euler(new Vector3(0f, this.transform.eulerAngles.y, 0f)), Quaternion.Euler(new Vector3(0f, EyeSight.transform.eulerAngles.y, 0f)));
+                            if (Angle < 90f) {
+                                DetectA = DetectionRange[0] * PlayerDistance[0];
+                            } else {
+                                DetectA = DetectionRange[0] * PlayerDistance[1];
+                            }
+                        }
+                        if (RS.TimeOfDay[0] == 0) {
+                            DetectA /= 2f;
+                        }
+                        if (Vector3.Distance(PotentialFoe.transform.position, FromPosition) < DetectA) {
+                            Ray CheckForTarget = new Ray(EyeSight.transform.position, EyeSight.transform.forward);
+                            RaycastHit CheckForTargetHIT;
+                            if (Physics.Raycast(CheckForTarget, out CheckForTargetHIT, DetectA)) {
+                                if (CheckForTargetHIT.collider.gameObject == PotentialFoe) {
+                                    Angered = 10f;
+                                    Curious = 0f;
+                                    PreventJamming[0] = 0;
+                                    ToAttack[0] = 0;
+                                    AiTarget = PotentialFoe;
+                                    // Warns others
+                                    foreach (GameObject Alerted in GameObject.FindGameObjectsWithTag("Mob")) {
+                                        if (Alerted.GetComponent<MobScript>().Angered <= 0f && Alerted.GetComponent<MobScript>().TypeOfMob == TypeOfMob && Vector3.Distance(this.transform.position, Alerted.transform.position) < 25f && PotentialFoe != null) {
+                                            Alerted.GetComponent<MobScript>().Angered = 10f;
+                                            Alerted.GetComponent<MobScript>().Curious = 0f;
+                                            Alerted.GetComponent<MobScript>().AiTarget = PotentialFoe;
+                                            Alerted.GetComponent<MobScript>().AiMovePosition = transform.position;
+                                        }
                                     }
                                 }
                             }
                         }
                     }
+                    // Acquire Targets
+
                 }
-                // Acquire Targets
 
             }
 
@@ -1880,6 +1908,16 @@ public class MobScript : MonoBehaviour {
     void ChangeMobColor (Color32 newColor) {
         MobColor = newColor;
         MinimapMarker.color = newColor;
+    }
+
+    void ChangeMobTool (string toolName, JClass additionals = default) {
+        if (HumanoidTool.childCount > 0)
+            Destroy(HumanoidTool.GetChild(0).gameObject);
+        Transform newItem = RS.GetItemModel(toolName, additionals).transform;
+
+        newItem.SetParent(HumanoidTool);
+        newItem.localPosition = Vector3.zero;
+        newItem.localEulerAngles = newItem.eulerAngles;
     }
 
 }

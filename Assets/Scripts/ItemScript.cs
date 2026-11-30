@@ -137,11 +137,20 @@ public class ItemScript : MonoBehaviour {
                     GetMat.color = Color.HSVToRGB(Variables.GetFloat(JType.Item_Color) / 10f, 1f, 1f);
                 } else if (GetMat.name == "BerriesColor (Instance)")
                     GetMat.color = PlantScript.GetBerryColor(Variables.GetFloat(JType.VariableA));
+                else if (GetMat.name == "BoomwhackerCOLOR (Instance)")
+                    GetMat.color = GetBoomwhackerColor(Variables.GetInt(JType.Item_Color));
             }
+            
             if (meshID == "13") {
                 SelectedMesh.transform.GetChild(1).GetComponent<Light>().color = Color.HSVToRGB(Variables.GetFloat(JType.Item_Color) / 10f, 1f, 1f);
                 ParticleSystem.MainModule SetMesh = SelectedMesh.transform.GetChild(0).GetChild(0).GetComponent<ParticleSystem>().main;
                 SetMesh.startColor = new ParticleSystem.MinMaxGradient(Color.HSVToRGB(Variables.GetFloat(JType.Item_Color) / 10f, 1f, 1f));
+            } else if (meshID == "191") {
+                SelectedMesh.transform.localScale = new Vector3 (
+                    1f,
+                    Mathf.Lerp(.75f, 1.5f, Variables.GetInt(JType.Item_Color) / 6f),
+                    1f
+                );
             }
         }
 
@@ -456,5 +465,16 @@ public class ItemScript : MonoBehaviour {
         return ItemNameA;
 
     }
+
+    public static Color GetBoomwhackerColor (int color) =>
+        color switch {
+            0 => Color.red,
+            1 => new Color (1f, 1f, 0f),
+            2 => Color.yellow,
+            3 => Color.green,
+            4 => Color.cyan,
+            5 => Color.blue,
+            _ => Color.magenta
+        };
 
 }

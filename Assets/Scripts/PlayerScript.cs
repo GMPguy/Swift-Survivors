@@ -1465,6 +1465,9 @@ public class PlayerScript : MonoBehaviour {
                         case 34: case 35: case 38: case 40: case 42: case 56: case 59: case 62: case 64: case 65: case 61: case 60: case 113: case 137: case 996: case 69: case 157: case 159: case 160:
                             CantUseItem = 1f;
                             break;
+                        case 189:
+                            CantUseItem = 0.01f;
+                            break;
                         default:
                             CantUseItem = 0.5f;
                             break;
@@ -1487,6 +1490,9 @@ public class PlayerScript : MonoBehaviour {
                         SwitchItemSound = "SwitchItem";
                     else 
                         SwitchItemSound = "SwitchItem-Pistol";
+                    break;
+                case 189:
+                    SwitchItemSound = "SwitchItem-Pistol";
                     break;
                 default:
                     SwitchItemSound = "SwitchItem";
@@ -1656,6 +1662,11 @@ public class PlayerScript : MonoBehaviour {
                                 ParticleSystem.MainModule SetCol = GetChild.transform.GetChild(0).GetChild(0).GetComponent<ParticleSystem>().main;
                                 SetCol.startColor = Color.HSVToRGB(Inventory[CurrentItemHeld].GetFloat(JType.Item_Color) / 10f, 1f, 1f);
                             }
+                        } else if (GetChild.name == "Boomwhacker") {
+                            int color = Inventory[CurrentItemHeld].GetInt(JType.Item_Color);
+
+                            GetChild.GetComponent<MeshRenderer>().materials[0].color = ItemScript.GetBoomwhackerColor(color);
+                            GetChild.localScale = new Vector3 (1f, Mathf.Lerp(.5f, 1.5f, color / 6f), 1f);
                         } else if (GetChild.name == "CrankFlashlight"){
                             if (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) > 80f) {
                                 GetChild.transform.GetChild(0).GetComponent<Light>().intensity = Mathf.Lerp(0.5f, 2f, (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) - 80f) / 20f);
@@ -2514,10 +2525,12 @@ public class PlayerScript : MonoBehaviour {
                         GS.Mess(GS.SetString("Flare got extinguished!", "Flara się zgasiła!"), "Error");
                     }
                     break;
-                case 2: case 14: case 15: case 16: case 27: case 28: case 993: case 68: case 108: case 115: case 132: case 134: case 136: case 138: case 152: case 153: case 154: case 155: case 156: case 179:
+                case 2: case 14: case 15: case 16: case 27: case 28: case 993: case 68: case 108: case 115: case 132: case 134: case 136: case 138: case 152: case 153: case 154: case 155: case 156: case 179: case 189: case 191: case 192: case 193:
 
                     // Get Melee info
                     string AttackType = "";
+                    string AttackBonus = "";
+
                     float AttackCooldown = 1f;
                     float ParryCooldown = 1f;
                     float EnergyDrain = 0f;
@@ -2660,6 +2673,34 @@ public class PlayerScript : MonoBehaviour {
                             AttackCooldown = 0.5f;
                             EnergyDrain = 5f;
                             break;
+                        case 189:
+                            UseDamage = 5f;
+                            AttackType = "Baton";
+                            AttackCooldown = 0.5f;
+                            EnergyDrain = 10f;
+                            ParryDrain = 15f;
+                            break;
+                        case 191:
+                            UseDamage = 1f;
+                            AttackType = "Boomwhacker";
+                            AttackCooldown = 0.5f;
+                            EnergyDrain = 2f;
+                            ParryDrain = 10f;
+                            AttackBonus = "Boomwhacker" + Inventory[CurrentItemHeld].GetInt(JType.Item_Color);
+                            break;
+                        case 192:
+                            UseDamage = 1f;
+                            AttackType = "BoxingGloves";
+                            AttackCooldown = 0.75f;
+                            EnergyDrain = 10f;
+                            ParryDrain = 10f;
+                            break;
+                        case 193:
+                            UseDamage = 5f;
+                            AttackType = "Bouquet";
+                            AttackCooldown = 0.75f;
+                            EnergyDrain = 2f;
+                            break;
                     }
 
                     // Get Melee info
@@ -2668,7 +2709,19 @@ public class PlayerScript : MonoBehaviour {
                         CantSwitchItem = CantUseItem;
                         StaminaDrain(EnergyDrain);
                         ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Swing", Inventory[CurrentItemHeld].GetInt(JType.ID), AnimationAddition), 0, 0f);
-                        RS.Attack(new string[]{ AttackType, "MeleeDurability" + UseDamage, "Power" + (Drunkenness / 10f), "Inventory" + CurrentItemHeld }, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
+                        RS.Attack(
+                            new string[]{
+                                AttackType,
+                                "MeleeDurability" + UseDamage,
+                                "Power" + (Drunkenness / 10f),
+                                "Inventory" + CurrentItemHeld,
+                                AttackBonus
+                            },
+                            LookDir.position,
+                            LookDir.forward,
+                            this.gameObject,
+                            SlimEnd
+                        );
                     }
 
                    if (GS.ReceiveButtonPress("AltAction", "Hold") > 0f && CantUseItem <= 0f && CheckStamina(ParryDrain, 0) && ParryDrain> -1f) {
@@ -3719,18 +3772,35 @@ public class PlayerScript : MonoBehaviour {
                         ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Bandage", 107));
                     }
                     break;
-                case 109:
+                case 109: case 190:
+                    string outOfMessage = GS.SetString("Out of fuel!", "Koniec paliwa!");
+                    float cooldown = .1f;
+                    string attackType = "FlameThrower";
+                    string animationType = "Pullup";
+                    float animationTime = .9f;
+
+                    switch (currID) {
+                        case 190:
+                            cooldown = .1f;
+                            attackType = "Prod";
+                            outOfMessage = GS.SetString("Out of battery!", "Konie baterii!");
+                            animationType = "Taser";
+                            animationTime = 0f;
+                            break;
+                    }
+
                     if (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) <= 0f) {
                         InvGet(CurrentItemHeld, 1);
-                        GS.Mess(GS.SetString("Out of fuel!", "Koniec paliwa!"), "Error");
+                        GS.Mess(outOfMessage, "Error");
                     }
+
                     if (GS.ReceiveButtonPress("Action", "Hold") > 0f && CantUseItem <= 0f) {
-                        CantUseItem = 0.1f;
-                        CantSwitchItem = 0.1f;
+                        CantUseItem = cooldown;
+                        CantSwitchItem = cooldown;
                         //Inventory[CurrentItemHeld] = GS.SetSemiClass(Inventory[CurrentItemHeld], "va", "/+-1"); //Inventory[CurrentItemHeld].y -= 1f;
                         Inventory[CurrentItemHeld].SetFloat(JType.VariableA, -1, Maths.Add);
-                        RS.Attack(new string[]{"FlameThrower", "Inventory" + CurrentItemHeld}, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
-                        ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Pullup", 109, AnimationAddition), 0, 0.9f);
+                        RS.Attack(new string[]{attackType, "Inventory" + CurrentItemHeld}, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
+                        ItemsShown.GetComponent<Animator>().Play(PlayItemAnim(animationType, currID, AnimationAddition), 0, animationTime);
                     }
                     break;
                 case 111:
@@ -4991,7 +5061,7 @@ public class PlayerScript : MonoBehaviour {
             case 1: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 17: case 18: case 20: case 21: case 23: case 25: case 26: case 45: case 991: case 992: case 53: case 63: case 70: case 71: case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 82: case 83: case 84: case 88: case 89: case 99: case 94: case 98: case 102: case 103: case 104: case 107: case 117: case 119: case 120: case 121: case 141: case 142: case 143: case 144: case 145: case 147: case 158: case 161: case 163: case 165: case 169: case 171: case 173: case 174: case 176: case 178: case 181: case 182: case 183: case 184: case 185: case 186:
                 PlayThis = "Hold-" + WhatAnim;
                 break;
-            case 12: case 19: case 22: case 30: case 33: case 37: case 39: case 43: case 52: case 54: case 72: case 80: case 81: case 85: case 90: case 97: case 100: case 101: case 105: case 114: case 116: case 123: case 124: case 166: case 170: case 188:
+            case 12: case 19: case 22: case 30: case 33: case 37: case 39: case 43: case 52: case 54: case 72: case 80: case 81: case 85: case 90: case 97: case 100: case 101: case 105: case 114: case 116: case 123: case 124: case 166: case 170: case 188: case 190:
                 PlayThis = "Grab-" + WhatAnim;
                 break;
             case 50: case 118: case 125: case 140:
@@ -5006,7 +5076,7 @@ public class PlayerScript : MonoBehaviour {
             case 95:
                 PlayThis = "Shield-" + WhatAnim;
                 break;
-            case 11: case 93: case 106:
+            case 11: case 93: case 106: case 172:
                 PlayThis = "Handle-" + WhatAnim;
                 break;
             case 46: case 47: case 48: case 49: case 994: case 51: case 86: case 126: case 999: case 168: case 180:
@@ -5095,7 +5165,7 @@ public class PlayerScript : MonoBehaviour {
                     }
                 }
                 break;
-            case 15: case 27: case 108: case 136: case 152: case 153: case 154: case 156: case 179:
+            case 15: case 27: case 108: case 136: case 152: case 153: case 154: case 156: case 179: case 189: case 191: case 193:
                 PlayThis = "MOH-" + WhatAnim;
                 if(WhatAnim == "Swing"){
                     PlayThis = "MOH-" + WhatAnim + (int)Random.Range(1f, 4.9f);
@@ -5113,7 +5183,8 @@ public class PlayerScript : MonoBehaviour {
                             RecoilCam(new Vector3(-25f, 0f, 0f), 0.25f, 0.1f);
                             break;
                     }
-                }
+                } else if (WhatAnim == "SwitchItem" && ItemIDint == 189)
+                    PlayThis = "MOH-QuickPullout";
                 break;
             case 16: case 28: case 115: case 132: case 138: case 155:
                 PlayThis = "MTH-" + WhatAnim;
@@ -5127,6 +5198,23 @@ public class PlayerScript : MonoBehaviour {
                             RecoilCam(new Vector3(-5f, 10f, 0f), 0.25f, 0.1f);
                             break;
                         case "MTH-Swing3":
+                            RecoilCam(new Vector3(-25f, 0f, 0f), 0.25f, 0.1f);
+                            break;
+                    }
+                }
+                break;
+            case 192:
+                PlayThis = "Boxing-" + WhatAnim;
+                if(WhatAnim == "Swing"){
+                    PlayThis = "Boxing-" + WhatAnim + (int)Random.Range(1f, 4.9f);
+                    switch(PlayThis){
+                        case "Boxing-Swing1": case "Boxing-Swing3":
+                            RecoilCam(new Vector3(5f, -10f, -5f), 0.25f, 0.1f);
+                            break;
+                        case "Boxing-Swing2":
+                            RecoilCam(new Vector3(5f, 10f, 5f), 0.25f, 0.1f);
+                            break;
+                        case "Boxing-Swing4":
                             RecoilCam(new Vector3(-25f, 0f, 0f), 0.25f, 0.1f);
                             break;
                     }

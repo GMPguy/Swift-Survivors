@@ -1618,8 +1618,8 @@ public class GameScript : MonoBehaviour {
                 }),
                 new (5f, 25f, 2f)
             ),
-            new(this, new string[]{"Taser", "Paralizator"},
-                new string[]{"A slightly modified taser. It's modification, in fact, makes it is very deadly!", "Zmodyfikowany paralizator. Jego modyfikacja, robi go bardzo niebezpiecznym!"},
+            new(this, new string[]{"EW", "Broń elektryczna"},
+                new string[]{"A slightly overclocked stun gun. It is - in fact - very deadly.", "Zmodyfikowany paralizator. Jego modyfikacja, czyni go śmiercionośnym!"},
                 new JClass (114, JTemplate.BasicItemStackable)
             ),
             new(this, new string[]{"Shovel", "Łopata"},
@@ -2060,6 +2060,50 @@ public class GameScript : MonoBehaviour {
             new(this, new string[]{"Tulip", "Tulipan"},
                 new string[]{"A pretty flower, could make a beautiful bouquet.", "Ładny kwiatek, idealny do pięknego bukietu."},
                 new JClass (188, JTemplate.BasicItemStackable)
+            ),
+            new(this, new string[]{"Baton", "Pałka teleskopowa"},
+                new string[]{"A light blunt weapon, which you can quickly draw. Perfect for a split second strike/parry.", "Lekka broń obuchowa, którą się szybko wyjmuje. Idealna do ataków z zaskoczenia."},
+                new JClass(new JEntry[]{
+                    new JInt (JType.ID, 189),
+                    new JFloat (JType.VariableA, 100f),
+                    new JEntry (JType.Item_Repairable)
+                }),
+                new (5f, 0f, 5f)
+            ),
+            new(this, new string[]{"Prod", "Paralizator"},
+                new string[]{"A cattle prod. It's hard to kill someone with it, but it can stun them easily.", "Podręczny paralizator. Raczej nikogo tym się nie zabije, ale może łatwo sparaliżować ofiarę."},
+                new JClass(new JEntry[]{
+                    new JInt (JType.ID, 190),
+                    new JFloat (JType.VariableA, 100f)
+                }),
+                new (5f, 0f, 2f)
+            ),
+            new(this, new string[]{"Boomwhacker", "Boomwhacker"},
+                new string[]{"A piece of hollow plastic pipe. It isn't an effective weapon, but it makes cool sounds!", "Plastikowa wydrążona rurka. Kiepska broń, ale robi fajne dźwięki!"},
+                new JClass(new JEntry[]{
+                    new JInt (JType.ID, 191),
+                    new JFloat (JType.VariableA, 100f),
+                    new JInt (JType.Item_Color, Random.Range(0, 7)),
+                    new JEntry (JType.Item_Repairable)
+                }),
+                new (15f, 0f, 2f)
+            ),
+            new(this, new string[]{"Boxing gloves", "Rękawice bokserskie"},
+                new string[]{"A pair of boxing gloves. This item allows you to punch people!", "Para rękawic bokserskich. Ten przedmiot, pozawal na bicie ludzi!"},
+                new JClass(new JEntry[]{
+                    new JInt (JType.ID, 192),
+                    new JFloat (JType.VariableA, 100f),
+                    new JEntry (JType.Item_Repairable)
+                }),
+                new (10f, 0f, 5f)
+            ),
+            new(this, new string[]{"Bouquet", "Bukiet"},
+                new string[]{"A bouquet of tulips. Hit people with this item, for a chance of making friends.", "Bukiet tulipów. Walnij kogoś tym czymś, a może zostaniecie przyjaciółmi."},
+                new JClass(new JEntry[]{
+                    new JInt (JType.ID, 193),
+                    new JFloat (JType.VariableA, 100f)
+                }),
+                new (10f, 0f, 0f)
             )
         };
 

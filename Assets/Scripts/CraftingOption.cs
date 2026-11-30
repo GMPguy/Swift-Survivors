@@ -12,9 +12,7 @@ public class CraftingOption : MonoBehaviour {
     public PlayerScript MainPlayer;
 
     public bool IsButton = false;
-    public string[] WhatToCraft;
     public JClass[] Results;
-    public string[] Resources; // ItemID - Bonus Value - What to do (0 to remove)
     public JClass[] TheResources;
     public string Special;
     public float[] CraftingTime = new float[] { 1f, 0f }; // Actuall, current
