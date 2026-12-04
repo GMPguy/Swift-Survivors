@@ -243,9 +243,9 @@ public class PlayerScript : MonoBehaviour {
         }
 
         // Wear clothes
-        Shirt = GS.PS.cl_Clothes;
-        Hat = GS.PS.cl_Hat;
-        Bonus = GS.PS.cl_Misc;
+        Shirt = GS.PS.cl_Clothes.GetString(JType.Profile_Item_ID);
+        Hat = GS.PS.cl_Hat.GetString(JType.Profile_Item_ID);
+        Bonus = GS.PS.cl_Misc.GetString(JType.Profile_Item_ID);
         SkinColor = GS.PS.cl_Skin;
         HairColor = GS.PS.cl_Hair;
         SetArmModel(Shirt, true);
@@ -413,7 +413,9 @@ public class PlayerScript : MonoBehaviour {
                             FishingStatus = new Vector2(3f, Random.Range(0f, 10f));
                             CheckWhatHitHIT.collider.transform.root.GetComponent<MobScript>().PushbackForce = FishingRodBait.transform.GetChild(0).forward * 15f;
                             CheckWhatHitHIT.collider.transform.root.GetComponent<MobScript>().ReturnPushBack = 1f;
-                            if(CheckWhatHitHIT.collider.transform.root.GetComponent<MobScript>().Panic > 0f) GS.PS.AchProg("Ach_Fisherman", "", new string[]{"vnpc_", "1"});
+
+                            if(CheckWhatHitHIT.collider.transform.root.GetComponent<MobScript>().Panic > 0f)
+                                GS.PS.AchProg("Ach_Fisherman", 0, ("vnpc_", 1));
                         } else {
                             // Nothing
                             FishingStatus = new Vector2(1f, Random.Range(0f, 10f));
@@ -447,7 +449,8 @@ public class PlayerScript : MonoBehaviour {
                             SpawnFish.GetComponent<ItemScript>().Variables.CopyFrom(GS.ItemCache[FishesChance[pickedFish]].startVariables);
                             SpawnFish.GetComponent<ItemScript>().State = 2;
                             SpawnFish.GetComponent<ItemScript>().ThrownDirection = FishingRodBait.transform.GetChild(0).forward;
-                            if(pickedFish == 6) GS.PS.AchProg("Ach_Fisherman", "", new string[]{"vcarp_", "1"});
+                            if(pickedFish == 6) 
+                                GS.PS.AchProg("Ach_Fisherman", 0, ("vcarp_", 1));
                         } else if (Chance == 6) {
                             GS.Mess(GS.SetString("You caught some trash!", "Złowiłeś jakiś przedmiot!"), "Good");
                             GameObject SpawnFish = Instantiate(ItemPrefab) as GameObject;
@@ -455,7 +458,7 @@ public class PlayerScript : MonoBehaviour {
                             SpawnFish.GetComponent<ItemScript>().Variables.CopyFrom(GS.ItemCache[RS.TotalItems[(int)Random.Range(0f, RS.TotalItems.Length - 0.1f)]].startVariables);
                             SpawnFish.GetComponent<ItemScript>().State = 2;
                             SpawnFish.GetComponent<ItemScript>().ThrownDirection = FishingRodBait.transform.GetChild(0).forward + FishingRodBait.transform.GetChild(0).up;
-                            GS.PS.AchProg("Ach_Fisherman", "", new string[]{"vgarbage_", "1"});
+                            GS.PS.AchProg("Ach_Fisherman", 0, ("vgarbage_", 1));
                         }
                     }
                 } else if (FishingStatus.x == 1f) {
@@ -639,9 +642,9 @@ public class PlayerScript : MonoBehaviour {
                     GS.Mess(KilledBy);
 
                     if(GS.Round > 1) 
-                        GS.PS.AchProg("Ach_TheCycleBegins", "0");
+                        GS.PS.AchProg("Ach_TheCycleBegins", -1);
                     if(GS.Round == 19 && GS.GameModePrefab.x == 0) 
-                        GS.PS.AchProg("Ach_AWholeWeek", "0");
+                        GS.PS.AchProg("Ach_AWholeWeek", -1);
 
                     Debug.LogError("Here, add a new game over screen!");
 
@@ -1181,9 +1184,8 @@ public class PlayerScript : MonoBehaviour {
                         InteractedGameobject.transform.position};
                     CAMvariables = new float[]{0.05f, 0.05f, 60f};
                     RS.SpecialEvent("ESCtunnel");
-                    if(GS.Round == 5 && GS.GameModePrefab.x == 0) GS.PS.AchProg("Ach_TheNextDay", "0");
-                    //CantInteract = 100f;
-                    //RS.GetComponent<RoundScript>().SpecialEvent("Escape");
+                    if(GS.Round == 5 && GS.GameModePrefab.x == 0) 
+                        GS.PS.AchProg("Ach_TheNextDay", -1);
                 } else if (InteractedGameobject.GetComponent<Interactions>().Options[InteractedGameobject.GetComponent<Interactions>().ThisOption] == "Door" && CantInteract <= 0f) {
                     CantInteract = 0.5f;
                     InteractedGameobject.transform.parent.GetComponent<InteractableScript>().Interaction("Door", 0f);
@@ -1547,7 +1549,7 @@ public class PlayerScript : MonoBehaviour {
                     RS.SetScore(item.PickupReward, "/+1");
 
                 if(InteractedGameobject.GetComponent<ItemScript>().InWater && InteractedGameobject.GetComponent<ItemScript>().State == 1) 
-                    GS.PS.AchProg("Ach_UnderwaterTreasure", "/+-1");
+                    GS.PS.AchProg("Ach_UnderwaterTreasure", -1);
 
                 Destroy(InteractedGameobject.gameObject);
                 PlaySoundBank("PickupItem", 1, Random.Range(0.75f, 1f), 0f, "Only");
@@ -3536,7 +3538,7 @@ public class PlayerScript : MonoBehaviour {
                     if (this.GetComponent<Rigidbody>().velocity.y < -6f) {
                         this.GetComponent<Rigidbody>().velocity = new Vector3(this.GetComponent<Rigidbody>().velocity.x, -6f, this.GetComponent<Rigidbody>().velocity.z);
                         Ach_Umbrella += 0.02f;
-                        if(Ach_Umbrella >= 5f) GS.PS.AchProg("Ach_Airborne", "0");
+                        if(Ach_Umbrella >= 5f) GS.PS.AchProg("Ach_Airborne", -1);
                     } else {
                         Ach_Umbrella = 0f;
                     }
@@ -3958,7 +3960,7 @@ public class PlayerScript : MonoBehaviour {
                         Pushback_Force = LookDir.forward * -4f;
                         Pushback_Return = Vector2.one;
                         Fire = Mathf.Clamp(Fire - 5f, 0f, 100f);
-                        if (this.transform.position.y > lastGroundY+10f) GS.PS.AchProg("Ach_RocketMan", "0");
+                        if (this.transform.position.y > lastGroundY+10f) GS.PS.AchProg("Ach_RocketMan", -1);
                     }
                     break;
                 case 129:
@@ -4877,7 +4879,7 @@ public class PlayerScript : MonoBehaviour {
 
                 if(DamageType == "Canibalism"){
                     Health[0] -= GotDamage;
-                    if(Health[0] <= 0f) GS.PS.AchProg("Ach_StarveDeath", "0");
+                    if(Health[0] <= 0f) GS.PS.AchProg("Ach_StarveDeath", -1);
                 } else if (GS.RoundSetting.GetInt(JType.RoundSettings_Difficulty) == 1) { 
                     Health[0] -= GotDamage * 0.5f;
                 } else if (GS.RoundSetting.GetInt(JType.RoundSettings_Difficulty) == 2) {

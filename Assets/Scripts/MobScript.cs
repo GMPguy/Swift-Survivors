@@ -1160,7 +1160,8 @@ public class MobScript : MonoBehaviour {
                         if (MobHealth[0] < MobHealth[1] / 2f && ChanceOfPanic == 0 && Aggresor != null && ClassOfMob != "Mutant" && ClassOfMob != "Guard") {
                             EyeSight.transform.LookAt(Aggresor.transform.position);
                             React("Panic", 15f, Aggresor.transform.position - EyeSight.transform.forward * 50f + new Vector3(Random.Range(-12f, 12f), 0f, Random.Range(-12f, 12f)));
-                            if(TypeOfMob == 2 && AttackType == "Melee" && AnimationSet == "HumanoidGun" && Aggresor && Aggresor.tag == "Player") GS.PS.AchProg("Ach_BeatIntoSubmission", "0");
+                            if(TypeOfMob == 2 && AttackType == "Melee" && AnimationSet == "HumanoidGun" && Aggresor && Aggresor.tag == "Player") 
+                                GS.PS.AchProg("Ach_BeatIntoSubmission", -1);
                         }
                         if ((TypeOfDamage == "Gun" && AnimationSet == "HumanoidMelee" && Aggresor) || FrenStatus == 2) {
                             React("Panic", 15f, Aggresor.transform.position - EyeSight.transform.forward * 50f + new Vector3(Random.Range(-12f, 12f), 0f, Random.Range(-12f, 12f)));
@@ -1228,7 +1229,7 @@ public class MobScript : MonoBehaviour {
 
                     // Reward
                     if (leadAggresor != null) {
-                        if(Ach_Flare) GS.PS.AchProg("Ach_EmergencyFlare", "0");
+                        if(Ach_Flare) GS.PS.AchProg("Ach_EmergencyFlare", -1);
                         if(leadAggresor.tag == "Player"){
                             JType killType = ClassOfMob switch {
                                 "Mutant" => JType.RoundScore_Stats_KillMutant,
@@ -1240,11 +1241,11 @@ public class MobScript : MonoBehaviour {
                             RS.SetScore(killType, "/+1");
                             RS.SetScore(JType.RoundScore_Stats_Killed, "/+1");
                             if(ClassOfMob == "Mutant" && GS.GameModePrefab.x == 0)
-                                GS.PS.AchProg("Ach_Liquidator", "/+-1");
+                                GS.PS.AchProg("Ach_Liquidator", -1);
                             if(ClassOfMob != "Mutant")
-                                GS.PS.AchProg("Ach_Murderer", "/+-1");
+                                GS.PS.AchProg("Ach_Murderer", -1);
                             if(Ach_Headshot == 3) 
-                                GS.PS.AchProg("Ach_Headshot", "0");
+                                GS.PS.AchProg("Ach_Headshot", -1);
                         }
                     }
                 }

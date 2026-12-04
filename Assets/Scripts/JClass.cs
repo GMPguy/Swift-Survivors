@@ -273,6 +273,15 @@ public class JFloat : JEntry {
 }
 
 [Serializable]
+public class JBool : JEntry { 
+    public bool Value;
+    public JBool (JType type, bool value) : base (type) {
+        Name = type;
+        Value = value;
+    }
+}
+
+[Serializable]
 public class JList : JEntry {
     public List<JClass> Value;
     public JList (JType type, List<JClass> value) : base (type) {
@@ -355,9 +364,21 @@ public enum JType {
     ImageMode,
     InventoryClothes,
     AttackInventory,
-    InventoryInUse,
-    InventoryKits,
-    InventoryMisc,
+    Profile_Inventory_InUse,
+    Profile_Inventory_Kits,
+    Profile_Inventory_Misc,
+    Profile_Inventory_Clothes,
+    Profile_Inventory_Achievements,
+    Profile_Inventory_Trophies,
+    Profile_Item_ID,
+    Profile_Item_MemoryReference,
+    Profile_Item_Amount,
+    Profile_Item_Type,
+    Profile_Achievement_Progress,
+    Profile_Achievement_Carp,
+    Profile_Achievement_Garbage,
+    Profile_Achievement_Npc,
+    Profile_Achievement_Completed,
     HealthCurrent,
     HealthMaximum,
     Options_Language,

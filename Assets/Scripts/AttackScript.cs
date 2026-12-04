@@ -1123,7 +1123,6 @@ public class AttackScript : MonoBehaviour {
                             DamageMultip *= 2f;
                         }
                     }
-
                     MS.Hurt(AttackMobDamage * DamageMultip, Attacker, true, HittedPositon, AttackType, ObjectHit);
                     MS.PushbackForce = new Vector3(this.transform.forward.x * AttackPushForce[0], AttackPushForce[1], this.transform.forward.z * AttackPushForce[0]);
                     MS.ReturnPushBack = 1f;

@@ -1250,7 +1250,7 @@ public class CanvasScript : MonoBehaviour {
                             if (targetMob) {
                                 targetMob.TradeOptions[tradeID].x = -1;
                                 DialogSetting = Random.Range(1, 7) + "TradeGood";
-                                GS.PS.AchProg("Ach_Merchant", "/+-1");
+                                GS.PS.AchProg("Ach_Merchant", -1);
                                 RS.SetScore(JType.RoundScore_Stats_TradeBuy, "/+1");
                                 GS.Score += 50;
                             } else
@@ -1347,7 +1347,7 @@ public class CanvasScript : MonoBehaviour {
                                 GS.Score += 10000;
                                 GS.Money += 250;
                                 MainPlayer.InvGet(SellTreasure, 1);//MainPlayer.Inventory[SellTreasure] = "id0;";
-                                GS.PS.AchProg("Ach_Collectioner", "/+-1");
+                                GS.PS.AchProg("Ach_Collectioner", -1);
                                 RS.SetScore(JType.RoundScore_Stats_TreasuresSold, "/+1");
                             }
                         } else if (CheckedButton.GetComponent<ButtonScript>().IsSelected == true && TreausresGot.ToArray().Length <= 0f && Input.GetMouseButtonDown(0)) {
