@@ -18,9 +18,9 @@ public class ProfileScript : MonoBehaviour{
     public List<JClass> Records = new List<JClass>();
 
     // Character loadout
-    public string cl_Clothes = "ClassicClothes";
-    public string cl_Hat = "Null";
-    public string cl_Misc = "Null";
+    public JClass cl_Clothes = new JClass();
+    public JClass cl_Hat = new JClass();
+    public JClass cl_Misc = new JClass();
     public int cl_Skin = 0;
     public Color[] SkinColors;
     public int cl_Hair = 0;
@@ -28,14 +28,14 @@ public class ProfileScript : MonoBehaviour{
     public float cl_Body = 0.5f;
 
     // Inventories - id is the string identifiactor - mr is place in memory - am is amount
-    public string[] InUse = {};
-    public string[] MiscItems = {};
-    public string[] Clothes = {};
-    public string[] Kits = {};
+    public JClass[] InUse = {};
+    public JClass[] MiscItems = {};
+    public JClass[] Clothes = {};
+    public JClass[] Kits = {};
 
     // Achievements
-    public string[] Achievements = {};
-    public string[] Trophies = {};
+    public JClass[] Achievements = {};
+    public JClass[] Trophies = {};
 
     void Start(){
 
@@ -75,7 +75,7 @@ public class ProfileScript : MonoBehaviour{
 
     void Update(){
         if(Time.timeSinceLevelLoad > 3600f && !hasAch("Ach_Hour")) 
-            AchProg("Ach_Hour", "0");
+            AchProg("Ach_Hour", -1);
     }
 
     public void GitExp(int HowMuch){
@@ -98,7 +98,8 @@ public class ProfileScript : MonoBehaviour{
                     "Congratulations on achieving level " + Exp[0] + "! Good luck acquiring " + Exp[2] + " experience points for the next level.", 
                     "Gratulujemy zdobycia poziomu " + Exp[0] + "! Powodzenia w zdobywaniu " + Exp[2] + " punktów doświadczenia na następny.") + nRewards, 
                     1, "PMpromoted");
-                if(Exp[0] == 10) AchProg("Ach_10level", "0");
+                if(Exp[0] == 10) 
+                    AchProg("Ach_10level", -1);
             } else {
                 break;
             }
@@ -117,33 +118,15 @@ public class ProfileScript : MonoBehaviour{
         switch(What){
             case -1: // Save profile
 
-                string[] cols = new string[]{"", "", "", "", ""}; // 0 inuse, 1 misc, 2 clothes, 3 kits, 4 important messages
-                for(int ac = 0; ac < InUse.Length; ac++) cols[0] += InUse[ac] + "/";
-                for(int ac = 0; ac < MiscItems.Length; ac++) cols[1] += MiscItems[ac] + "/";
-                for(int ac = 0; ac < Clothes.Length; ac++) cols[2] += Clothes[ac] + "/";
-                for(int ac = 0; ac < Kits.Length; ac++) cols[3] += Kits[ac] + "/";
-
                 string DataToSave = "ID_" + ProfileID.ToString() +
                 "®PN_" + Profilename +
-                "®Stats_" + JsonUtility.ToJson(Statistics) +
-                "®Records_" + JsonUtility.ToJson(new JList(JType.Records, Records)) +
                 "®RecDat_" + RecordDate +
                 "®LVL_" + Exp[0].ToString() +
                 "®EXP_" + Exp[1].ToString() +
 
-                "®clCl_" + cl_Clothes +
-                "®clHt_" + cl_Hat +
                 "®clHr_" + cl_Hair +
                 "®clSk_" + cl_Skin +
-                "®clBt_" + cl_Skin +
-
-                "®invIu_" + cols[0] +
-                "®invMisc_" + cols[1] +
-                "®invCl_" + cols[2] +
-                "®invKt_" + cols[3] +
-                "®pms_" + cols[4];
-
-                DataToSave += AddAchievementsAndStuff("Save") + "®©";
+                "®clBt_" + cl_Body + "®©";
                 
                 for (int AddOld = 0; AddOld < PrevProfs.Length; AddOld++) 
                     if (GS.GetSemiClass(PrevProfs[AddOld], "ID_", "®") != ProfileID.ToString()) 
@@ -169,24 +152,13 @@ public class ProfileScript : MonoBehaviour{
                         ProfileID = What;
                         Profilename = GS.GetSemiClass(GottenProfile, "PN_", "®");
                         
-                        // TODO: null here
-                        Statistics = new ();//JsonUtility.FromJson<JClass>(GS.GetSemiClass(GottenProfile, "Stats_", "®"));
-                        Records = new ();//JsonUtility.FromJson<JClass>(GS.GetSemiClass(GottenProfile, "Records_", "®")).GetList(JType.Records).Value;
-                        
                         RecordDate = int.Parse(GS.GetSemiClass(GottenProfile, "RecDat_", "®"));
                         Exp = new int[]{int.Parse(GS.GetSemiClass(GottenProfile, "LVL_", "®")), int.Parse(GS.GetSemiClass(GottenProfile, "EXP_", "®")), 9999};
                         Exp[2] = Exp[0] * 5000;
 
-                        cl_Clothes = GS.GetSemiClass(GottenProfile, "clCl_", "®");
-                        cl_Hat = GS.GetSemiClass(GottenProfile, "clHt_", "®");
                         cl_Hair = int.Parse(GS.GetSemiClass(GottenProfile, "clHr_", "®"));
                         cl_Skin = int.Parse(GS.GetSemiClass(GottenProfile, "clSk_", "®"));
                         cl_Body = float.Parse(GS.GetSemiClass(GottenProfile, "clBt_", "®"), CultureInfo.InvariantCulture);
-
-                        InUse = GS.ListSemiClass(GS.GetSemiClass(GottenProfile, "invIu_", "®"), "/");
-                        MiscItems = GS.ListSemiClass(GS.GetSemiClass(GottenProfile, "invMisc_", "®"), "/");
-                        Clothes = GS.ListSemiClass(GS.GetSemiClass(GottenProfile, "invCl_", "®"), "/");
-                        Kits = GS.ListSemiClass(GS.GetSemiClass(GottenProfile, "invKt_", "®"), "/");
 
                         AddAchievementsAndStuff("Add");
                         AddAchievementsAndStuff(GS.GetSemiClass(GottenProfile, "ach_", "®"));
@@ -200,13 +172,13 @@ public class ProfileScript : MonoBehaviour{
                         Records = new List<JClass>();
                         Exp = new int[]{1, 0, 5000};
 
-                        cl_Clothes = "ClassicClothes";
-                        cl_Hat = cl_Misc = "Null";
+                        cl_Clothes = CreateItem("ClassicClothes", "Clothes");
+                        cl_Hat = cl_Misc = CreateItem("Null");
                         cl_Hair = (int)Random.Range(0f, 9.9f);
                         cl_Skin = (int)Random.Range(0f, 5.9f);
                         cl_Body = Random.Range(0.25f, 0.75f);
 
-                        Achievements = InUse = MiscItems = Clothes = Kits = new string[]{};
+                        Achievements = InUse = MiscItems = Clothes = Kits = new JClass[]{};
                         AddItem("ClassicClothes", "Clothes", "Clothes", false);
                         for(int c = 10; c > 0; c--) AddItem("StarterKit", "Kits", "Kits", true);
 
@@ -223,7 +195,7 @@ public class ProfileScript : MonoBehaviour{
     string AddAchievementsAndStuff(string what){
         switch (what){
             case "Add": // Add achievements
-                Achievements = new string[]{};
+                Achievements = new JClass[]{};
                 AddItem("Ach_Headshot", "Achievements", "Achievements", false, "va_1;"); // Works
                 AddItem("Ach_Hour", "Achievements", "Achievements", false, "va_1;"); // Works
                 AddItem("Ach_Dinner", "Achievements", "Achievements", false, "va_1;"); // Works
@@ -248,41 +220,33 @@ public class ProfileScript : MonoBehaviour{
                 AddItem("Ach_EmergencyFlare", "Achievements", "Achievements", false, "va_1;"); // Works
                 AddItem("Ach_Shanked", "Achievements", "Achievements", false, "va_1;"); //
                 return "";
-            case "Save": // save achievements
-                string achpass = "®ach_";
-                foreach(string checkAch in Achievements) if (GS.ExistSemiClass(checkAch, "wc_"))
-                    achpass += checkAch + "/";
-                return achpass;
+            case "Save":
+                return "";
             default:
-                for(int setString = 0; setString < Achievements.Length; setString++) {
-                    string gitName = "id_" + GS.GetSemiClass(Achievements[setString], "id_");
-                    if(GS.ExistSemiClass(what, gitName, "/")){
-                        Achievements[setString] = gitName + GS.GetSemiClass(what, gitName, "/");
-                    }
-                }
                 return "";
         }
         
     }
 
-    public void AchProg(string achName, string scValue, string[] bonusValue = default){
+    public void AchProg(string achName, int scValue, (string, int) bonusValue = default){
         for(int ap = 0; ap <= Achievements.Length; ap++){
             if(ap == Achievements.Length){
                 Debug.LogError("No achievement of name " + achName);
-            } else if (GS.GetSemiClass(Achievements[ap], "id_") == achName) {
+            } else if (Achievements[ap].GetString(JType.Profile_Item_ID) == achName) {
                 if(bonusValue != default){
-                    Achievements[ap] = GS.SetSemiClass(Achievements[ap], bonusValue[0], bonusValue[1]);
-                    Achievements[ap] = GS.SetSemiClass(Achievements[ap], "wc_", "1");
+                    SetAchievementValue(Achievements[ap], bonusValue.Item1, bonusValue.Item2);
+                    Achievements[ap].SetInt(JType.Profile_Achievement_Completed, 1);
 
                     switch(achName){
                         case "Ach_Fisherman":
-                            if(GS.GetSemiClass(Achievements[ap], "vcarp_") == "1" && GS.GetSemiClass(Achievements[ap], "vgarbage_") == "1" && GS.GetSemiClass(Achievements[ap], "vnpc_") == "1") AchProg("Ach_Fisherman", "0");
+                            if(Achievements[ap].GetInt(JType.Profile_Achievement_Carp) == 1 && Achievements[ap].GetInt(JType.Profile_Achievement_Garbage) == 1 && Achievements[ap].GetInt(JType.Profile_Achievement_Npc) == 1) 
+                                AchProg("Ach_Fisherman", -1);
                             break;
                     }
-                } else if(int.Parse(GS.GetSemiClass(Achievements[ap], "va_")) > 0){
-                    Achievements[ap] = GS.SetSemiClass(Achievements[ap], "va_", scValue);
-                    Achievements[ap] = GS.SetSemiClass(Achievements[ap], "wc_", "1");
-                    if(int.Parse(GS.GetSemiClass(Achievements[ap], "va_")) <= 0){
+                } else if(Achievements[ap].GetInt(JType.Profile_Achievement_Progress) > 0){
+                    Achievements[ap].SetInt(JType.Profile_Achievement_Progress, scValue, Maths.Add);
+                    if(Achievements[ap].GetInt(JType.Profile_Achievement_Progress) <= 0){
+                        Achievements[ap].SetInt(JType.Profile_Achievement_Completed, 1);
                         GameObject.Find("_NewMenu").GetComponent<NewMenuScript>().PopupQueue.Add("type_Achievement;achname_" + achName);
                     }
                 }
@@ -291,27 +255,55 @@ public class ProfileScript : MonoBehaviour{
         }
     }
 
-    public string getAch(string achName){
-        for(int gA = 0; gA < Achievements.Length; gA++) if(GS.GetSemiClass(Achievements[gA], "id_") == achName)
+    public JClass getAch(string achName){
+        for(int gA = 0; gA < Achievements.Length; gA++) if(Achievements[gA].GetString(JType.Profile_Item_ID) == achName)
             return Achievements[gA];
-        return "";
+        return new JClass();
     }
 
     public bool hasAch(string achName){
-        if(int.Parse(GS.GetSemiClass(getAch(achName), "va_")) <= 0) return true;
+        if(GetAchievement(achName).GetInt(JType.Profile_Achievement_Progress) <= 0) return true;
         else return false;
+    }
+
+    JClass GetAchievement(string achName){
+        for(int index = 0; index < Achievements.Length; index++)
+            if(Achievements[index].GetString(JType.Profile_Item_ID) == achName) return Achievements[index];
+        return new JClass();
+    }
+
+    void SetAchievementValue(JClass achievement, string key, int value){
+        switch(key){
+            case "vcarp_": achievement.SetInt(JType.Profile_Achievement_Carp, value); break;
+            case "vgarbage_": achievement.SetInt(JType.Profile_Achievement_Garbage, value); break;
+            case "vnpc_": achievement.SetInt(JType.Profile_Achievement_Npc, value); break;
+        }
+    }
+
+    public JClass CreateItem(string id, string type = "", string additionalData = ""){
+        JClass item = new JClass();
+        item.SetString(JType.Profile_Item_ID, id);
+        item.SetInt(JType.Profile_Item_MemoryReference, (int)Random.Range(100000000, 999999999));
+        if(type != "") item.SetString(JType.Profile_Item_Type, type);
+        foreach(string value in additionalData.Split(';')){
+            if(value.StartsWith("va_")) item.SetInt(JType.Profile_Achievement_Progress, int.Parse(value.Substring(3)));
+            else if(value.StartsWith("vcarp_")) item.SetInt(JType.Profile_Achievement_Carp, int.Parse(value.Substring(6)));
+            else if(value.StartsWith("vgarbage_")) item.SetInt(JType.Profile_Achievement_Garbage, int.Parse(value.Substring(9)));
+            else if(value.StartsWith("vnpc_")) item.SetInt(JType.Profile_Achievement_Npc, int.Parse(value.Substring(5)));
+        }
+        return item;
     }
 
     // Before adding item create pm message about new items
     public void AddItem(string ID, string Array, string Type = "", bool Stackable = false, string AdditionalData = ""){
 
-        List<string> theList = new List<string>();
+        List<JClass> theList = new List<JClass>();
         switch(Array){
-            case "InUse": theList = new List<string>(InUse); break;
-            case "MiscItems": theList = new List<string>(MiscItems); break;
-            case "Clothes": theList = new List<string>(Clothes); break;
-            case "Kits": theList = new List<string>(Kits); break;
-            case "Achievements": theList = new List<string>(Achievements); break;
+            case "InUse": theList = new List<JClass>(InUse); break;
+            case "MiscItems": theList = new List<JClass>(MiscItems); break;
+            case "Clothes": theList = new List<JClass>(Clothes); break;
+            case "Kits": theList = new List<JClass>(Kits); break;
+            case "Achievements": theList = new List<JClass>(Achievements); break;
         }
 
         string theType = "";
@@ -320,18 +312,16 @@ public class ProfileScript : MonoBehaviour{
         bool okPlace = true;
         if(Stackable){
             for(int lS = 0; lS < theList.ToArray().Length; lS++)
-                if(GS.GetSemiClass(theList.ToArray()[lS], "id_") == ID) {
+                if(theList[lS].GetString(JType.Profile_Item_ID) == ID) {
                     okPlace = false;
-                    string[] qs = theList.ToArray();
-                    qs[lS] = GS.SetSemiClass(qs[lS], "am_", "/+1");
-                    theList = new List<string>(qs);
+                    theList[lS].SetInt(JType.Profile_Item_Amount, theList[lS].GetInt(JType.Profile_Item_Amount) + 1);
                     break;
                 }
 
-            if(okPlace) theList.Add("id_" + ID + ";am_1;mr_" + ((int)Random.Range(100000000, 999999999)).ToString() + ";" + theType + AdditionalData);
+            if(okPlace) theList.Add(CreateItem(ID, Type, AdditionalData));
 
         } else {
-            theList.Add("id_" + ID + ";mr_" + ((int)Random.Range(100000000, 999999999)).ToString() + ";" + theType + AdditionalData);
+            theList.Add(CreateItem(ID, Type, AdditionalData));
         }
 
         switch(Array){
@@ -344,7 +334,7 @@ public class ProfileScript : MonoBehaviour{
 
     }
 
-    public string FindParentArray(string itemData){
+    public string FindParentArray(JClass itemData){
         for(int ca = 0; ca <= 5; ca++){
             string havIt = "";
             switch(ca){
@@ -372,17 +362,17 @@ public class ProfileScript : MonoBehaviour{
         return "shit";
     }
 
-    public void MoveItem(string itemData, string toArray){
+    public void MoveItem(JClass itemData, string toArray){
 
-        RemoveItem(GS.GetSemiClass(itemData, "mr_"));
+        RemoveItem(itemData);
 
-        List<string> theList = new List<string>();
+        List<JClass> theList = new List<JClass>();
         switch(toArray){
-            case "InUse": theList = new List<string>(InUse); break;
-            case "MiscItems": theList = new List<string>(MiscItems); break;
-            case "Clothes": theList = new List<string>(Clothes); break;
-            case "Kits": theList = new List<string>(Kits); break;
-            case "Achievements": theList = new List<string>(Achievements); break;
+            case "InUse": theList = new List<JClass>(InUse); break;
+            case "MiscItems": theList = new List<JClass>(MiscItems); break;
+            case "Clothes": theList = new List<JClass>(Clothes); break;
+            case "Kits": theList = new List<JClass>(Kits); break;
+            case "Achievements": theList = new List<JClass>(Achievements); break;
         }
 
         theList.Add(itemData);
@@ -397,14 +387,14 @@ public class ProfileScript : MonoBehaviour{
         
     }
 
-    public void RemoveItem(string ID, int amount = 0){
+    public void RemoveItem(JClass item, int amount = 0){
         // amount0 = remove completely, else remove as much as in amount
         for(int wA = 0; wA <= 4; wA++){
 
             if(wA == 4){
-                Debug.LogError("Could not find an item of id " + ID + " in any of the arrays.");
+                Debug.LogError("Could not find item " + item.GetString(JType.Profile_Item_ID) + " in any of the arrays.");
             } else {
-                string[] checkThisOne = new string[]{};
+                JClass[] checkThisOne = new JClass[]{};
                 switch(wA){
                     case 0: checkThisOne = InUse; break;
                     case 1: checkThisOne = MiscItems; break;
@@ -413,9 +403,9 @@ public class ProfileScript : MonoBehaviour{
                 }
 
                 bool hasIt = false;
-                List<string> renew = new List<string>();
+                List<JClass> renew = new List<JClass>();
                 for(int hi = 0; hi < checkThisOne.Length; hi++){
-                    if(GS.ExistSemiClass(checkThisOne[hi], "mr_") && GS.GetSemiClass(checkThisOne[hi], "mr_") == ID) {
+                    if(checkThisOne[hi] == item) {
                         hasIt = true;
                     } else {
                         renew.Add(checkThisOne[hi]);

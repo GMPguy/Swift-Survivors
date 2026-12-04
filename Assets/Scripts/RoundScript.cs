@@ -487,7 +487,7 @@ public class RoundScript : MonoBehaviour {
                             MainPlayer.Food[1] *= 2f;
                         }
 
-                        if(MainPlayer.Food[0] > MainPlayer.Food[1]) GS.PS.AchProg("Ach_Dinner", "0");
+                        if(MainPlayer.Food[0] > MainPlayer.Food[1]) GS.PS.AchProg("Ach_Dinner", -1);
 
                         MainPlayer.FoodLimits = new float[]{MainPlayer.Food[1] * MainPlayer.FoodLimits[0], MainPlayer.Food[1] * MainPlayer.FoodLimits[1]};
 

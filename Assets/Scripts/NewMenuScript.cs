@@ -113,7 +113,8 @@ public class NewMenuScript : MonoBehaviour {
     string[] PMstats = {};
     public Transform ProfileSide;
     public GameObject improvNMPMbutton;
-    public string[] PMslots = {};
+    public JClass[] PMslots = {};
+    JClass WarningItem;
     public Sprite[] NMPMicons;
     public Text WhatTab, WhatTabs;
     // Player viewer
@@ -693,8 +694,8 @@ public class NewMenuScript : MonoBehaviour {
                 case "NMPM_ItemPreview":
                     WarningAddData = new string[]{
                         "ItemPreview",
-                        GS.PS.GetProfileItemName(GS.GetSemiClass(Warning[1], "id_")),
-                        GS.PS.GetProfileItemDesc(GS.GetSemiClass(Warning[1], "id_")),
+                        GS.PS.GetProfileItemName(WarningItem.GetString(JType.Profile_Item_ID)),
+                        GS.PS.GetProfileItemDesc(WarningItem.GetString(JType.Profile_Item_ID)),
                         "EQUIP_ITEM",
                         "TRASH_ITEM",
                         "",
@@ -703,8 +704,8 @@ public class NewMenuScript : MonoBehaviour {
                 case "NMPM_ItemInUse":
                     WarningAddData = new string[]{
                         "ItemPreview",
-                        GS.PS.GetProfileItemName(GS.GetSemiClass(Warning[1], "id_")),
-                        GS.PS.GetProfileItemDesc(GS.GetSemiClass(Warning[1], "id_")),
+                        GS.PS.GetProfileItemName(WarningItem.GetString(JType.Profile_Item_ID)),
+                        GS.PS.GetProfileItemDesc(WarningItem.GetString(JType.Profile_Item_ID)),
                         "UNEQUIP_INUSE",
                         "TRASH_ITEM",
                         "",
@@ -713,16 +714,16 @@ public class NewMenuScript : MonoBehaviour {
                 case "NMPM_Achievement":
                     WarningAddData = new string[]{
                         "ItemPreview",
-                        GS.PS.GetProfileItemName(GS.GetSemiClass(Warning[1], "id_")),
-                        GS.PS.GetProfileItemDesc(GS.GetSemiClass(Warning[1], "id_") + "-A"),
+                        GS.PS.GetProfileItemName(WarningItem.GetString(JType.Profile_Item_ID)),
+                        GS.PS.GetProfileItemDesc(WarningItem.GetString(JType.Profile_Item_ID) + "-A"),
                         "",
                         "",
                         "",
                         "BACK"};
 
-                        if(int.Parse(GS.GetSemiClass(Warning[1], "va_")) > 0){
+                        if(WarningItem.GetInt(JType.Profile_Achievement_Progress) > 0){
                             WarningAddData[1] = "???";
-                            WarningAddData[2] = GS.PS.GetProfileItemDesc(GS.GetSemiClass(Warning[1], "id_") + "-B");
+                            WarningAddData[2] = GS.PS.GetProfileItemDesc(WarningItem.GetString(JType.Profile_Item_ID) + "-B");
                         }
                     break;
                 case "PMdefault":
@@ -825,13 +826,13 @@ public class NewMenuScript : MonoBehaviour {
                             GetWarn.GetChild(2).GetComponent<Text>().text = WarningAddData[1];
                             GetWarn.GetChild(3).GetComponent<Text>().text = WarningAddData[2];
 
-                            if(GS.GetSemiClass(Warning[1], "tp_") == "Achievements") {
-                                for(int ai = 0; ai < NMPMicons.Length; ai++) if ((int.Parse(GS.GetSemiClass(Warning[1], "va_")) <= 0 && NMPMicons[ai].name == GS.GetSemiClass(Warning[1], "id_")+"-A") || (int.Parse(GS.GetSemiClass(Warning[1], "va_")) > 0 && NMPMicons[ai].name == GS.GetSemiClass(Warning[1], "id_")+"-B")){
+                            if(WarningItem.GetString(JType.Profile_Item_Type) == "Achievements") {
+                                for(int ai = 0; ai < NMPMicons.Length; ai++) if ((WarningItem.GetInt(JType.Profile_Achievement_Progress) <= 0 && NMPMicons[ai].name == WarningItem.GetString(JType.Profile_Item_ID)+"-A") || (WarningItem.GetInt(JType.Profile_Achievement_Progress) > 0 && NMPMicons[ai].name == WarningItem.GetString(JType.Profile_Item_ID)+"-B")){
                                     GetWarn.GetChild(4).GetComponent<Image>().sprite = NMPMicons[ai];
                                     break;
                                 }
                             } else {
-                                for(int gi = 0; gi < NMPMicons.Length; gi++) if (NMPMicons[gi].name == GS.GetSemiClass(Warning[1], "id_")){
+                                for(int gi = 0; gi < NMPMicons.Length; gi++) if (NMPMicons[gi].name == WarningItem.GetString(JType.Profile_Item_ID)){
                                     GetWarn.GetChild(4).GetComponent<Image>().sprite = NMPMicons[gi];
                                     break;
                                 }
@@ -845,21 +846,21 @@ public class NewMenuScript : MonoBehaviour {
                                     case "UNEQUIP_INUSE":
                                         ButtonText.text = GS.SetString("Unequip this item", "Zdejmij ten przedmiot");
                                         if(ButtonButton.IsSelected && Input.GetMouseButtonDown(0)){
-                                            PS.MoveItem(Warning[1], GS.GetSemiClass(Warning[1], "tp_"));
+                                            PS.MoveItem(WarningItem, WarningItem.GetString(JType.Profile_Item_Type));
                                             ClearIt = true;
                                         }
                                         break;
                                     case "EQUIP_ITEM":
                                         ButtonText.text = GS.SetString("Use this item", "Użyj tego przedmiotu");
                                         if(ButtonButton.IsSelected && Input.GetMouseButtonDown(0)){
-                                            PS.MoveItem(Warning[1], "InUse");
+                                            PS.MoveItem(WarningItem, "InUse");
                                             ClearIt = true;
                                         }
                                         break;
                                     case "TRASH_ITEM":
                                         ButtonText.text = GS.SetString("Delete this item", "Usuń ten przedmiot");
                                         if(ButtonButton.IsSelected && Input.GetMouseButtonDown(0)){
-                                            PS.RemoveItem(GS.GetSemiClass(Warning[1], "mr_"));
+                                            PS.RemoveItem(WarningItem);
                                             ClearIt = true;
                                         }
                                         break;
@@ -2124,7 +2125,7 @@ public class NewMenuScript : MonoBehaviour {
                     GetTab.localScale = Vector3.one;
                     switch(Tab){
                         case "Stats":
-                            PMslots = new string[]{};
+                            PMslots = new JClass[]{};
                             SliderValues = new int[]{1,32,PMstats.Length};
                             if (justSwitched){
                                 GetTab.GetChild(0).GetComponent<Text>().text = "";
@@ -2138,7 +2139,7 @@ public class NewMenuScript : MonoBehaviour {
                             break;
                         case "Settings":
                             PMstats = new string[]{};
-                            PMslots = new string[]{};
+                            PMslots = new JClass[]{};
                             for(int B = 0; B < GetTab.childCount; B++){
                                 Text bT = GetTab.GetChild(B).GetComponent<Text>();
                                 ButtonScript bB = GetTab.GetChild(B).GetComponent<ButtonScript>();
@@ -2160,7 +2161,7 @@ public class NewMenuScript : MonoBehaviour {
                             break;
                         case "Profiles":
                             PMstats = new string[]{};
-                            PMslots = new string[]{};
+                            PMslots = new JClass[]{};
 
                             if (justSwitched)
                                 ProfileStrings = GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©");
@@ -2205,14 +2206,14 @@ public class NewMenuScript : MonoBehaviour {
                                 Transform InvSlot = GetTab.GetChild(set);
                                 int receiveIndex = set + (ScrollA * 10);
 
-                                if(receiveIndex < PMslots.Length && PMslots[receiveIndex] != ""){
+                                if(receiveIndex < PMslots.Length && PMslots[receiveIndex].Exists(JType.Profile_Item_ID) || receiveIndex < PMslots.Length && PMslots[receiveIndex].Exists(JType.Profile_Item_Type)){
                                     InvSlot.localScale = Vector3.one;
                                     InvSlot.transform.GetChild(0).transform.localScale = Vector3.zero;
                                     InvSlot.transform.GetChild(1).transform.localScale = Vector3.zero;
                                     InvSlot.transform.GetChild(2).transform.localScale = Vector3.zero;
                                     InvSlot.transform.GetChild(3).GetComponent<Text>().text = "";
                                     InvSlot.transform.GetChild(4).GetComponent<Text>().text = "";
-                                    switch(PMslots[receiveIndex]){
+                                    switch(PMslots[receiveIndex].GetString(JType.Profile_Item_Type)){
                                         case "MISCITEMS":
                                             InvSlot.transform.GetChild(1).transform.localScale = Vector3.one;
                                             InvSlot.transform.GetChild(3).GetComponent<Text>().text = GS.SetString("MISC", "RÓŻNE");
@@ -2244,7 +2245,7 @@ public class NewMenuScript : MonoBehaviour {
                                         default:
                                             InvSlot.transform.GetChild(0).transform.localScale = Vector3.one;
                                             InvSlot.transform.GetChild(2).transform.localScale = Vector3.one;
-                                            NMPBfunc(PMslots[receiveIndex], GS.GetSemiClass(PMslots[receiveIndex], "tp_"), new Transform[]{InvSlot.transform.GetChild(2), InvSlot.transform.GetChild(4)});
+                                            NMPBfunc(PMslots[receiveIndex], PMslots[receiveIndex].GetString(JType.Profile_Item_Type), new Transform[]{InvSlot.transform.GetChild(2), InvSlot.transform.GetChild(4)});
                                             break;
                                     }
                                 } else {
@@ -2255,7 +2256,7 @@ public class NewMenuScript : MonoBehaviour {
                             break;
                         case "no":
                             PMstats = new string[]{};
-                            PMslots = new string[]{};
+                            PMslots = new JClass[]{};
                             GetTab.GetChild(0).GetComponent<Text>().text = GS.SetString("This tab is available only in the main menu.", "Ta zakładka jest dostępna tylko w menu głównym.");
                             break;
                     }
@@ -2284,16 +2285,16 @@ public class NewMenuScript : MonoBehaviour {
                     case "LevelBar": cps.GetChild(1).GetComponent<Image>().fillAmount = (float)PS.Exp[1] / (float)PS.Exp[2]; break;
                     case "LevelData": cps.GetComponent<Text>().text = GS.SetString("Level ", "Poziom ") + PS.Exp[0] + "\n" + PS.Exp[1] + " / " + PS.Exp[2]; break;
                     case "ClothButton": 
-                        NMPBfunc("id_" + PS.cl_Clothes, "ClothButton", new Transform[]{cps.GetChild(0)}); 
-                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Clothes = "ClassicClothes";
+                        NMPBfunc(PS.cl_Clothes, "ClothButton", new Transform[]{cps.GetChild(0)});
+                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Clothes = PS.CreateItem("ClassicClothes", "Clothes");
                         break;
                     case "HatButton": 
-                        NMPBfunc("id_" + PS.cl_Hat, "HatButton", new Transform[]{cps.GetChild(0)}); 
-                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Hat = "Null";
+                        NMPBfunc(PS.cl_Hat, "HatButton", new Transform[]{cps.GetChild(0)});
+                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Hat = PS.CreateItem("Null");
                         break;
                     case "MiscButton": 
-                        NMPBfunc("id_" + PS.cl_Misc, "MiscButton", new Transform[]{cps.GetChild(0)}); 
-                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Misc = "Null";
+                        NMPBfunc(PS.cl_Misc, "MiscButton", new Transform[]{cps.GetChild(0)});
+                        if(cps.GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)) PS.cl_Misc = PS.CreateItem("Null");
                         break;
                     case "HairColor": 
                         cps.GetChild(0).GetComponent<Image>().color = PS.HairColors[PS.cl_Hair];
@@ -2361,20 +2362,20 @@ public class NewMenuScript : MonoBehaviour {
 
     }
 
-    void NMPBfunc(string ButtonData, string ButtonType, Transform[] ButtonParts){
+    void NMPBfunc(JClass ButtonData, string ButtonType, Transform[] ButtonParts){
 
         // Visuals
-        string achName = GS.GetSemiClass(ButtonData, "id_");
+        string achName = ButtonData.GetString(JType.Profile_Item_ID);
         if(ButtonType == "Achievements"){
             ButtonParts[0].GetComponent<Outline>().effectColor = new Color(0f,0f,0f,0f);
-            if(int.Parse(GS.GetSemiClass(ButtonData, "va_")) <= 0) achName = GS.GetSemiClass(ButtonData, "id_")+"-A";
-            else achName = GS.GetSemiClass(ButtonData, "id_")+"-B";
+            if(ButtonData.GetInt(JType.Profile_Achievement_Progress) <= 0) achName += "-A";
+            else achName += "-B";
         } else {
             ButtonParts[0].GetComponent<Outline>().effectColor = new Color(0f,0f,0f,1f);
         }
 
         bool hasIcon = false;
-        for(int gi = 0; gi < NMPMicons.Length; gi++) if (NMPMicons[gi].name == achName || (achName == "Null" && NMPMicons[gi].name == "Transparent")){
+        for(int gi = 0; gi < NMPMicons.Length; gi++) if (NMPMicons[gi].name == achName || ((achName == "Null" || achName == "") && NMPMicons[gi].name == "Transparent")){
             ButtonParts[0].GetComponent<Image>().sprite = NMPMicons[gi];
             hasIcon = true;
             break;
@@ -2382,8 +2383,8 @@ public class NewMenuScript : MonoBehaviour {
 
         if(!hasIcon) Debug.LogError("There is no icon for " + achName);
 
-        if(GS.ExistSemiClass(ButtonData, "am_"))
-            ButtonParts[1].GetComponent<Text>().text = GS.GetSemiClass(ButtonData, "am_");
+        if(ButtonData.Exists(JType.Profile_Item_Amount))
+            ButtonParts[1].GetComponent<Text>().text = ButtonData.GetInt(JType.Profile_Item_Amount).ToString();
 
         // Functionals
         ButtonScript butt;
@@ -2392,32 +2393,32 @@ public class NewMenuScript : MonoBehaviour {
 
             if(butt.IsSelected){
                 switch(ButtonType){
-                    case "ClothButton": WhatTabs.text = GS.SetString("Clothes - ", "Ubiór - ") + PS.GetProfileItemName(GS.GetSemiClass(ButtonData, "id_")); break;
+                    case "ClothButton": WhatTabs.text = GS.SetString("Clothes - ", "Ubiór - ") + PS.GetProfileItemName(ButtonData.GetString(JType.Profile_Item_ID)); break;
                     case "HatButton":
-                        if(GS.GetSemiClass(ButtonData, "id_") == "Null") WhatTabs.text = GS.SetString("No hat", "Brak czapki");
-                        else WhatTabs.text = GS.SetString("Hat - ", "Czapka - ") + PS.GetProfileItemName(GS.GetSemiClass(ButtonData, "id_"));
+                        if(ButtonData.GetString(JType.Profile_Item_ID) == "Null") WhatTabs.text = GS.SetString("No hat", "Brak czapki");
+                        else WhatTabs.text = GS.SetString("Hat - ", "Czapka - ") + PS.GetProfileItemName(ButtonData.GetString(JType.Profile_Item_ID));
                         break;
                     case "MiscButton":
-                        if(GS.GetSemiClass(ButtonData, "id_") == "Null") WhatTabs.text = GS.SetString("No cosmetics", "Brak ozdoby");
-                        else WhatTabs.text = GS.SetString("Cosmetic - ", "Ozdoba - ") + PS.GetProfileItemName(GS.GetSemiClass(ButtonData, "id_"));
+                        if(ButtonData.GetString(JType.Profile_Item_ID) == "Null") WhatTabs.text = GS.SetString("No cosmetics", "Brak ozdoby");
+                        else WhatTabs.text = GS.SetString("Cosmetic - ", "Ozdoba - ") + PS.GetProfileItemName(ButtonData.GetString(JType.Profile_Item_ID));
                         break;
                     case "Clothes": case "Kits":
-                        WhatTabs.text = PS.GetProfileItemName(GS.GetSemiClass(ButtonData, "id_"));
+                        WhatTabs.text = PS.GetProfileItemName(ButtonData.GetString(JType.Profile_Item_ID));
                         if(Input.GetMouseButtonDown(0) && PS.FindParentArray(ButtonData) == "InUse"){
                             Warning[0] = "NMPM_ItemInUse";
-                            Warning[1] = ButtonData;
+                            WarningItem = ButtonData;
                         } else if (Input.GetMouseButtonDown(0)){
                             Warning[0] = "NMPM_ItemPreview";
-                            Warning[1] = ButtonData;
+                            WarningItem = ButtonData;
                         }
                         break;
                     case "Achievements":
-                        if(int.Parse(GS.GetSemiClass(ButtonData, "va_")) <= 0) WhatTabs.text = PS.GetProfileItemName(GS.GetSemiClass(ButtonData, "id_"));
+                        if(ButtonData.GetInt(JType.Profile_Achievement_Progress) <= 0) WhatTabs.text = PS.GetProfileItemName(ButtonData.GetString(JType.Profile_Item_ID));
                         else WhatTabs.text = "???";
 
                         if(Input.GetMouseButtonDown(0)){
                             Warning[0] = "NMPM_Achievement";
-                            Warning[1] = ButtonData;
+                            WarningItem = ButtonData;
                         }
                         break;
                     default: break;
@@ -2427,47 +2428,53 @@ public class NewMenuScript : MonoBehaviour {
 
     }
 
+    JClass ProfileSlot(string type){
+        JClass slot = new JClass();
+        slot.SetString(JType.Profile_Item_Type, type);
+        return slot;
+    }
+
     void displayPMslots(string tabName){
         if(tabName == "Inventory"){
-            List<string> AddSlots = new List<string>();
+            List<JClass> AddSlots = new List<JClass>();
             // Add in use
             if(PS.InUse.Length > 0){
-                AddSlots.Add("INUSE"); for(int fill = 9; fill > 0; fill--) AddSlots.Add("");
+                AddSlots.Add(ProfileSlot("INUSE")); for(int fill = 9; fill > 0; fill--) AddSlots.Add(new JClass());
                 for(int ac = 0; ac < PS.InUse.Length; ac++){AddSlots.Add(PS.InUse[ac]);}
-                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add("Empty");
+                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add(ProfileSlot("Empty"));
             }
             // Add clothing
             if(PS.Clothes.Length > 0){
-                AddSlots.Add("CLOTHES"); for(int fill = 9; fill > 0; fill--) AddSlots.Add("");
+                AddSlots.Add(ProfileSlot("CLOTHES")); for(int fill = 9; fill > 0; fill--) AddSlots.Add(new JClass());
                 for(int ac = 0; ac < PS.Clothes.Length; ac++){AddSlots.Add(PS.Clothes[ac]);}
-                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add("Empty");
+                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add(ProfileSlot("Empty"));
             }
             // Add kits
             if(PS.Kits.Length > 0){
-                AddSlots.Add("KITS"); for(int fill = 9; fill > 0; fill--) AddSlots.Add("");
+                AddSlots.Add(ProfileSlot("KITS")); for(int fill = 9; fill > 0; fill--) AddSlots.Add(new JClass());
                 for(int ac = 0; ac < PS.Kits.Length; ac++){AddSlots.Add(PS.Kits[ac]);}
-                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add("Empty");
+                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add(ProfileSlot("Empty"));
             }
             // Add misc
             if(PS.MiscItems.Length > 0){
-                AddSlots.Add("MISCITEMS"); for(int fill = 9; fill > 0; fill--) AddSlots.Add("");
-                for(int ac = 0; ac < PS.MiscItems.Length; ac++){AddSlots.Add(PS.InUse[ac]);}
-                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add("Empty");
+                AddSlots.Add(ProfileSlot("MISCITEMS")); for(int fill = 9; fill > 0; fill--) AddSlots.Add(new JClass());
+                for(int ac = 0; ac < PS.MiscItems.Length; ac++){AddSlots.Add(PS.MiscItems[ac]);}
+                for(int fillback = 10 - AddSlots.ToArray().Length%10; fillback > 0; fillback--) AddSlots.Add(ProfileSlot("Empty"));
             }
             PMslots = AddSlots.ToArray();
         } else if (tabName == "Achievements"){
-            List<string> AddAch = new List<string>();
+            List<JClass> AddAch = new List<JClass>();
             // Add achievements
             if(PS.Achievements.Length > 0){
-                AddAch.Add("ACHIEVEMENTS"); for(int fill = 9; fill > 0; fill--) AddAch.Add("");
+                AddAch.Add(ProfileSlot("ACHIEVEMENTS")); for(int fill = 9; fill > 0; fill--) AddAch.Add(new JClass());
                 for(int ac = 0; ac < PS.Achievements.Length; ac++){AddAch.Add(PS.Achievements[ac]);}
-                for(int fillback = 10 - AddAch.ToArray().Length%10; fillback > 0; fillback--) AddAch.Add("Empty");
+                for(int fillback = 10 - AddAch.ToArray().Length%10; fillback > 0; fillback--) AddAch.Add(ProfileSlot("Empty"));
             }
             // Add trophies
             if(PS.Trophies.Length > 0){
-                AddAch.Add("TROPHIES"); for(int fill = 9; fill > 0; fill--) AddAch.Add("");
+                AddAch.Add(ProfileSlot("TROPHIES")); for(int fill = 9; fill > 0; fill--) AddAch.Add(new JClass());
                 for(int ac = 0; ac < PS.Trophies.Length; ac++){AddAch.Add(PS.Trophies[ac]);}
-                for(int fillback = 10 - AddAch.ToArray().Length%10; fillback > 0; fillback--) AddAch.Add("Empty");
+                for(int fillback = 10 - AddAch.ToArray().Length%10; fillback > 0; fillback--) AddAch.Add(ProfileSlot("Empty"));
             }
             PMslots = AddAch.ToArray();
         }

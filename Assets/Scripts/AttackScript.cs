@@ -1077,10 +1077,14 @@ public class AttackScript : MonoBehaviour {
                             DamageMultip *= 2f;
                         }
                     }
+                    
                     ObjectHit.transform.root.GetComponent<MobScript>().Hurt(AttackMobDamage * DamageMultip, Attacker, true, HittedPositon, AttackType, ObjectHit);
                     ObjectHit.transform.root.GetComponent<MobScript>().PushbackForce = new Vector3(this.transform.forward.x * AttackPushForce[0], AttackPushForce[1], this.transform.forward.z * AttackPushForce[0]);
                     ObjectHit.transform.root.GetComponent<MobScript>().ReturnPushBack = 1f;
-                    if(Ach_Knife == 1 && ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[0] <= 0f) GS.PS.AchProg("Ach_Shanked", "0");
+                    
+                    if(Ach_Knife == 1 && ObjectHit.transform.root.GetComponent<MobScript>().MobHealth[0] <= 0f) 
+                        GS.PS.AchProg("Ach_Shanked", -1);
+                    
                     int Chance = Random.Range(0, 100);
                     if (GunName == "FlameThrower") {
                         ObjectHit.transform.root.GetComponent<MobScript>().Fire = Mathf.Clamp(ObjectHit.transform.root.GetComponent<MobScript>().Fire + 5f, 15f, 100f);
