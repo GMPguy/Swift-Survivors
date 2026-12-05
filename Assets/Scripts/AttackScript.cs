@@ -1128,7 +1128,7 @@ public class AttackScript : MonoBehaviour {
                     MS.ReturnPushBack = 1f;
                     
                     if(Ach_Knife == 1 && MS.MobHealth[0] <= 0f) 
-                        GS.PS.AchProg("Ach_Shanked", "0");
+                        GS.PS.AchProg("Ach_Shanked", 0);
                     
                     int Chance = Random.Range(0, 100);
                     if (GunName == "FlameThrower") {
