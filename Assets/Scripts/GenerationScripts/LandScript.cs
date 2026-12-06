@@ -22,13 +22,22 @@ public class LandScript : MonoBehaviour {
     public RoundScript RS;
     public GameObject MainPlayer;
     public List<GameObject> Waters;
-    public GameObject GrassAnchor;
-    public GameObject[] Grasses;
-    Color32[] GrassColor;
     public BiomeConfig Biome;
     Vector3 PreviousCampos = new Vector3(1000f, 0f, 1000f);
     Color PrevSkyColor;
     // References
+
+    // Grass logic
+    public GameObject GrassAnchor;
+    public GameObject[] Grasses;
+    public GameObject GrassTemplate;
+    
+    int prevGrassQuality = -1;
+    Color32[] GrassColor;
+    Transform[,] Grass_Transforms;
+    MeshRenderer[,] Grass_Renderers;
+    MeshFilter[,] Grass_MeshFilters;
+    // Grass logic
 
     // Activate stuff
     public bool Generated = false;
@@ -586,15 +595,43 @@ public class LandScript : MonoBehaviour {
 
     public void DrawGrass() {
 
-        float Quality = (float)GameObject.Find("_GameScript").GetComponent<GameScript>().GrassQuality / 4f;
-        float Distance = Mathf.Lerp(0f, RS.Map_Biome.Atmospheres[RS.Map_BiomeAtmosphere].FogDistance.y / 3f, Quality);
+        int Quality = (int) (GameObject.Find("_GameScript").GetComponent<GameScript>().GrassQuality / 4f);
+        int Distance = (int) Mathf.Lerp(0f, RS.Map_Biome.Atmospheres[RS.Map_BiomeAtmosphere].FogDistance.y / 3f, Quality);
+
         int GrassQuality = GameObject.Find("_GameScript").GetComponent<GameScript>().GrassQuality switch {
             0 or 1 => 5,
             _ => 5
         };
 
+        // Set up grasses
+        if ((int)Quality != prevGrassQuality) {
+            // Remove previous
+            for (int dg = GrassAnchor.transform.childCount - 1; dg > 0; dg--)
+                Destroy(GrassAnchor.transform.GetChild(dg).gameObject);
+
+            // Spawn new gras
+            Grass_Transforms = new Transform [Distance, Distance];
+            Grass_Renderers = new MeshRenderer [Distance, Distance];
+            Grass_MeshFilters = new MeshFilter [Distance, Distance];
+
+            for (int GrassX = 0; GrassX < Distance; GrassX ++) {
+                for (int GrassZ = 0; GrassZ < Distance; GrassZ ++) {
+                    int newID = GrassX * (int)Distance + GrassZ;
+                    GameObject newGrass = Instantiate(GrassTemplate, GrassAnchor.transform);
+
+                    Grass_Transforms[GrassX, GrassZ] = newGrass.transform;
+                    Grass_Renderers[GrassX, GrassZ] = newGrass.transform.GetChild(0).GetComponent<MeshRenderer>();
+                    Grass_MeshFilters[GrassX, GrassZ] = newGrass.transform.GetChild(0).GetComponent<MeshFilter>();
+                }
+            }
+
+            prevGrassQuality = Quality;
+        }
+
+        // Draw grasses
         if ((Vector3.Distance(new Vector3(GameObject.Find("MainCamera").transform.position.x, 0f, GameObject.Find("MainCamera").transform.position.z), PreviousCampos) > Distance / 2f) && GS.GameModePrefab.x == 0) {// && RS.GetComponent<RoundScript>().GotTerrain != null && RS.GetComponent<RoundScript>().GotTerrain.GetComponent<BiomeInfo>() != null) {
             PrevSkyColor = GameObject.Find("Sun").GetComponent<Light>().color;
+
             // Set grasses colors
             foreach (GameObject GetGrass in Grasses) {
                 if (GetGrass.GetComponent<MeshRenderer>() != null) {
@@ -648,12 +685,14 @@ public class LandScript : MonoBehaviour {
 
             PreviousCampos = new Vector3((int)(GameObject.Find("MainCamera").transform.position.x / 5f) * 5f, 0f, (int)(GameObject.Find("MainCamera").transform.position.z / 5f) * 5f);
             GrassAnchor.transform.position = PreviousCampos;
-            foreach (Transform cleanGrass in GrassAnchor.transform) {
-                Destroy(cleanGrass.gameObject);
-            }
 
             for (int GrassX = 0; GrassX < Distance; GrassX ++) {
                 for (int GrassZ = 0; GrassZ < Distance; GrassZ ++) {
+                    Transform GrassTransform = Grass_Transforms[GrassX, GrassZ];
+                    MeshRenderer GrassRenderer = Grass_Renderers[GrassX, GrassZ];
+                    MeshFilter GrassFiler = Grass_MeshFilters[GrassX, GrassZ];
+                    GrassRenderer.enabled = false;
+
                     if (CheckGrassPosition(GrassQuality, new Vector3(PreviousCampos.x - (Distance * 2.5f) + (GrassX * 5f) + 2.4f, 1000f, PreviousCampos.z - (Distance * 2.5f) + (GrassZ * 5f) + 2.4f), out Vector3 point, out Vector3 normal)) {
                         Vector3 PlantedPos = point;
                         float PerlinA = GS.FixedPerlinNoise(PlantedPos.x / 2f, PlantedPos.z / 2f);
@@ -662,19 +701,26 @@ public class LandScript : MonoBehaviour {
                         float2 grassMargins = GetNoise(PlantedPos.x, PlantedPos.z, 1);
                         grassMargins.x *= Biome.Grasses.Length - .01f;
                         grassMargins.y *= Biome.Grasses.Length - .01f;
+
                         GameObject ToInstantiante = Biome.Grasses[(int)Mathf.Lerp(grassMargins.x, grassMargins.y, PerlinA)];
 
                         if (ToInstantiante != null) {
-                            GameObject PlantGrass = Instantiate(ToInstantiante) as GameObject;
-                            PlantGrass.transform.forward = normal;
-                            if (Vector3.Distance(PlantGrass.transform.forward, Vector3.up) < 0.5f) {
-                                PlantGrass.transform.position = PlantedPos + new Vector3(Mathf.Lerp(-0.5f, 0.5f, PerlinA), 0f, Mathf.Lerp(-0.5f, 0.5f, PerlinB));
-                                PlantGrass.transform.forward = normal;
-                                PlantGrass.transform.SetParent(GrassAnchor.transform);
-                                PlantGrass.transform.Rotate(new Vector3(0f, 0f, PerlinA * 90f));
-                                PlantGrass.transform.localScale = Vector3.one * Mathf.Lerp(1f, 1.5f, PerlinB);
-                            } else {
-                                Destroy(PlantGrass.gameObject);
+                            MeshRenderer SourceRenderer = ToInstantiante.GetComponent<MeshRenderer>();
+                            MeshFilter SourceMeshFilter = ToInstantiante.GetComponent<MeshFilter>();
+                            GrassRenderer.sharedMaterials = SourceRenderer.sharedMaterials;
+                            GrassRenderer.shadowCastingMode = Quality <= 0.5f
+                                ? UnityEngine.Rendering.ShadowCastingMode.Off
+                                : UnityEngine.Rendering.ShadowCastingMode.TwoSided;
+                            GrassRenderer.receiveShadows = SourceRenderer.receiveShadows;
+                            GrassFiler.sharedMesh = SourceMeshFilter.sharedMesh;
+
+                            GrassTransform.forward = normal;
+                            if (Vector3.Distance(GrassTransform.forward, Vector3.up) < 0.5f) {
+                                GrassTransform.position = PlantedPos + new Vector3(Mathf.Lerp(-0.5f, 0.5f, PerlinA), 0f, Mathf.Lerp(-0.5f, 0.5f, PerlinB));
+                                GrassTransform.forward = normal;
+                                GrassTransform.Rotate(new Vector3(0f, 0f, PerlinA * 90f));
+                                GrassTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.5f, PerlinB);
+                                GrassRenderer.enabled = true;
                             }
                         }
                     }

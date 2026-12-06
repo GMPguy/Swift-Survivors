@@ -47,7 +47,7 @@ x Reduce setdestination
 
 x Huts on sea are flipped
 x Spawn normal
-- Fix grass spawning method
+x Fix grass spawning method
 
 x disable updates for mobs and interactable updates - when the game is paused
 x Move updates for mobs and interactables to a different loop
@@ -80,7 +80,7 @@ x Dirty punishment makes you drunk
 	x Improve buff saving
 
 x Pre nuke effects
-- Black sun
+? Black sun
 x Change fog model
 x Changing options at runtime warning
 x Kill function
@@ -151,11 +151,14 @@ x Skybox uv map fix
 	x Inventory and equipment does not carry over
 	x Fix spawners
 	x Fix crafting recipes
-	- Fix canvas item info
+	x Fix canvas item info
 	x Find a way to add JClasses in inspector
-	- Turn options into JClasses
+	x Turn options into JClasses
 	x Both flashlights don't work
 	x Ammo items don't work in Casual mode
+	- Profile saving
+	- Run saving
+	- Message saving
 
 - Fix horde mode
     - Can jump out of a trench
