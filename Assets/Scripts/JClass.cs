@@ -355,7 +355,7 @@ public enum JType {
     HungerCurrent,
     HungerMaximum,
     HighestScore,
-    Hints,
+    Options_Hints,
     Options_HoloSight,
     Options_HudColor,
     Options_Hue,
@@ -415,10 +415,10 @@ public enum JType {
     RoundSettings,
     ScoreSave,
     BlackSceneColor,
-    SkyboxType,
+    Options_SkyboxType,
     SaveName,
     SaveScore,
-    SoundVolume,
+    Options_SoundVolume,
     PopupSource,
     RoundsSeed,
     Statistics,
@@ -429,8 +429,8 @@ public enum JType {
     TotalScore,
     TotalWaves,
     PopupType,
-    UiResolutionX,
-    UiResolutionY,
+    Options_UiResolutionX,
+    Options_UiResolutionY,
     VariableAStat,
     AchievementCarp,
     AchievementGarbage,
@@ -495,7 +495,9 @@ public enum JType {
     Stats_MostRounds,
     Stats_MostCasualRounds,
     Stats_MostWaves,
-    Stats_LongestSurvivedTime
+    Stats_LongestSurvivedTime,
+    Options_MainResolutionX,
+    Options_MainResolutionY
 }
 
 public enum JTemplate {

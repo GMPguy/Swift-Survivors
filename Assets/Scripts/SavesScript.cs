@@ -16,9 +16,25 @@ public class SavesScript : MonoBehaviour {
             new JFloat (JType.Options_CameraBobbing, 1f),
             new JFloat (JType.Options_CameraShifting, 1f),
             new JFloat (JType.Options_MasterVolume, 1f),
-            new JFloat (JType.SoundVolume, 1f),
+            new JFloat (JType.Options_SoundVolume, 1f),
             new JFloat (JType.Options_MusicVolume, .5f),
-            new JFloat (JType.Options_FieldOfView, 90f)
+            new JFloat (JType.Options_FieldOfView, 90f),
+            new JInt (JType.Options_LaserColor, 0),
+            new JInt (JType.Options_HoloSight, 0),
+            new JInt (JType.Options_GraphicsQuality, 2),
+            new JInt (JType.Options_FoliageQuality, 0),
+            new JInt (JType.Options_ParticlesQuality, 1),
+            new JInt (JType.Options_LightingQuality, 1),
+            new JInt (JType.Options_FrameRateCap, 60),
+            new JInt (JType.Options_DestructionQuality, 1),
+            new JInt (JType.Options_EffectsQuality, 1),
+            new JString (JType.Options_HudColor, "White"),
+            new JString (JType.Options_Hints, ""),
+            new JInt (JType.Options_SkyboxType, 0),
+            new JInt (JType.Options_MainResolutionX, 800),
+            new JInt (JType.Options_MainResolutionY, 600),
+            new JInt (JType.Options_UiResolutionX, 800),
+            new JInt (JType.Options_UiResolutionY, 600)
         });
     }
 
