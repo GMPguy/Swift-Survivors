@@ -646,10 +646,10 @@ public class NewMenuScript : MonoBehaviour {
                     break;
                 case "EraseProfile":
                     string TheProfile = "";
-                    foreach(string CheckProf in GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©")) if(GS.GetSemiClass(CheckProf, "ID_", "®") == Warning[1])
-                        TheProfile = GS.GetSemiClass(CheckProf, "PN_", "®");
+                    foreach(SavesScript.SaveData_Profile CheckProf in SavesScript.Profiles) if(CheckProf.ProfileID.ToString() == Warning[1])
+                        TheProfile = CheckProf.Profilename;
 
-                    if (GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©").Length > 1){
+                    if (SavesScript.Profiles.Length > 1){
                         WarningAddData = new string[]{
                             "Default",
                             GS.SetString("DELETE PROFILE?", "USUNĄĆ TEN PROFIL?"),
@@ -777,8 +777,8 @@ public class NewMenuScript : MonoBehaviour {
                                         ButtonText.text = GS.SetString("Delete it", "Usuń go");
                                         if(ButtonButton.IsSelected && Input.GetMouseButtonDown(0)){
                                             int BackUp = 1337;
-                                            foreach(string CheckProfile in GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©")) if(GS.GetSemiClass(CheckProfile, "ID_", "®") != Warning[1])
-                                                BackUp = int.Parse(GS.GetSemiClass(CheckProfile, "ID_", "®"));
+                                            foreach(SavesScript.SaveData_Profile CheckProfile in SavesScript.Profiles) if(CheckProfile.ProfileID.ToString() != Warning[1])
+                                                BackUp = CheckProfile.ProfileID;
                                             PS.SaveProfile(-PS.ProfileID);
                                             PS.SaveProfile(BackUp);
                                             CurrentWindow = "Main";
@@ -2047,7 +2047,7 @@ public class NewMenuScript : MonoBehaviour {
     }
 
     string prevTab = ";";
-    string[] ProfileStrings;
+    SavesScript.SaveData_Profile[] ProfileStrings;
 
     void WhileProfileMenu(string Tab = ""){
 
@@ -2164,7 +2164,7 @@ public class NewMenuScript : MonoBehaviour {
                             PMslots = new JClass[]{};
 
                             if (justSwitched)
-                                ProfileStrings = GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©");
+                                ProfileStrings = SavesScript.Profiles;
 
                             for(int P = 0; P < ProManButtons.Length; P++){
                                 if(P == ProfileStrings.Length){
@@ -2175,10 +2175,10 @@ public class NewMenuScript : MonoBehaviour {
                                         InputTopic = "NewProfile";
                                     }
                                 } else if(P < ProfileStrings.Length){
-                                    GetTab.GetChild(P).GetChild(0).GetComponent<Text>().text = GS.GetSemiClass(ProfileStrings[P], "PN_", "®");
+                                    GetTab.GetChild(P).GetChild(0).GetComponent<Text>().text = ProfileStrings[P].Profilename;
                                     GetTab.GetChild(P).GetChild(1).localScale = Vector3.zero;
                                     GetTab.GetChild(P).GetChild(2).localScale = Vector3.one;
-                                    if(GS.GetSemiClass(ProfileStrings[P], "ID_", "®") == PS.ProfileID.ToString()) {
+                                    if(ProfileStrings[P].ProfileID == PS.ProfileID) {
                                         GetTab.GetChild(P).GetChild(0).GetComponent<Text>().color = new Color32(125, 255, 125, 255);
                                         GetTab.GetChild(P).GetChild(2).GetComponent<Image>().color = new Color32(125, 255, 125, 255);
                                     } else {
@@ -2187,7 +2187,7 @@ public class NewMenuScript : MonoBehaviour {
                                     }
                                     if(ProManButtons[P].IsSelected && Input.GetMouseButtonDown(0)){
                                         PS.SaveProfile(-1);
-                                        PS.SaveProfile(int.Parse(GS.GetSemiClass(ProfileStrings[P], "ID_", "®")));
+                                        PS.SaveProfile(ProfileStrings[P].ProfileID);
                                     }
                                 } else {
                                     GetTab.GetChild(P).GetChild(0).GetComponent<Text>().text = "";
@@ -2685,8 +2685,8 @@ public class NewMenuScript : MonoBehaviour {
             List<string> ParseNames = new List<string>();
             if(PlayerPrefs.HasKey("Saves") && WhichArray == 0)
                 foreach(JClass GitSave in GS.ListSaveFiles()) ParseNames.Add(GitSave.GetString(JType.Save_Name));
-            else if(PlayerPrefs.HasKey("ProfileSaves") && WhichArray == 1)
-                foreach(string GitSave in GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©")) ParseNames.Add(GS.GetSemiClass(GitSave, "PN_", "®"));
+            else if(SavesScript.Profiles.Length > 0 && WhichArray == 1)
+                foreach(SavesScript.SaveData_Profile profile in SavesScript.Profiles) ParseNames.Add(profile.Profilename);
 
             CheckNames = ParseNames.ToArray();
 

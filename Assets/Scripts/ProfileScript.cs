@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System.Globalization;
 
 public class ProfileScript : MonoBehaviour{
 
@@ -114,54 +113,80 @@ public class ProfileScript : MonoBehaviour{
     public void SaveProfile(int What){
         GS = this.GetComponent<GameScript>();
 
-        string[] PrevProfs = GS.ListSemiClass(PlayerPrefs.GetString("ProfileSaves"), "©");
+        SavesScript.SaveData_Profile[] PrevProfs = SavesScript.Profiles;
         switch(What){
             case -1: // Save profile
 
-                string DataToSave = "ID_" + ProfileID.ToString() +
-                "®PN_" + Profilename +
-                "®RecDat_" + RecordDate +
-                "®LVL_" + Exp[0].ToString() +
-                "®EXP_" + Exp[1].ToString() +
+                SavesScript.SaveData_Profile DataToSave = new SavesScript.SaveData_Profile{
+                    ProfileID = ProfileID,
+                    Profilename = Profilename,
+                    Exp = Exp,
+                    Statistics = Statistics,
+                    RecordDate = RecordDate,
+                    Records = Records,
+                    cl_Clothes = cl_Clothes,
+                    cl_Hat = cl_Hat,
+                    cl_Misc = cl_Misc,
+                    cl_Skin = cl_Skin,
+                    SkinColors = SkinColors,
+                    cl_Hair = cl_Hair,
+                    HairColors = HairColors,
+                    cl_Body = cl_Body,
+                    InUse = InUse,
+                    MiscItems = MiscItems,
+                    Clothes = Clothes,
+                    Kits = Kits,
+                    Achievements = Achievements,
+                    Trophies = Trophies
+                };
 
-                "®clHr_" + cl_Hair +
-                "®clSk_" + cl_Skin +
-                "®clBt_" + cl_Body + "®©";
-                
-                for (int AddOld = 0; AddOld < PrevProfs.Length; AddOld++) 
-                    if (GS.GetSemiClass(PrevProfs[AddOld], "ID_", "®") != ProfileID.ToString()) 
-                        DataToSave += PrevProfs[AddOld] + "©";
-
-                PlayerPrefs.SetString("ProfileSaves", DataToSave);
+                List<SavesScript.SaveData_Profile> UpdatedProfiles = new List<SavesScript.SaveData_Profile>();
+                foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                    if(profile != null && profile.ProfileID != ProfileID)
+                        UpdatedProfiles.Add(profile);
+                UpdatedProfiles.Add(DataToSave);
+                SavesScript.Profiles = UpdatedProfiles.ToArray();
                 break;
             default: // Load or delete profile of ID
                 if(What < 0){
 
-                    string RemainingData = "";
-                    for (int AddOld = 0; AddOld < PrevProfs.Length; AddOld++) 
-                        if (GS.GetSemiClass(PrevProfs[AddOld], "ID_", "®") != Mathf.Abs(What).ToString()) 
-                            RemainingData += PrevProfs[AddOld] + "©";
-
-                    PlayerPrefs.SetString("ProfileSaves", RemainingData);
+                    List<SavesScript.SaveData_Profile> RemainingProfiles = new List<SavesScript.SaveData_Profile>();
+                    foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                        if(profile != null && profile.ProfileID != Mathf.Abs(What))
+                            RemainingProfiles.Add(profile);
+                    SavesScript.Profiles = RemainingProfiles.ToArray();
 
                 } else {
 
-                    string GottenProfile = GS.GetSemiClass(PlayerPrefs.GetString("ProfileSaves"), "ID_" + What.ToString(), "©");
-                    if (GottenProfile != ""){
+                    SavesScript.SaveData_Profile GottenProfile = null;
+                    foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                        if(profile != null && profile.ProfileID == What){
+                            GottenProfile = profile;
+                            break;
+                        }
+
+                    if (GottenProfile != null){
                         // Loading that profile
-                        ProfileID = What;
-                        Profilename = GS.GetSemiClass(GottenProfile, "PN_", "®");
-                        
-                        RecordDate = int.Parse(GS.GetSemiClass(GottenProfile, "RecDat_", "®"));
-                        Exp = new int[]{int.Parse(GS.GetSemiClass(GottenProfile, "LVL_", "®")), int.Parse(GS.GetSemiClass(GottenProfile, "EXP_", "®")), 9999};
-                        Exp[2] = Exp[0] * 5000;
-
-                        cl_Hair = int.Parse(GS.GetSemiClass(GottenProfile, "clHr_", "®"));
-                        cl_Skin = int.Parse(GS.GetSemiClass(GottenProfile, "clSk_", "®"));
-                        cl_Body = float.Parse(GS.GetSemiClass(GottenProfile, "clBt_", "®"), CultureInfo.InvariantCulture);
-
-                        AddAchievementsAndStuff("Add");
-                        AddAchievementsAndStuff(GS.GetSemiClass(GottenProfile, "ach_", "®"));
+                        ProfileID = GottenProfile.ProfileID;
+                        Profilename = GottenProfile.Profilename;
+                        Exp = GottenProfile.Exp;
+                        Statistics = GottenProfile.Statistics;
+                        RecordDate = GottenProfile.RecordDate;
+                        Records = GottenProfile.Records;
+                        cl_Clothes = GottenProfile.cl_Clothes;
+                        cl_Hat = GottenProfile.cl_Hat;
+                        cl_Misc = GottenProfile.cl_Misc;
+                        cl_Skin = GottenProfile.cl_Skin;
+                        SkinColors = GottenProfile.SkinColors;
+                        cl_Hair = GottenProfile.cl_Hair;
+                        HairColors = GottenProfile.HairColors;
+                        cl_Body = GottenProfile.cl_Body;
+                        InUse = GottenProfile.InUse;
+                        MiscItems = GottenProfile.MiscItems;
+                        Clothes = GottenProfile.Clothes;
+                        Kits = GottenProfile.Kits;
+                        Achievements = GottenProfile.Achievements;
+                        Trophies = GottenProfile.Trophies;
 
                     } else {
                         // That profile does not exist, creating a new one

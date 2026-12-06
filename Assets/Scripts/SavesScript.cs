@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SavesScript : MonoBehaviour {
     
+    [System.Serializable]
     public class SaveData_Basic {
         public JClass Options = new ( new JEntry [] {
             new JString (JType.Options_Language, "English"),
@@ -20,5 +21,36 @@ public class SavesScript : MonoBehaviour {
             new JFloat (JType.Options_FieldOfView, 90f)
         });
     }
+
+    [System.Serializable]
+    public class SaveData_Profile {
+        public int ProfileID = 0;
+        public string Profilename = "";
+
+        public int[] Exp = {1,0,0};
+
+        public JClass Statistics = new JClass();
+        public int RecordDate = 0;
+        public List<JClass> Records = new List<JClass>();
+
+        public JClass cl_Clothes = new JClass();
+        public JClass cl_Hat = new JClass();
+        public JClass cl_Misc = new JClass();
+        public int cl_Skin = 0;
+        public Color[] SkinColors;
+        public int cl_Hair = 0;
+        public Color[] HairColors;
+        public float cl_Body = 0.5f;
+
+        public JClass[] InUse = {};
+        public JClass[] MiscItems = {};
+        public JClass[] Clothes = {};
+        public JClass[] Kits = {};
+
+        public JClass[] Achievements = {};
+        public JClass[] Trophies = {};
+    }
+
+    public static SaveData_Profile[] Profiles = new SaveData_Profile[0];
 
 }
