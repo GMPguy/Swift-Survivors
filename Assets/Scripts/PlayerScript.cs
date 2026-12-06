@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Unity.Mathematics;
 using Random=UnityEngine.Random;
+using System;
 
 public class PlayerScript : MonoBehaviour {
 
@@ -1803,7 +1804,7 @@ public class PlayerScript : MonoBehaviour {
             currBuild = "";
             int currID = Inventory[CurrentItemHeld].GetInt(JType.ID);
             switch(currID) {
-                case 1: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 70: case 71: case 72: case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 106: case 116: case 117: case 118: case 119: case 120: case 121: case 122: case 123: case 161: case 163: case 164: case 165: case 166: case 167: case 169: case 170: case 181: case 182: case 184: case 187:
+                case 1: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 70: case 71: case 72: case 73: case 74: case 75: case 76: case 77: case 78: case 79: case 80: case 81: case 82: case 83: case 84: case 106: case 116: case 117: case 118: case 119: case 120: case 121: case 122: case 123: case 161: case 163: case 164: case 165: case 166: case 167: case 169: case 170: case 181: case 182: case 184: case 187: case 194: case 195: case 196: case 197:
                     // Check if using
                     int use = 0;
 
@@ -1817,6 +1818,7 @@ public class PlayerScript : MonoBehaviour {
                     // Get Food info
                     int DrinkOrWhat = 0; // 0 Eat   1 Drink   2 Other
                     float HungerToAddSub = 0f;
+                    float MaxFoodPointsToAddSub = 0f;
                     float HealthToAddSub = 0f;
                     string HealthDamage = "";
                     float HydrationToAdd = 0f;
@@ -2376,6 +2378,42 @@ public class PlayerScript : MonoBehaviour {
                             FoodColor = PlantScript.GetBerryColor(safety);
                             FlashColor = new Color32(128, 255, 0, 155);
                             break;
+                        case 194:
+                            FoodName = GS.SetString("Tea", "Herbatę");
+                            DrinkOrWhat = 1;
+                            HydrationToAdd = 30f;
+                            TirednessToAdd = -25f;
+                            ColdnessToAdd = -25f;
+                            FoodColor = new Color32(164, 88, 72, 0);
+                            FlashColor = new Color32(128, 255, 255, 155);
+                            break;
+                        case 195:
+                            FoodName = GS.SetString("Sage tea", "Herbatę z szałwią");
+                            DrinkOrWhat = 1;
+                            HydrationToAdd = 30f;
+                            InfectionToAdd = -30f;
+                            RadioactivityToAdd = -30f;
+                            FoodColor = new Color32(177, 178, 145, 0);
+                            FlashColor = new Color32(128, 255, 255, 155);
+                            break;
+                        case 196:
+                            FoodName = GS.SetString("Nettle tea", "Herbatę z pokrzywą");
+                            DrinkOrWhat = 1;
+                            HydrationToAdd = 30f;
+                            HealthToAddSub = 30f;
+                            HungerToAddSub = 30f;
+                            FoodColor = new Color32(185, 171, 75, 0);
+                            FlashColor = new Color32(128, 255, 255, 155);
+                            break;
+                        case 197:
+                            FoodName = GS.SetString("Mint tea", "Herbatę z miętą");
+                            DrinkOrWhat = 1;
+                            HydrationToAdd = 30f;
+                            MaxFoodPointsToAddSub = -Mathf.Floor(Food[1] / 2f);
+                            StaminaToAdd = Energy[1] - Energy[0];
+                            FoodColor = new Color32(217, 149, 101, 0);
+                            FlashColor = new Color32(128, 255, 255, 155);
+                            break;
                     }
 
                     // Get Food info
@@ -2397,6 +2435,7 @@ public class PlayerScript : MonoBehaviour {
                         Drunkenness += DrunkToAdd;
                         Energy[0] += StaminaToAdd;
                         Coldness += ColdnessToAdd;
+                        Food[1] = Math.Max(Food[1] + MaxFoodPointsToAddSub, 10);
 
                         if (NicotineToAdd) {
                             Nicotined = true;
@@ -2453,6 +2492,8 @@ public class PlayerScript : MonoBehaviour {
                             MessageAboutIt += GS.SetString(" (Stamina " + (int)StaminaToAdd + ")", " (Wytrzymałość " + (int)StaminaToAdd + ")");
                         if (NicotineToAdd)
                             MessageAboutIt += GS.SetString(" (Hunger suppressed)", " (Głód stłumiony)");
+                        if (MaxFoodPointsToAddSub != 0) 
+                            MessageAboutIt += GS.SetString(" (Max hunger " + (int)StaminaToAdd + ")", " (Maks. głód " + (int)StaminaToAdd + ")");
 
                         MainCanvas.Flash(FlashColor, new float[]{0.5f, 0.5f});
                         GS.Mess(MessageAboutIt, "Good");
@@ -5248,7 +5289,7 @@ public class PlayerScript : MonoBehaviour {
             case 112:
                 PlayThis = "Crossbow-" + WhatAnim;
                 break;
-            case 122:
+            case 122: case 194: case 195: case 196: case 197:
                 PlayThis = "Cup-" + WhatAnim;
                 break;
             case 128:

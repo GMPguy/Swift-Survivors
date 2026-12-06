@@ -2111,7 +2111,23 @@ public class GameScript : MonoBehaviour {
                     new JFloat (JType.VariableA, 100f)
                 }),
                 new (10f, 0f, 0f)
-            )
+            ),
+            new(this, new string[]{"Tea", "Herbata"},
+                new string[]{"A cup of black tea. Can rehydrate you, warm you up, and alleviate a bit of tiredness.", "Filiżanka czarnej herbaty. Nawadnia, ociepla, i pozbywa się trochę zmęczenia."},
+                new JClass (194, JTemplate.BasicItemStackable)
+            ),
+            new(this, new string[]{"Sage tea", "Herbatka z szałwii"},
+                new string[]{"A cup of sage tea. Can rehydrate you, and heal a bit of most sicknesses. Also good for a hangover.", "Filiżanka naparu z szałwii. Nawadnia, i leczy choroby. Dobra na kaca."},
+                new JClass (195, JTemplate.BasicItemStackable)
+            ),
+            new(this, new string[]{"Nettle tea", "Herbatka z pokrzywy"},
+                new string[]{"A cup of nettle tea. Can rehydrate you, feed you, and restore some of your health.", "Filiżanka naparu z pokrzywy. Nawadnia, napełnia, i przywraca trochę zdrowia."},
+                new JClass (196, JTemplate.BasicItemStackable)
+            ),
+            new(this, new string[]{"Mint tea", "Herbatka z mięty"},
+                new string[]{"A cup of mint tea. Can rehydrate you, restore your stamina, and reset your food points.", "Filiżanka naparu z mięty. Nawadnia, przywraca wytrzymałość, oraz resetuje punkty jedzenia."},
+                new JClass (197, JTemplate.BasicItemStackable)
+            ),
         };
 
         // filler
