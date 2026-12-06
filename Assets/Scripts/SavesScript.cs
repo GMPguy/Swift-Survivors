@@ -38,8 +38,13 @@ public class SavesScript : MonoBehaviour {
         });
     }
 
+    // TODO: Save profiles
+    public class SaveData_Profiles {
+        public SaveData_ProfileEntry[] Profiles;
+    }
+
     [System.Serializable]
-    public class SaveData_Profile {
+    public class SaveData_ProfileEntry {
         public int ProfileID = 0;
         public string Profilename = "";
 
@@ -66,7 +71,5 @@ public class SavesScript : MonoBehaviour {
         public JClass[] Achievements = {};
         public JClass[] Trophies = {};
     }
-
-    public static SaveData_Profile[] Profiles = new SaveData_Profile[0];
 
 }

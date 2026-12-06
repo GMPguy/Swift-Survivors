@@ -6,7 +6,9 @@ public class ProfileScript : MonoBehaviour{
 
     // Variables
     GameScript GS;
+    public static SavesScript.SaveData_ProfileEntry[] Profiles = new SavesScript.SaveData_ProfileEntry[0];
 
+    // Profile variables
     public int ProfileID = 0;
     public string Profilename = "";
 
@@ -113,11 +115,11 @@ public class ProfileScript : MonoBehaviour{
     public void SaveProfile(int What){
         GS = this.GetComponent<GameScript>();
 
-        SavesScript.SaveData_Profile[] PrevProfs = SavesScript.Profiles;
+        SavesScript.SaveData_ProfileEntry[] PrevProfs = Profiles;
         switch(What){
             case -1: // Save profile
 
-                SavesScript.SaveData_Profile DataToSave = new SavesScript.SaveData_Profile{
+                SavesScript.SaveData_ProfileEntry DataToSave = new SavesScript.SaveData_ProfileEntry{
                     ProfileID = ProfileID,
                     Profilename = Profilename,
                     Exp = Exp,
@@ -140,26 +142,26 @@ public class ProfileScript : MonoBehaviour{
                     Trophies = Trophies
                 };
 
-                List<SavesScript.SaveData_Profile> UpdatedProfiles = new List<SavesScript.SaveData_Profile>();
-                foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                List<SavesScript.SaveData_ProfileEntry> UpdatedProfiles = new List<SavesScript.SaveData_ProfileEntry>();
+                foreach(SavesScript.SaveData_ProfileEntry profile in PrevProfs)
                     if(profile != null && profile.ProfileID != ProfileID)
                         UpdatedProfiles.Add(profile);
                 UpdatedProfiles.Add(DataToSave);
-                SavesScript.Profiles = UpdatedProfiles.ToArray();
+                Profiles = UpdatedProfiles.ToArray();
                 break;
             default: // Load or delete profile of ID
                 if(What < 0){
 
-                    List<SavesScript.SaveData_Profile> RemainingProfiles = new List<SavesScript.SaveData_Profile>();
-                    foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                    List<SavesScript.SaveData_ProfileEntry> RemainingProfiles = new List<SavesScript.SaveData_ProfileEntry>();
+                    foreach(SavesScript.SaveData_ProfileEntry profile in PrevProfs)
                         if(profile != null && profile.ProfileID != Mathf.Abs(What))
                             RemainingProfiles.Add(profile);
-                    SavesScript.Profiles = RemainingProfiles.ToArray();
+                    Profiles = RemainingProfiles.ToArray();
 
                 } else {
 
-                    SavesScript.SaveData_Profile GottenProfile = null;
-                    foreach(SavesScript.SaveData_Profile profile in PrevProfs)
+                    SavesScript.SaveData_ProfileEntry GottenProfile = null;
+                    foreach(SavesScript.SaveData_ProfileEntry profile in PrevProfs)
                         if(profile != null && profile.ProfileID == What){
                             GottenProfile = profile;
                             break;

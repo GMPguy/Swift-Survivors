@@ -646,10 +646,10 @@ public class NewMenuScript : MonoBehaviour {
                     break;
                 case "EraseProfile":
                     string TheProfile = "";
-                    foreach(SavesScript.SaveData_Profile CheckProf in SavesScript.Profiles) if(CheckProf.ProfileID.ToString() == Warning[1])
+                    foreach(SavesScript.SaveData_ProfileEntry CheckProf in ProfileScript.Profiles) if(CheckProf.ProfileID.ToString() == Warning[1])
                         TheProfile = CheckProf.Profilename;
 
-                    if (SavesScript.Profiles.Length > 1){
+                    if (ProfileScript.Profiles.Length > 1){
                         WarningAddData = new string[]{
                             "Default",
                             GS.SetString("DELETE PROFILE?", "USUNĄĆ TEN PROFIL?"),
@@ -777,7 +777,7 @@ public class NewMenuScript : MonoBehaviour {
                                         ButtonText.text = GS.SetString("Delete it", "Usuń go");
                                         if(ButtonButton.IsSelected && Input.GetMouseButtonDown(0)){
                                             int BackUp = 1337;
-                                            foreach(SavesScript.SaveData_Profile CheckProfile in SavesScript.Profiles) if(CheckProfile.ProfileID.ToString() != Warning[1])
+                                            foreach(SavesScript.SaveData_ProfileEntry CheckProfile in ProfileScript.Profiles) if(CheckProfile.ProfileID.ToString() != Warning[1])
                                                 BackUp = CheckProfile.ProfileID;
                                             PS.SaveProfile(-PS.ProfileID);
                                             PS.SaveProfile(BackUp);
@@ -2047,7 +2047,7 @@ public class NewMenuScript : MonoBehaviour {
     }
 
     string prevTab = ";";
-    SavesScript.SaveData_Profile[] ProfileStrings;
+    SavesScript.SaveData_ProfileEntry[] ProfileStrings;
 
     void WhileProfileMenu(string Tab = ""){
 
@@ -2164,7 +2164,7 @@ public class NewMenuScript : MonoBehaviour {
                             PMslots = new JClass[]{};
 
                             if (justSwitched)
-                                ProfileStrings = SavesScript.Profiles;
+                                ProfileStrings = ProfileScript.Profiles;
 
                             for(int P = 0; P < ProManButtons.Length; P++){
                                 if(P == ProfileStrings.Length){
@@ -2685,8 +2685,8 @@ public class NewMenuScript : MonoBehaviour {
             List<string> ParseNames = new List<string>();
             if(PlayerPrefs.HasKey("Saves") && WhichArray == 0)
                 foreach(JClass GitSave in GS.ListSaveFiles()) ParseNames.Add(GitSave.GetString(JType.Save_Name));
-            else if(SavesScript.Profiles.Length > 0 && WhichArray == 1)
-                foreach(SavesScript.SaveData_Profile profile in SavesScript.Profiles) ParseNames.Add(profile.Profilename);
+            else if(ProfileScript.Profiles.Length > 0 && WhichArray == 1)
+                foreach(SavesScript.SaveData_ProfileEntry profile in ProfileScript.Profiles) ParseNames.Add(profile.Profilename);
 
             CheckNames = ParseNames.ToArray();
 

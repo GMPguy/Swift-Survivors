@@ -102,6 +102,25 @@ public class JClass {
         }
     }
 
+    // Bool
+    public bool GetBool(JType what) {
+        int fetch = FetchStruct(what);
+        if (fetch == -1) return false;
+
+        return Values[fetch] is JBool getBool && getBool.Value;
+    }
+
+    public void SetBool(JType what, bool value) {
+        int fetch = FetchStruct(what);
+
+        if (fetch == -1)
+            Values.Add(new JBool (what, value));
+        else if (Values[fetch] is JBool getBool)
+            getBool.Value = value;
+        else
+            Values[fetch] = new JBool(what, value);
+    }
+
     // String
     public string GetString(JType what) {
         int fetch = FetchStruct(what);

@@ -785,40 +785,40 @@ public class GameScript : MonoBehaviour {
     void SaveSettings(int WhatToDo) {
 
         switch(WhatToDo){
-            case 0: // Save everything
+            case 0: { // Save everything
+                SavesScript.SaveData_Basic OptionToSave = new SavesScript.SaveData_Basic();
+                JClass optionsToSave = OptionToSave.Options;
 
-                string OptionToSave = 
-                "Lang_" + Language +
-                ";Msens_" + MouseSensitivity.ToString(CultureInfo.InvariantCulture) +
-                ";Msmooth_" + MouseSmoothness.ToString(CultureInfo.InvariantCulture) +
-                ";Minv_" + InvertedMouse.ToString(CultureInfo.InvariantCulture) +
-                ";EarPier_" + EarpiercingAllowed.ToString(CultureInfo.InvariantCulture) +
-                ";RagDoll_" + Ragdolls.ToString(CultureInfo.InvariantCulture) +
-                ";CamBob_" + CameraBobbing.ToString(CultureInfo.InvariantCulture) +
-                ";CamShi_" + CameraShifting.ToString(CultureInfo.InvariantCulture) +
-                ";MasterV_" + Volumes[0].ToString(CultureInfo.InvariantCulture) +
-                ";SoundV_" + Volumes[2].ToString(CultureInfo.InvariantCulture) +
-                ";MusicV_" + Volumes[1].ToString(CultureInfo.InvariantCulture) +
-                ";FOV_" + FOV.ToString(CultureInfo.InvariantCulture) +
-                ";LaserColor_" + LaserColor.ToString(CultureInfo.InvariantCulture) +
-                ";HoloSight_" + HoloSightImage.ToString(CultureInfo.InvariantCulture) +
-                ";GrapQ_" + GraphicsQuality.ToString(CultureInfo.InvariantCulture) +
-                ";FoliQ_" + GrassQuality.ToString(CultureInfo.InvariantCulture) +
-                ";PartQ_" + ParticlesQuality.ToString(CultureInfo.InvariantCulture) +
-                ";LiteQ_" + LightingQuality.ToString(CultureInfo.InvariantCulture) +
-                ";FPScap_" + FPScap.ToString(CultureInfo.InvariantCulture) +
-                ";DestQ_" + DestructionQuality.ToString(CultureInfo.InvariantCulture) +
-                ";EffeQ_" + EffectsQuality.ToString(CultureInfo.InvariantCulture) +
-                ";Hints_" + ToldHints + //CHUJ
-                ";SkyType_" + SkyboxType.ToString() +
-                ";HudColor_" + HudColorMain +
-                ";MainResX_" + MainResolution.x.ToString(CultureInfo.InvariantCulture) +
-                ";MainResY_" + MainResolution.y.ToString(CultureInfo.InvariantCulture) +
-                ";UiResX_" + UIResolution.x.ToString(CultureInfo.InvariantCulture) +
-                ";UiResY_" + UIResolution.y.ToString(CultureInfo.InvariantCulture) +
-                ";";
-                PlayerPrefs.SetString("Options", OptionToSave);
+                optionsToSave.SetString(JType.Options_Language, Language);
+                optionsToSave.SetFloat(JType.Options_MouseSensitivity, MouseSensitivity);
+                optionsToSave.SetFloat(JType.Options_MouseSmoothness, MouseSmoothness);
+                optionsToSave.SetInt(JType.Options_InvertedMouse, InvertedMouse ? 1 : 0);
+                optionsToSave.SetFloat(JType.Options_EarPiercing, EarpiercingAllowed ? 1f : 0f);
+                optionsToSave.SetBool(JType.Options_Ragdolls, Ragdolls);
+                optionsToSave.SetFloat(JType.Options_CameraBobbing, CameraBobbing);
+                optionsToSave.SetFloat(JType.Options_CameraShifting, CameraShifting);
+                optionsToSave.SetFloat(JType.Options_MasterVolume, Volumes[0]);
+                optionsToSave.SetFloat(JType.Options_SoundVolume, Volumes[2]);
+                optionsToSave.SetFloat(JType.Options_MusicVolume, Volumes[1]);
+                optionsToSave.SetFloat(JType.Options_FieldOfView, FOV);
+                optionsToSave.SetInt(JType.Options_LaserColor, LaserColor);
+                optionsToSave.SetInt(JType.Options_HoloSight, HoloSightImage);
+                optionsToSave.SetInt(JType.Options_GraphicsQuality, GraphicsQuality);
+                optionsToSave.SetInt(JType.Options_FoliageQuality, GrassQuality);
+                optionsToSave.SetInt(JType.Options_ParticlesQuality, ParticlesQuality);
+                optionsToSave.SetInt(JType.Options_LightingQuality, LightingQuality);
+                optionsToSave.SetInt(JType.Options_FrameRateCap, FPScap);
+                optionsToSave.SetInt(JType.Options_DestructionQuality, DestructionQuality);
+                optionsToSave.SetInt(JType.Options_EffectsQuality, EffectsQuality);
+                optionsToSave.SetString(JType.Options_Hints, ToldHints);
+                optionsToSave.SetInt(JType.Options_SkyboxType, SkyboxType);
+                optionsToSave.SetString(JType.Options_HudColor, HudColorMain);
+                optionsToSave.SetInt(JType.Options_MainResolutionX, Mathf.RoundToInt(MainResolution.x));
+                optionsToSave.SetInt(JType.Options_MainResolutionY, Mathf.RoundToInt(MainResolution.y));
+                optionsToSave.SetInt(JType.Options_UiResolutionX, Mathf.RoundToInt(UIResolution.x));
+                optionsToSave.SetInt(JType.Options_UiResolutionY, Mathf.RoundToInt(UIResolution.y));
 
+                PlayerPrefs.SetString("Options", JsonUtility.ToJson(OptionToSave));
                 PlayerPrefs.SetInt("PrevProfile", PS.ProfileID);
                 PS.SaveProfile(-1);
 
@@ -826,46 +826,52 @@ public class GameScript : MonoBehaviour {
                 for (int getMess = 0; getMess < Messages.Count; getMess++)
                     MessagesToSave += Messages[getMess] + "^";
                 PlayerPrefs.SetString("Messages", MessagesToSave);
-
                 break;
-            case 1: // LoadEverything
-
+            }
+            case 1: { // LoadEverything
                 if(PlayerPrefs.HasKey("Options")){
-                    Language = GetSemiClass(PlayerPrefs.GetString("Options"), "Lang_" );
-                    MouseSensitivity = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "Msens_" ), CultureInfo.InvariantCulture);
-                    MouseSmoothness = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "Msmooth_" ), CultureInfo.InvariantCulture);
-                    InvertedMouse = bool.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "Minv_" ));
-                    EarpiercingAllowed = bool.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "EarPier_" ));
-                    Ragdolls = bool.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "RagDoll_" ));
-                    CameraBobbing = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "CamBob_" ), CultureInfo.InvariantCulture);
-                    CameraShifting = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "CamShi_" ), CultureInfo.InvariantCulture);
-                    Volumes[0] = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "MasterV_" ), CultureInfo.InvariantCulture);
-                    Volumes[2] = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "SoundV_" ), CultureInfo.InvariantCulture);
-                    Volumes[1] = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "MusicV_" ), CultureInfo.InvariantCulture);
-                    FOV = float.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "FOV_" ), CultureInfo.InvariantCulture);
-                    LaserColor = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "LaserColor_" ), CultureInfo.InvariantCulture);
-                    HoloSightImage = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "HoloSight_" ), CultureInfo.InvariantCulture);
-                    GraphicsQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "GrapQ_" ), CultureInfo.InvariantCulture);
-                    GrassQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "FoliQ_" ), CultureInfo.InvariantCulture);
-                    ParticlesQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "PartQ_" ), CultureInfo.InvariantCulture);
-                    LightingQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "LiteQ_" ), CultureInfo.InvariantCulture);
-                    FPScap = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "FPScap_" ), CultureInfo.InvariantCulture);
-                    DestructionQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "DestQ_" ), CultureInfo.InvariantCulture);
-                    EffectsQuality = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "EffeQ_" ), CultureInfo.InvariantCulture);
-                    ToldHints = GetSemiClass(PlayerPrefs.GetString("Options"), "Hints_" );
-                    SkyboxType = int.Parse( GetSemiClass(PlayerPrefs.GetString("Options"), "SkyType_" ), CultureInfo.InvariantCulture);
-                    HudColorMain = GetSemiClass(PlayerPrefs.GetString("Options"), "HudColor_");
-                    MainResolution = new Vector2 (
-                        float.Parse(GetSemiClass(PlayerPrefs.GetString("Options"), "MainResX_"), CultureInfo.InvariantCulture),
-                        float.Parse(GetSemiClass(PlayerPrefs.GetString("Options"), "MainResY_"), CultureInfo.InvariantCulture)
-                    );
-                    UIResolution = new Vector2 (
-                        float.Parse(GetSemiClass(PlayerPrefs.GetString("Options"), "UiResX_"), CultureInfo.InvariantCulture),
-                        float.Parse(GetSemiClass(PlayerPrefs.GetString("Options"), "UiResY_"), CultureInfo.InvariantCulture)
-                    );
+                    SavesScript.SaveData_Basic OptionToLoad = new SavesScript.SaveData_Basic();
+                    JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString("Options"), OptionToLoad);
+
+                    JClass loadedOptions = OptionToLoad.Options;
+                    if (loadedOptions != null && loadedOptions.Values != null) {
+                        Language = loadedOptions.GetString(JType.Options_Language);
+                        MouseSensitivity = loadedOptions.GetFloat(JType.Options_MouseSensitivity);
+                        MouseSmoothness = loadedOptions.GetFloat(JType.Options_MouseSmoothness);
+                        InvertedMouse = loadedOptions.GetInt(JType.Options_InvertedMouse) != 0;
+                        EarpiercingAllowed = loadedOptions.GetFloat(JType.Options_EarPiercing) != 0f;
+                        Ragdolls = loadedOptions.GetBool(JType.Options_Ragdolls);
+                        CameraBobbing = loadedOptions.GetFloat(JType.Options_CameraBobbing);
+                        CameraShifting = loadedOptions.GetFloat(JType.Options_CameraShifting);
+                        Volumes[0] = loadedOptions.GetFloat(JType.Options_MasterVolume);
+                        Volumes[2] = loadedOptions.GetFloat(JType.Options_SoundVolume);
+                        Volumes[1] = loadedOptions.GetFloat(JType.Options_MusicVolume);
+                        FOV = loadedOptions.GetFloat(JType.Options_FieldOfView);
+                        LaserColor = loadedOptions.GetInt(JType.Options_LaserColor);
+                        HoloSightImage = loadedOptions.GetInt(JType.Options_HoloSight);
+                        GraphicsQuality = loadedOptions.GetInt(JType.Options_GraphicsQuality);
+                        GrassQuality = loadedOptions.GetInt(JType.Options_FoliageQuality);
+                        ParticlesQuality = loadedOptions.GetInt(JType.Options_ParticlesQuality);
+                        LightingQuality = loadedOptions.GetInt(JType.Options_LightingQuality);
+                        FPScap = loadedOptions.GetInt(JType.Options_FrameRateCap);
+                        DestructionQuality = loadedOptions.GetInt(JType.Options_DestructionQuality);
+                        EffectsQuality = loadedOptions.GetInt(JType.Options_EffectsQuality);
+                        ToldHints = loadedOptions.GetString(JType.Options_Hints);
+                        SkyboxType = loadedOptions.GetInt(JType.Options_SkyboxType);
+                        HudColorMain = loadedOptions.GetString(JType.Options_HudColor);
+                        MainResolution = new Vector2(
+                            loadedOptions.GetInt(JType.Options_MainResolutionX),
+                            loadedOptions.GetInt(JType.Options_MainResolutionY)
+                        );
+                        UIResolution = new Vector2(
+                            loadedOptions.GetInt(JType.Options_UiResolutionX),
+                            loadedOptions.GetInt(JType.Options_UiResolutionY)
+                        );
+                    }
                 }
 
-                if(PlayerPrefs.HasKey("PrevProfile")) PS.SaveProfile( PlayerPrefs.GetInt("PrevProfile") );
+                if(PlayerPrefs.HasKey("PrevProfile"))
+                    PS.SaveProfile( PlayerPrefs.GetInt("PrevProfile") );
 
                 if(PlayerPrefs.HasKey("Messages")){
                     foreach(string loadMessage in ListSemiClass(PlayerPrefs.GetString("Messages"), "^"))
@@ -873,6 +879,7 @@ public class GameScript : MonoBehaviour {
                 }
 
                 break;
+            }
             case 2: // DeleteEverything
                 PlayerPrefs.DeleteKey("Saves");
                 PlayerPrefs.DeleteKey("Options");
