@@ -469,7 +469,7 @@ public class ItemScript : MonoBehaviour {
     public static Color GetBoomwhackerColor (int color) =>
         color switch {
             0 => Color.red,
-            1 => new Color (1f, 1f, 0f),
+            1 => new Color (1f, .5f, 0f),
             2 => Color.yellow,
             3 => Color.green,
             4 => Color.cyan,

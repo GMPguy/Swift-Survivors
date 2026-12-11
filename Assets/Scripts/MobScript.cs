@@ -1449,10 +1449,10 @@ public class MobScript : MonoBehaviour {
             AiMovePosition = CurrentWaypoint.transform.position;
         }
 
-        if (AiTarget != null) {
+        if (FrenStatus == 2 && AiTarget)
+            AiTarget = null;
 
-            if (FrenStatus == 2)
-                AiTarget = null;
+        if (AiTarget != null) {
 
             float DetectA = DetectionRange[1];
             if (AiTarget.tag == "Player") {
