@@ -268,7 +268,7 @@ public class Spawner : MonoBehaviour {
                 //print(NewStuffToSpawn.Length);
                 SpawnItem.GetComponent<MobScript>().TypeOfMob = theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)].GetInt(JType.ID);
             } else if (ObjectToSpawn.tag == "Chest") {
-                JClass chosen = theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)];
+                JClass chosen = new JClass(new JString(JType.Spawn_String, "Car"));//theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)];
                 for (int c = 0; c <= ObjectToSpawn.transform.childCount; c++)
                     if (c == ObjectToSpawn.transform.childCount)
                         Debug.LogError($"No chest of name {chosen.GetString(JType.Spawn_String)} found");

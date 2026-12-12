@@ -39,6 +39,21 @@ public class ChestScript : MonoBehaviour {
     Vector3 squeezeScale;
     float squeezeTime;
 
+    // Chest specifics
+    // Car
+    float Car_AlarmChance;
+    bool Car_WasAlarmed;
+    public GameObject Car_Main;
+    AudioSource Car_Alarm;
+
+    CarLight[] Car_Lights;
+    public struct CarLight {
+        public Material[] LightMaterial;
+        public GameObject LightSource;
+
+        public bool LightWorking;
+    };
+
     // Use this for initialization
     void Awake() {
          RoundScript.CachedChest.Add(this);
@@ -99,6 +114,57 @@ public class ChestScript : MonoBehaviour {
                             break;
                         }
             }
+        }
+
+        // Specifics
+        switch (Name[0]) {
+            case "Car":
+                Car_Alarm = Car_Main.transform.GetChild(0).GetComponent<AudioSource>();
+
+                // Set up car's materials and alarms
+                Material[] tempMaterials = new Material[7];
+                foreach (Material mat in Car_Main.GetComponent<MeshRenderer>().materials) {
+                    int putIndex = mat.name switch {
+                        "RLIGHT1 (Instance)" => 0,
+                        "RLIGHT2 (Instance)" => 1,
+
+                        "LLIGHT1 (Instance)" => 2,
+                        "LLIGHT2 (Instance)" => 3,
+
+                        "BACKLIGHT1 (Instance)" => 4,
+                        "BACKLIGHT2 (Instance)" => 5,
+                        "BACKLIGHT3 (Instance)" => 6,
+                        _ => -1
+                    };
+
+                    if (putIndex != -1)
+                        tempMaterials[putIndex] = mat;
+                }
+            
+                Car_Lights = new CarLight [3] {
+                    new CarLight {
+                        LightMaterial = new Material[] {tempMaterials[0], tempMaterials[1]},
+                        LightSource = Car_Main.transform.GetChild(1).gameObject,
+                        LightWorking = Random.value > .5
+                    },
+                    new CarLight {
+                        LightMaterial = new Material[] {tempMaterials[2], tempMaterials[3]},
+                        LightSource = Car_Main.transform.GetChild(2).gameObject,
+                        LightWorking = Random.value > .5
+                    },
+                    new CarLight {
+                        LightMaterial = new Material[] {tempMaterials[4], tempMaterials[5], tempMaterials[6]},
+                        LightSource = Car_Main.transform.GetChild(3).gameObject,
+                        LightWorking = Random.value > .5
+                    }
+                };
+
+                for (int f = 0; f < 3; f++)
+                    Car_FlickerLight(f, true);
+                
+                Car_AlarmChance = Random.value;
+                Car_WasAlarmed = false;
+                break;
         }
 
         wasStarted = true;
@@ -195,6 +261,9 @@ public class ChestScript : MonoBehaviour {
             Destroy(MinimapMarker);
             if (ps != null)
                 GS.Mess(GS.SetString("Actually it's locked", "A jednak zamknięte"), "Error");
+            
+            if (Name[0] == "Car")
+                Car_SetOffAlarm();
         } else if (Opening.x >= Opening.z) {
             // Opened
             Destroy(Lock);
@@ -263,6 +332,18 @@ public class ChestScript : MonoBehaviour {
             if (killer && killer.tag == "Player")
                 RS.SetScore(JType.RoundScore_Stats_ChestsDestroyed, "/+1");
 
+            // Chest specific
+            switch (Name[0]) {
+                case "Car":
+                    Car_SetOffAlarm();
+
+                    for (int lo = 0; lo < 3; lo++) {
+                        Car_Lights[lo].LightWorking = false;
+                        Car_FlickerLight(lo, false);
+                    }
+                    break;
+            }
+
             Activate(GS.DestructionQuality == 2 ? 300f : 10f);
         }
     }
@@ -280,6 +361,8 @@ public class ChestScript : MonoBehaviour {
                     }
 
             part.GlassMaterial = "";
+            if (Name[0] == "Car")
+                Car_SetOffAlarm();
         }
 
         if (ripOff) {
@@ -310,6 +393,9 @@ public class ChestScript : MonoBehaviour {
                         Random.Range(-100f, 100f)
                     ), ForceMode.VelocityChange);
                 }
+            
+            if (Name[0] == "Car")
+                Car_SetOffAlarm();
         }
     }
 
@@ -326,6 +412,32 @@ public class ChestScript : MonoBehaviour {
 
         return null;
 
+    }
+
+    void Car_FlickerLight (int which, bool enable) {
+        CarLight light = Car_Lights[which];
+        if (light.LightWorking == false)
+            enable = false;
+
+        if (light.LightSource)
+            light.LightSource.SetActive(enable);
+        
+        for (int m = 0; m < light.LightMaterial.Length; m++)
+            light.LightMaterial[m].shader = Shader.Find(enable ? "Unlit/Color" : "Legacy Shaders/Diffuse");
+    }
+
+    void Car_SetOffAlarm () {
+        if (Car_WasAlarmed || Random.value >= Car_AlarmChance)
+            return;
+        
+        Car_Alarm.Play();
+        Car_WasAlarmed = true;
+
+        foreach (GameObject MobHear in GameObject.FindGameObjectsWithTag("Mob")) {
+            if (Vector3.Distance(this.transform.position, MobHear.transform.position) < 150f) {
+                MobHear.GetComponent<MobScript>().React("Curious", 10f, this.transform.position);
+            }
+        }
     }
 
     [System.Serializable]
