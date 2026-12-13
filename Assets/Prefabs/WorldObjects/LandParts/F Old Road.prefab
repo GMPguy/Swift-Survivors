@@ -68,12 +68,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: LeftBarrel
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1537307613813011615
 GameObject:
   m_ObjectHideFlags: 0
@@ -104,6 +108,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1942527612097312033}
   - {fileID: 2219325977581267174}
   - {fileID: 3036139919432747507}
   - {fileID: 2975856434905639434}
@@ -133,7 +138,11 @@ MonoBehaviour:
   - 180
   - 270
   SmoothRotation: 0
+  LandHeight: []
+  LandHeightMap: -1
+  SmoothHeight: 0
   KeepTransforms: []
+  ObjectAnchors: []
 --- !u!1 &2942352400798208502
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,12 +211,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: LeftBarrel
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3241167860804321624
 GameObject:
   m_ObjectHideFlags: 0
@@ -764,12 +777,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: LeftBarrel
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8559637549327500561
 GameObject:
   m_ObjectHideFlags: 0
@@ -838,12 +855,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: LeftBarrel
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
+--- !u!1 &8569927722991935603
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1942527612097312033}
+  - component: {fileID: 4064223731314642420}
+  m_Layer: 0
+  m_Name: RoadsideSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1942527612097312033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8569927722991935603}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.8966141, z: -0, w: -0.44281283}
+  m_LocalPosition: {x: -0.28, y: 0.086, z: 11.55}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3745618238449582960}
+  m_LocalEulerAnglesHint: {x: 0, y: 232.567, z: 0}
+--- !u!114 &4064223731314642420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8569927722991935603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c667889124b2c614e965ec8dcc5da865, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Special: Chests_Roadside
+  NewStuffToSpawn: []
+  theNewStuffToSpawn: []
+  Chance:
+  - 10
+  - 10
+  Freeze: 0
+  GS: {fileID: 0}
+  ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
+    type: 3}
+  RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &5810167895238829132
 PrefabInstance:
   m_ObjectHideFlags: 0

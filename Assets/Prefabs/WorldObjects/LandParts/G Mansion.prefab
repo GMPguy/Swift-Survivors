@@ -379,6 +379,64 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &3220307011617056927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 303821766390583220}
+  - component: {fileID: 5081634386717665618}
+  m_Layer: 0
+  m_Name: CarSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &303821766390583220
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3220307011617056927}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.74678206, z: -0, w: 0.66506886}
+  m_LocalPosition: {x: -16.54, y: 0.291, z: 1.09}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7724181893422198351}
+  m_LocalEulerAnglesHint: {x: 0, y: 96.625, z: 0}
+--- !u!114 &5081634386717665618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3220307011617056927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c667889124b2c614e965ec8dcc5da865, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Special: Chests_Car
+  NewStuffToSpawn: []
+  theNewStuffToSpawn: []
+  Chance:
+  - 10
+  - 10
+  Freeze: 0
+  GS: {fileID: 0}
+  ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
+    type: 3}
+  RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3250320089362340218
 GameObject:
   m_ObjectHideFlags: 0
@@ -664,6 +722,7 @@ Transform:
   - {fileID: 8475611667374989938}
   - {fileID: 6921753866029589950}
   - {fileID: 5012264068477785380}
+  - {fileID: 303821766390583220}
   - {fileID: 3581444311816280842}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

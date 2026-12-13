@@ -34,6 +34,8 @@ public class Spawner : MonoBehaviour {
         RS = GameObject.Find("_RoundScript");
         GS = GameObject.Find("_GameScript").GetComponent<GameScript>();
 
+        int biome = GS.Biome;
+
         if (Special == "HouseStuff" || Special == "CabinStuff") {
             //StuffToSpawn = new Vector3[] { GameObject.Find("_GameScript").GetComponent<GameScript>().ReceiveItemVariables(Mathf.Clamp(Random.Range(1f, 20f + (RS.GetComponent<RoundScript>().DifficultySlider * 2f) * (int)(RS.GetComponent<RoundScript>().TotalItems.Length - 20f)), 0f, (int)(RS.GetComponent<RoundScript>().TotalItems.Length - 0.1f))) };
             theNewStuffToSpawn = new JClass[]{
@@ -196,7 +198,8 @@ public class Spawner : MonoBehaviour {
             theNewStuffToSpawn = new JClass[] {
                 new (new JString(JType.Spawn_String, "Fridge")),
                 new (new JString(JType.Spawn_String, "Safe")),
-                new (new JString(JType.Spawn_String, "Bathroom"))
+                new (new JString(JType.Spawn_String, "Bathroom")),
+                new (new JString(JType.Spawn_String, "TrashBin"))
             };
             Chance = new float[] { 100f, 25f };
         } else if (Special == "Chests_BigKitchen") {
@@ -206,7 +209,8 @@ public class Spawner : MonoBehaviour {
                 new (new JString(JType.Spawn_String, "Safe")),
                 new (new JString(JType.Spawn_String, "Bathroom")),
                 new (new JString(JType.Spawn_String, "Bathroom2")),
-                new (new JString(JType.Spawn_String, "Kitchen"))
+                new (new JString(JType.Spawn_String, "Kitchen")),
+                new (new JString(JType.Spawn_String, "TrashBin"))
             };
             Chance = new float[] { 75f, 5f };
         } else if (Special == "Chests_SmallRuin") {
@@ -217,6 +221,8 @@ public class Spawner : MonoBehaviour {
                 new (new JString(JType.Spawn_String, "Desk")),
                 new (new JString(JType.Spawn_String, "Safe")),
                 new (new JString(JType.Spawn_String, "Bathroom")),
+                new (new JString(JType.Spawn_String, "TrashBin")),
+                new (new JString(JType.Spawn_String, "Crate"))
             };
             Chance = new float[] { 50f, 2f };
         } else if (Special == "Chests_BigRuin") {
@@ -229,9 +235,75 @@ public class Spawner : MonoBehaviour {
                 new (new JString(JType.Spawn_String, "Bathroom")),
                 new (new JString(JType.Spawn_String, "Bathroom2")),
                 new (new JString(JType.Spawn_String, "WallUnit")),
-                new (new JString(JType.Spawn_String, "Kitchen"))
+                new (new JString(JType.Spawn_String, "Kitchen")),
+                new (new JString(JType.Spawn_String, "TrashBin")),
+                new (new JString(JType.Spawn_String, "Crate")),
+                new (new JString(JType.Spawn_String, "Lockers"))
             };
             Chance = new float[] { 25f, 1f };
+        } else if (Special == "Chests_SmallKitchen") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "Fridge")),
+                new (new JString(JType.Spawn_String, "Safe")),
+                new (new JString(JType.Spawn_String, "Bathroom")),
+                new (new JString(JType.Spawn_String, "TrashBin"))
+            };
+            Chance = new float[] { 100f, 25f };
+        } else if (Special == "Chests_Plains") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "Briefcases")),
+                new (new JString(JType.Spawn_String, "Picnic")),
+            };
+
+            Chance = biome == 0 
+                ? new float[] { 25, 1f }
+                : new float[] { 1f, 1f };
+        } else if (Special == "Chests_Roadside") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "Briefcases")),
+                new (new JString(JType.Spawn_String, "Crate")),
+                new (new JString(JType.Spawn_String, "Picnic")),
+                new (new JString(JType.Spawn_String, "Car"))
+            };
+            Chance = new float[] { 25f, 5f };
+        } else if (Special == "Chests_TrashBin") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "TrashBin"))
+            };
+            Chance = new float[] { 50f, 5f };
+        } else if (Special == "Chests_Car") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "Car"))
+            };
+
+            Chance = biome != 3
+                ? new float[] { 75f, 10f }
+                : new float[] { 10f, 1f };
+        } else if (Special == "Chests_BackroomStuff") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "TrashBin")),
+                new (new JString(JType.Spawn_String, "Crate")),
+                new (new JString(JType.Spawn_String, "Safe")),
+                new (new JString(JType.Spawn_String, "Chest")),
+                new (new JString(JType.Spawn_String, "Lockers"))
+            };
+            Chance = new float[] { 25f, 5f };
+        } else if (Special == "Chests_MilitaryStuff") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "Crate")),
+                new (new JString(JType.Spawn_String, "Safe")),
+                new (new JString(JType.Spawn_String, "Chest")),
+                new (new JString(JType.Spawn_String, "Lockers")),
+                new (new JString(JType.Spawn_String, "GunCrate"))
+            };
+            Chance = new float[] { 25f, 5f };
+        } else if (Special == "Chests_Staircase") {
+            theNewStuffToSpawn = new JClass[] {
+                new (new JString(JType.Spawn_String, "TrashBin")),
+                new (new JString(JType.Spawn_String, "Lockers")),
+                new (new JString(JType.Spawn_String, "Closet"))
+            };
+            Chance = new float[] { 25f, 5f };
         } else if (theNewStuffToSpawn.Length <= 0){
             Chance = new float[]{};
         }
@@ -268,7 +340,8 @@ public class Spawner : MonoBehaviour {
                 //print(NewStuffToSpawn.Length);
                 SpawnItem.GetComponent<MobScript>().TypeOfMob = theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)].GetInt(JType.ID);
             } else if (ObjectToSpawn.tag == "Chest") {
-                JClass chosen = new JClass(new JString(JType.Spawn_String, "Car"));//theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)];
+                JClass chosen = theNewStuffToSpawn[Random.Range(0, theNewStuffToSpawn.Length)];
+                //JClass chosen = new JClass (new JString (JType.Spawn_String, "LaundryMachines"));
                 for (int c = 0; c <= ObjectToSpawn.transform.childCount; c++)
                     if (c == ObjectToSpawn.transform.childCount)
                         Debug.LogError($"No chest of name {chosen.GetString(JType.Spawn_String)} found");
