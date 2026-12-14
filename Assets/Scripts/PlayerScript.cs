@@ -68,6 +68,7 @@ public class PlayerScript : MonoBehaviour {
     public int SkinColor = 0;
     public string GasMask = "Standard";
     public string Shirt = "ConscriptJacket";
+    public JClass KitInUse;
     string PrevShirt = "";
     public string Hat = "";
     public string Bonus = "";
@@ -250,6 +251,35 @@ public class PlayerScript : MonoBehaviour {
         SkinColor = GS.PS.cl_Skin;
         HairColor = GS.PS.cl_Hair;
         SetArmModel(Shirt, true);
+
+        // Use kit
+        if (GS.Round == 1) {
+            if (GS.RoundSetting.GetInt(JType.RoundSettings_ProfileDependance) == 0) {
+                string usedKit = "";
+
+                for (int gk = 0; gk < GS.PS.InUse.Length; gk++)
+                    if (GS.PS.InUse[gk].GetString(JType.Profile_Item_Type) == "Kits") {
+                        KitInUse = GS.PS.InUse[gk];
+                        usedKit = KitInUse.GetString(JType.Profile_Item_ID);
+                        break;
+                    }
+                
+                switch (usedKit) {
+                    case "StarterKit":
+                        InvGet(GS.ItemCache[29].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[16].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[4].startVariables, 0, 1);
+
+                        Equipment[0] = GS.ItemCache[46].startVariables;
+                        break;
+                    case "":
+                        break;
+                    default:
+                        Debug.LogError($"Unknown kit iD {usedKit}");
+                        break;
+                }
+            }
+        }
 
         // Prepare buildings
         Material[] setMats(MeshRenderer sm){
@@ -1187,6 +1217,10 @@ public class PlayerScript : MonoBehaviour {
                     RS.SpecialEvent("ESCtunnel");
                     if(GS.Round == 5 && GS.GameModePrefab.x == 0) 
                         GS.PS.AchProg("Ach_TheNextDay", -1);
+                    
+                    // Remove kit in use - after escaping
+                    if (KitInUse != null)
+                        GS.PS.RemoveItem(KitInUse, 1);
                 } else if (InteractedGameobject.GetComponent<Interactions>().Options[InteractedGameobject.GetComponent<Interactions>().ThisOption] == "Door" && CantInteract <= 0f) {
                     CantInteract = 0.5f;
                     InteractedGameobject.transform.parent.GetComponent<InteractableScript>().Interaction("Door", 0f);

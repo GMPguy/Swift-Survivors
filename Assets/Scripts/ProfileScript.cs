@@ -206,8 +206,8 @@ public class ProfileScript : MonoBehaviour{
                         cl_Body = Random.Range(0.25f, 0.75f);
 
                         Achievements = InUse = MiscItems = Clothes = Kits = new JClass[]{};
-                        AddItem("ClassicClothes", "Clothes", "Clothes", false);
-                        for(int c = 10; c > 0; c--) AddItem("StarterKit", "Kits", "Kits", true);
+                        AddItem("ClassicClothes", "Clothes", "Clothes", 0);
+                        AddItem("StarterKit", "Kits", "Kits", 10);
 
                         AddAchievementsAndStuff("Add");
                         SaveProfile(-1);
@@ -223,29 +223,29 @@ public class ProfileScript : MonoBehaviour{
         switch (what){
             case "Add": // Add achievements
                 Achievements = new JClass[]{};
-                AddItem("Ach_Headshot", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_Hour", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_Dinner", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_TheCycleBegins", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_TheNextDay", "Achievements", "Achievements", false, "va_1;"); // Works
+                AddItem("Ach_Headshot", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_Hour", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_Dinner", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_TheCycleBegins", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_TheNextDay", "Achievements", "Achievements", 0, "va_1;"); // Works
 
-                AddItem("Ach_AWholeWeek", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_StarveDeath", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_BeatIntoSubmission", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_Merchant", "Achievements", "Achievements", false, "va_10;"); // Works
-                AddItem("Ach_RocketMan", "Achievements", "Achievements", false, "va_1;"); // Works
+                AddItem("Ach_AWholeWeek", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_StarveDeath", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_BeatIntoSubmission", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_Merchant", "Achievements", "Achievements", 0, "va_10;"); // Works
+                AddItem("Ach_RocketMan", "Achievements", "Achievements", 0, "va_1;"); // Works
 
-                AddItem("Ach_Fisherman", "Achievements", "Achievements", false, "va_1;vcarp_0;vgarbage_0;vnpc_0;"); //
-                AddItem("Ach_Liquidator", "Achievements", "Achievements", false, "va_100;"); // Works
-                AddItem("Ach_Murderer", "Achievements", "Achievements", false, "va_50;"); // Works
-                AddItem("Ach_Collectioner", "Achievements", "Achievements", false, "va_10;"); // Works
-                AddItem("Ach_Airborne", "Achievements", "Achievements", false, "va_1;"); // Works
+                AddItem("Ach_Fisherman", "Achievements", "Achievements", 0, "va_1;vcarp_0;vgarbage_0;vnpc_0;"); //
+                AddItem("Ach_Liquidator", "Achievements", "Achievements", 0, "va_100;"); // Works
+                AddItem("Ach_Murderer", "Achievements", "Achievements", 0, "va_50;"); // Works
+                AddItem("Ach_Collectioner", "Achievements", "Achievements", 0, "va_10;"); // Works
+                AddItem("Ach_Airborne", "Achievements", "Achievements", 0, "va_1;"); // Works
 
-                AddItem("Ach_Birthday", "Achievements", "Achievements", false, "va_1;"); //
-                AddItem("Ach_10level", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_UnderwaterTreasure", "Achievements", "Achievements", false, "va_5;"); // Works
-                AddItem("Ach_EmergencyFlare", "Achievements", "Achievements", false, "va_1;"); // Works
-                AddItem("Ach_Shanked", "Achievements", "Achievements", false, "va_1;"); //
+                AddItem("Ach_Birthday", "Achievements", "Achievements", 0, "va_1;"); //
+                AddItem("Ach_10level", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_UnderwaterTreasure", "Achievements", "Achievements", 0, "va_5;"); // Works
+                AddItem("Ach_EmergencyFlare", "Achievements", "Achievements", 0, "va_1;"); // Works
+                AddItem("Ach_Shanked", "Achievements", "Achievements", 0, "va_1;"); //
                 return "";
             case "Save":
                 return "";
@@ -307,22 +307,31 @@ public class ProfileScript : MonoBehaviour{
         }
     }
 
+    // This function creates an instance of a JClass item, for practical use, use AddItem()
     public JClass CreateItem(string id, string type = "", string additionalData = ""){
         JClass item = new JClass();
+
         item.SetString(JType.Profile_Item_ID, id);
         item.SetInt(JType.Profile_Item_MemoryReference, (int)Random.Range(100000000, 999999999));
-        if(type != "") item.SetString(JType.Profile_Item_Type, type);
+
+        if(type != "") 
+            item.SetString(JType.Profile_Item_Type, type);
+
         foreach(string value in additionalData.Split(';')){
-            if(value.StartsWith("va_")) item.SetInt(JType.Profile_Achievement_Progress, int.Parse(value.Substring(3)));
-            else if(value.StartsWith("vcarp_")) item.SetInt(JType.Profile_Achievement_Carp, int.Parse(value.Substring(6)));
-            else if(value.StartsWith("vgarbage_")) item.SetInt(JType.Profile_Achievement_Garbage, int.Parse(value.Substring(9)));
-            else if(value.StartsWith("vnpc_")) item.SetInt(JType.Profile_Achievement_Npc, int.Parse(value.Substring(5)));
+            if(value.StartsWith("va_")) 
+                item.SetInt(JType.Profile_Achievement_Progress, int.Parse(value.Substring(3)));
+            else if(value.StartsWith("vcarp_")) 
+                item.SetInt(JType.Profile_Achievement_Carp, int.Parse(value.Substring(6)));
+            else if(value.StartsWith("vgarbage_")) 
+                item.SetInt(JType.Profile_Achievement_Garbage, int.Parse(value.Substring(9)));
+            else if(value.StartsWith("vnpc_")) 
+                item.SetInt(JType.Profile_Achievement_Npc, int.Parse(value.Substring(5)));
         }
         return item;
     }
 
     // Before adding item create pm message about new items
-    public void AddItem(string ID, string Array, string Type = "", bool Stackable = false, string AdditionalData = ""){
+    public void AddItem(string ID, string Array, string Type = "", int Stackable = 0, string AdditionalData = ""){
 
         List<JClass> theList = new List<JClass>();
         switch(Array){
@@ -337,15 +346,19 @@ public class ProfileScript : MonoBehaviour{
         if(Type != "") theType = "tp_" + Type + ";";
 
         bool okPlace = true;
-        if(Stackable){
+        if(Stackable != 0){
             for(int lS = 0; lS < theList.ToArray().Length; lS++)
                 if(theList[lS].GetString(JType.Profile_Item_ID) == ID) {
                     okPlace = false;
-                    theList[lS].SetInt(JType.Profile_Item_Amount, theList[lS].GetInt(JType.Profile_Item_Amount) + 1);
+                    theList[lS].SetInt(JType.Profile_Item_Amount, Stackable, Maths.Add);
                     break;
                 }
 
-            if(okPlace) theList.Add(CreateItem(ID, Type, AdditionalData));
+            if(okPlace) {
+                JClass newItem = CreateItem(ID, Type, AdditionalData);
+                newItem.SetInt(JType.Profile_Item_Amount, Stackable);
+                theList.Add(newItem);
+            }
 
         } else {
             theList.Add(CreateItem(ID, Type, AdditionalData));
@@ -429,7 +442,28 @@ public class ProfileScript : MonoBehaviour{
                     case 3: checkThisOne = Kits; break;
                 }
 
-                bool hasIt = false;
+                List<JClass> renew = new List<JClass>();
+                bool updateNeeded = false;
+
+                for (int hi = 0; hi < checkThisOne.Length; hi++)
+                    if (checkThisOne[hi] == item) {
+                        bool remove = amount == 0;
+
+                        if (amount != 0) {
+                            item.SetInt(JType.Profile_Item_Amount, -amount, Maths.Add);
+
+                            if (item.GetInt(JType.Profile_Item_Amount) <= 0)
+                                remove = true;
+                        }
+
+                        if (!remove)
+                            renew.Add(checkThisOne[hi]);
+                        else
+                            updateNeeded = true;
+                    } else
+                        renew.Add(checkThisOne[hi]);
+
+                /*bool hasIt = false;
                 List<JClass> renew = new List<JClass>();
                 for(int hi = 0; hi < checkThisOne.Length; hi++){
                     if(checkThisOne[hi] == item) {
@@ -437,9 +471,9 @@ public class ProfileScript : MonoBehaviour{
                     } else {
                         renew.Add(checkThisOne[hi]);
                     }
-                }
+                }*/
 
-                if(hasIt){
+                if(updateNeeded){
                     switch(wA){
                         case 0: InUse = renew.ToArray(); break;
                         case 1: MiscItems = renew.ToArray(); break;

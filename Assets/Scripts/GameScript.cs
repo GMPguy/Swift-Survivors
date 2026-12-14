@@ -415,6 +415,7 @@ public class GameScript : MonoBehaviour {
 
     }
 
+    // This function saves save files (the runs)
     public string SaveManipulation(int SaveID, int WhatToDo){
 
         switch (WhatToDo){
@@ -551,6 +552,7 @@ public class GameScript : MonoBehaviour {
         saveFile.SetInt(JType.Save_MaxInventory, int.Parse(GetSemiClass(serializedFile, "mi", "®")));
         saveFile.SetString(JType.Save_Buffs, GetSemiClass(serializedFile, "bs", "®"));
         saveFile.SetClass(JType.Save_Inventory, JsonUtility.FromJson<JClass>(GetSemiClass(serializedFile, "pi", "®")));
+        // TODO: JSon parse error: Invalid value - fucking adoreable
         saveFile.SetClass(JType.Save_RoundSettings, JsonUtility.FromJson<JClass>(GetSemiClass(serializedFile, "rs", "®")));
         saveFile.SetClass(JType.Save_PlaythroughStats, JsonUtility.FromJson<JClass>(GetSemiClass(serializedFile, "pts", "®")));
         return saveFile;

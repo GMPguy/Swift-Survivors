@@ -72,4 +72,27 @@ public class SavesScript : MonoBehaviour {
         public JClass[] Trophies = {};
     }
 
+    [System.Serializable]
+    public class SaveData_SaveEntry {
+        public int ID = 0;
+        public string Name = "";
+        public int Round = 0;
+        public int Score = 0;
+        public int Biome = 0;
+        public int Money = 0;
+        public int Ammo = 0;
+        public int FileSeed = 0;
+        public int RoundsSeed = 0;
+        public float HealthCurrent = 0f;
+        public float HealthMaximum = 0f;
+        public float HungerCurrent = 0f;
+        public float HungerMaximum = 0f;
+        public float PlayerSpeed = 0f;
+        public JClass Inventory = new JClass();
+        public int MaxInventory = 4;
+        public string Buffs = "";
+        public JClass RoundSettings = new JClass();
+        public JClass PlaythroughStats = new JClass();
+    }
+
 }

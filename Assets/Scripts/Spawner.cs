@@ -301,7 +301,8 @@ public class Spawner : MonoBehaviour {
             theNewStuffToSpawn = new JClass[] {
                 new (new JString(JType.Spawn_String, "TrashBin")),
                 new (new JString(JType.Spawn_String, "Lockers")),
-                new (new JString(JType.Spawn_String, "Closet"))
+                new (new JString(JType.Spawn_String, "Closet")),
+                new (new JString(JType.Spawn_String, "LaundryMachines"))
             };
             Chance = new float[] { 25f, 5f };
         } else if (theNewStuffToSpawn.Length <= 0){
