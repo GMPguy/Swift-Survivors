@@ -73,6 +73,11 @@ public class SavesScript : MonoBehaviour {
     }
 
     [System.Serializable]
+    public class SaveData_Saves {
+        public SaveData_SaveEntry[] Saves = new SaveData_SaveEntry[0];
+    }
+
+    [System.Serializable]
     public class SaveData_SaveEntry {
         public int ID = 0;
         public string Name = "";

@@ -65,7 +65,7 @@ public class NewMenuScript : MonoBehaviour {
     public Text OptionWarningText;
     // While pick game
     public Transform PickGame;
-    JClass[] ListOfSaveFiles = new JClass[]{}; 
+    SavesScript.SaveData_SaveEntry[] ListOfSaveFiles = new SavesScript.SaveData_SaveEntry[]{}; 
     public Transform[] PGbuttons;
     public Text PGdesc;
     public Transform[] PGdescButts;
@@ -630,10 +630,11 @@ public class NewMenuScript : MonoBehaviour {
             switch(Warning[0]){
                 case "EraseSave":
                     string[] TheFile = {"", ""};
-                    foreach(JClass CheckName in GS.ListSaveFiles()) if(CheckName.GetInt(JType.Save_ID).ToString() == Warning[1]) {
-                        TheFile[0] = CheckName.GetString(JType.Save_Name);
-                        TheFile[1] = CheckName.GetClass(JType.Save_RoundSettings).GetInt(JType.RoundSettings_ProfileDependance).ToString();
-                    }
+                    foreach(SavesScript.SaveData_SaveEntry CheckName in GS.ListSaveFiles()) 
+                        if(CheckName.ID.ToString() == Warning[1]) {
+                            TheFile[0] = CheckName.Name;
+                            TheFile[1] = CheckName.RoundSettings.GetInt(JType.RoundSettings_ProfileDependance).ToString();
+                        }
 
                     WarningAddData = new string[]{
                         "Default",
@@ -1505,9 +1506,10 @@ public class NewMenuScript : MonoBehaviour {
 
                     // Choosing files
                     if(PlayerPrefs.HasKey("Saves") && ListOfSaveFiles.Length <= 0 ) {
-                        List<JClass> AvaSaves = new List<JClass>();
-                        foreach(JClass chick in GS.ListSaveFiles()) if (chick.GetClass(JType.Save_RoundSettings).GetInt(JType.RoundSettings_ProfileDependance) == PS.ProfileID || chick.GetClass(JType.Save_RoundSettings).GetInt(JType.RoundSettings_ProfileDependance) == 1)
-                            AvaSaves.Add(chick);
+                        List<SavesScript.SaveData_SaveEntry> AvaSaves = new ();
+                        foreach(SavesScript.SaveData_SaveEntry chick in GS.ListSaveFiles()) 
+                            if (chick.RoundSettings.GetInt(JType.RoundSettings_ProfileDependance) == PS.ProfileID || chick.RoundSettings.GetInt(JType.RoundSettings_ProfileDependance) == 1)
+                                AvaSaves.Add(chick);
                         ListOfSaveFiles = AvaSaves.ToArray();
                     }
                     if (SelectedFile >= ListOfSaveFiles.Length) SelectedFile = -1;
@@ -1517,10 +1519,10 @@ public class NewMenuScript : MonoBehaviour {
                         Text PGtext = PGbuttons[sb].GetComponent<Text>();
 
                         if (sb < ListOfSaveFiles.Length){
-                            JClass SaveInfo = ListOfSaveFiles[sb];
+                            SavesScript.SaveData_SaveEntry SaveInfo = ListOfSaveFiles[sb];
 
-                            if(SaveInfo.GetClass(JType.Save_RoundSettings).GetInt(JType.RoundSettings_ProfileDependance) == 1) PGtext.text = "> " + SaveInfo.GetString(JType.Save_Name) + GS.SetString(" - Independent", " - Niezależne");
-                            else PGtext.text = "> " + SaveInfo.GetString(JType.Save_Name);
+                            if(SaveInfo.RoundSettings.GetInt(JType.RoundSettings_ProfileDependance) == 1) PGtext.text = "> " + SaveInfo.Name + GS.SetString(" - Independent", " - Niezależne");
+                            else PGtext.text = "> " + SaveInfo.Name;
 
                             if(PGbuttons[sb].GetComponent<ButtonScript>().IsSelected && Input.GetMouseButtonDown(0)){
                                 SelectedFile = sb;
@@ -1545,10 +1547,10 @@ public class NewMenuScript : MonoBehaviour {
                         PGdescButts[2].GetChild(0).GetComponent<Text>().text = GS.SetString("PLAY", "ZAGRAJ");
                         if (Input.GetMouseButtonDown(0))
                             if (PGdescButts[0].GetComponent<ButtonScript>().IsSelected) CurrentWindow = "Main";
-                            else if (PGdescButts[1].GetComponent<ButtonScript>().IsSelected) Warning = new string[]{"EraseSave", ListOfSaveFiles[SelectedFile].GetInt(JType.Save_ID).ToString()};
+                            else if (PGdescButts[1].GetComponent<ButtonScript>().IsSelected) Warning = new string[]{"EraseSave", ListOfSaveFiles[SelectedFile].ID.ToString()};
                             else if (PGdescButts[2].GetComponent<ButtonScript>().IsSelected) {
                             
-                                GS.CurrentSave = ListOfSaveFiles[SelectedFile].GetInt(JType.Save_ID);
+                                GS.CurrentSave = ListOfSaveFiles[SelectedFile].ID;
                                 LoadingTime = Random.Range(1f, 3f);
                                 AfterLoading = "f_LoadGame";
 
@@ -1557,9 +1559,9 @@ public class NewMenuScript : MonoBehaviour {
 
                         string[] GameModes = {GS.SetString("Classic", "Klasyczny"), GS.SetString("Horde", "Horda"), GS.SetString("Casual", "Swobodny")};
                         string[] DiffLevels = {GS.SetString("Easy", "Łatwy"), GS.SetString("Normal", "Normalny"), GS.SetString("Hard", "Trudny"), GS.SetString("Very hard", "Bardzo trudny"), GS.SetString("HARDCORE", "HARDKOROWY")};
-                        JClass SaveSettings = ListOfSaveFiles[SelectedFile].GetClass(JType.Save_RoundSettings);
+                        JClass SaveSettings = ListOfSaveFiles[SelectedFile].RoundSettings;
                         int[] MD = {SaveSettings.GetInt(JType.RoundSettings_GameMode), SaveSettings.GetInt(JType.RoundSettings_Difficulty)};
-                        PGdesc.text = ListOfSaveFiles[SelectedFile].GetString(JType.Save_Name) + GS.SetString("\nGame mode: ", "\nTryb gry: ") + GameModes[MD[0]] + GS.SetString("\nDifficulty level: ", "\nPoziom trudności: ") + DiffLevels[MD[1]-1];
+                        PGdesc.text = ListOfSaveFiles[SelectedFile].Name + GS.SetString("\nGame mode: ", "\nTryb gry: ") + GameModes[MD[0]] + GS.SetString("\nDifficulty level: ", "\nPoziom trudności: ") + DiffLevels[MD[1]-1];
                     } else {
                         PGdesc.text = GS.SetString("Start a new game, or continue a saved one.", "Rozpocznij nową grę, albo kontynuuj którąś z zapisanych.");
                         PGdescButts[1].localScale = PGdescButts[2].localScale = Vector3.zero;
@@ -1570,7 +1572,7 @@ public class NewMenuScript : MonoBehaviour {
 
                     break;
                 case "NewGame":
-                    ListOfSaveFiles = new JClass[0];
+                    ListOfSaveFiles = new SavesScript.SaveData_SaveEntry[0];
                     SelectedFile = -1;
                     PGbuttons[0].parent.localScale = Vector3.zero;
                     GMimage.transform.parent.localScale = Vector3.one;
@@ -1729,7 +1731,7 @@ public class NewMenuScript : MonoBehaviour {
             PickGame.position = SH[1].position;
             PickGame.localScale = Vector3.zero;
             SelectedFile = -1;
-            ListOfSaveFiles = new JClass[0];
+            ListOfSaveFiles = new SavesScript.SaveData_SaveEntry[0];
 
         }
 
@@ -2684,7 +2686,8 @@ public class NewMenuScript : MonoBehaviour {
             
             List<string> ParseNames = new List<string>();
             if(PlayerPrefs.HasKey("Saves") && WhichArray == 0)
-                foreach(JClass GitSave in GS.ListSaveFiles()) ParseNames.Add(GitSave.GetString(JType.Save_Name));
+                foreach(SavesScript.SaveData_SaveEntry GitSave in GS.ListSaveFiles()) 
+                    ParseNames.Add(GitSave.Name);
             else if(ProfileScript.Profiles.Length > 0 && WhichArray == 1)
                 foreach(SavesScript.SaveData_ProfileEntry profile in ProfileScript.Profiles) ParseNames.Add(profile.Profilename);
 

@@ -38,6 +38,8 @@ public class GameScript : MonoBehaviour {
     public JClass PlaythroughStats;
     public JClass[] NeueScore;
     public int WhatOnStart = 0; // 0 New 1 Load
+
+    public SavesScript.SaveData_SaveEntry[] Saves = new SavesScript.SaveData_SaveEntry [0];
     // Game Variables
 
     // Game Options
@@ -370,8 +372,7 @@ public class GameScript : MonoBehaviour {
             MaxInventory = FoundPlayer.GetComponent<PlayerScript>().MaxInventorySlots;
             PlayerBuffs = FoundPlayer.GetComponent<PlayerScript>().BuffsText;
 
-            //Saves(CurrentSave, 0);
-            SaveManipulation(CurrentSave, 0);
+            //SaveManipulation(CurrentSave, 0);
             WhatOnStart = 1;
 
             SceneManager.LoadScene("MainGame");
@@ -416,113 +417,132 @@ public class GameScript : MonoBehaviour {
     }
 
     // This function saves save files (the runs)
-    public string SaveManipulation(int SaveID, int WhatToDo){
+    public SavesScript.SaveData_SaveEntry SaveManipulation(int SaveID, int WhatToDo){
 
         switch (WhatToDo){
             case 0: // Save
                 
-                // Create injection of file
-                string Filer = "id" + SaveID.ToString() + "®sn" + SaveFileName
-                + "®rs" + JsonUtility.ToJson(RoundSetting)
-                + "®pts" + JsonUtility.ToJson(PlaythroughStats)
-                + "®ro" + Round.ToString()
-                + "®so" + Score.ToString()
-                + "®bo" + Biome.ToString()
-                + "®mo" + Money.ToString()
-                + "®am" + Ammo.ToString()
+                // Create save file entry
+                SavesScript.SaveData_SaveEntry entry = new SavesScript.SaveData_SaveEntry{
+                    ID = SaveID,
+                    Name = SaveFileName,
+                    RoundSettings = new JClass(RoundSetting),
+                    PlaythroughStats = new JClass(PlaythroughStats),
+                    Round = Round,
+                    Score = Score,
+                    Biome = Biome,
+                    Money = Money,
+                    Ammo = Ammo,
+                    FileSeed = FileSeed,
+                    RoundsSeed = RoundsSeed,
+                    HealthCurrent = HealthSave.x,
+                    HealthMaximum = HealthSave.y,
+                    HungerCurrent = HungerSave.x,
+                    HungerMaximum = HungerSave.y,
+                    PlayerSpeed = PlayerSpeed,
+                    Inventory = new JClass(PlayerInvEq),
+                    MaxInventory = MaxInventory,
+                    Buffs = PlayerBuffs
+                };
 
-                + "®fs" + FileSeed.ToString()
-                + "®sr" + RoundsSeed.ToString()
-
-                + "®l0" + HealthSave.x.ToString()
-                + "®l1" + HealthSave.y.ToString()
-
-                + "®h0" + HungerSave.x.ToString()
-                + "®h1" + HungerSave.y.ToString()
-
-                + "®ps" + PlayerSpeed.ToString()
-                + "®pi" + JsonUtility.ToJson(PlayerInvEq)
-                + "®mi" + MaxInventory.ToString()
-                + "®bs" + PlayerBuffs + "®"
-                ;
-
-                // Inject the file into string
-                bool updateit = false;
-                string newies = "";
-                string[] oldies = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
-                for(int co = 0; co < oldies.Length; co++)
-                    if (GetSemiClass(oldies[co], "id", "®") == SaveID.ToString()){
-                        updateit = true;
-                        newies += Filer + "©";
-                    } else newies += oldies[co] + "©";
+                // Create or update the file
+                List<SavesScript.SaveData_SaveEntry> newies = new ();
+                for (int u = 0; u <= Saves.Length; u++)
+                    if (u == Saves.Length) {
+                        newies.Add(entry);
+                        Saves = newies.ToArray();
+                    } else if (Saves[u].ID == SaveID) {
+                        Saves[u] = entry;
+                        break;
+                    } else
+                        newies.Add(Saves[u]);
                 
-                if (!updateit) newies += Filer + "©";
+                SavesScript.SaveData_Saves savesJSON = new SavesScript.SaveData_Saves{
+                    Saves = Saves
+                };
 
-                PlayerPrefs.SetString("Saves", newies);
+                PlayerPrefs.SetString("Saves", JsonUtility.ToJson(savesJSON));
                 break;
             case 1: // Load
+                if (PlayerPrefs.HasKey("Saves")) {
+                    SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
+                
+                    for (int gs = 0; gs <= loadedSaves.Saves.Length; gs++)
+                        if (gs == loadedSaves.Saves.Length)
+                            Debug.LogError("Failed to find a save file of ID " + SaveID);
+                        else if (loadedSaves.Saves[gs].ID == SaveID) {
+                            SavesScript.SaveData_SaveEntry loadedEntry = loadedSaves.Saves[gs];
 
-                string Receiver = "";
-                string[] WellFindIt = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
-                for (int fr = 0; fr < WellFindIt.Length; fr++) if (GetSemiClass(WellFindIt[fr], "id", "®") == SaveID.ToString()){
-                    Receiver = WellFindIt[fr];
-                    break;
-                }
-
-                if(Receiver != ""){
-                    SaveFileName = GetSemiClass(Receiver, "sn", "®");
-
-                    RoundSetting = JsonUtility.FromJson<JClass>(GetSemiClass(Receiver, "rs", "®"));
-                    PlaythroughStats = JsonUtility.FromJson<JClass>(GetSemiClass(Receiver, "pts", "®"));
-                    Round = int.Parse(GetSemiClass(Receiver, "ro", "®"));
-                    Score = int.Parse(GetSemiClass(Receiver, "so", "®"));
-                    Biome = int.Parse(GetSemiClass(Receiver, "bo", "®"));
-                    Money = int.Parse(GetSemiClass(Receiver, "mo", "®"));
-                    Ammo = int.Parse(GetSemiClass(Receiver, "am", "®"));
-
-                    FileSeed = int.Parse(GetSemiClass(Receiver, "fs", "®"));
-                    RoundsSeed = int.Parse(GetSemiClass(Receiver, "sr", "®"));
-
-                    HealthSave.x = float.Parse(GetSemiClass(Receiver, "l0", "®"));
-                    HealthSave.y = (int)float.Parse(GetSemiClass(Receiver, "l1", "®"));
-
-                    HungerSave.x = (int)float.Parse(GetSemiClass(Receiver, "h0", "®"));
-                    HungerSave.y = (int)float.Parse(GetSemiClass(Receiver, "h1", "®"));
-
-                    PlayerSpeed = float.Parse(GetSemiClass(Receiver, "ps", "®"));
-                    PlayerInvEq = JsonUtility.FromJson<JClass>(GetSemiClass(Receiver, "pi", "®"));//GetSemiClass(Receiver, "pi", "®");
-                    MaxInventory = int.Parse(GetSemiClass(Receiver, "mi", "®"));
-                    PlayerBuffs = GetSemiClass(Receiver, "bs", "®");
-
-                } else {
-                    Debug.LogError("There is no save file with an id of " + SaveID.ToString());
+                            SaveFileName = loadedEntry.Name;
+                            PlaythroughStats = loadedEntry.PlaythroughStats;
+                            Round = loadedEntry.Round;
+                            Score = loadedEntry.Score;
+                            Biome = loadedEntry.Biome;
+                            Money = loadedEntry.Money;
+                            Ammo = loadedEntry.Ammo;
+                            FileSeed = loadedEntry.FileSeed;
+                            RoundsSeed = loadedEntry.RoundsSeed;
+                            HealthSave.x = loadedEntry.HealthCurrent;
+                            HealthSave.y = loadedEntry.HealthMaximum;
+                            HungerSave.x = loadedEntry.HungerCurrent;
+                            HungerSave.y = loadedEntry.HungerMaximum;
+                            PlayerSpeed = loadedEntry.PlayerSpeed;
+                            PlayerInvEq = loadedEntry.Inventory;
+                            MaxInventory = loadedEntry.MaxInventory;
+                            break;
+                        }
                 }
                 break;
             case 2: // Delete
-                string[] FullList = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
+                if (PlayerPrefs.HasKey("Saves")) {
+                    SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
+                
+                    List<SavesScript.SaveData_SaveEntry> safeEntries = new ();
+                    for (int gs = 0; gs < loadedSaves.Saves.Length; gs++)
+                        if (loadedSaves.Saves[gs].ID != SaveID)
+                            safeEntries.Add(loadedSaves.Saves[gs]);
+                    
+                    SavesScript.SaveData_Saves safeEntriesJSON = new SavesScript.SaveData_Saves{
+                        Saves = Saves
+                    };
+
+                    PlayerPrefs.SetString("Saves", JsonUtility.ToJson(safeEntriesJSON));
+                }
+                /*string[] FullList = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
                 string Utilization = "";
                 for(int to = 0; to < FullList.Length; to++){
                     if (GetSemiClass(FullList[to], "id", "®") != SaveID.ToString()) Utilization += FullList[to] + "©";
                 }
 
-                PlayerPrefs.SetString("Saves", Utilization);
+                PlayerPrefs.SetString("Saves", Utilization);*/
                 break;
             case 3: // ReceiveInstance
-                string[] Checkers = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
+                if (PlayerPrefs.HasKey("Saves")) {
+                    SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
+                
+                    for (int gs = 0; gs < loadedSaves.Saves.Length; gs++)
+                        if (loadedSaves.Saves[gs].ID == SaveID)
+                            return loadedSaves.Saves[gs];
+                }
+                /*string[] Checkers = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
                 for(int to = 0; to <= Checkers.Length; to++){
                     if (GetSemiClass(Checkers[to], "id", "®") == SaveID.ToString()) return Checkers[to];
-                }
+                }*/
                 break;
             case 4: // DeleteAll
                 PlayerPrefs.DeleteKey("Saves");
                 break;
         }
-        return "";
 
+        return null;
     }
 
-    public JClass[] ListSaveFiles() {
-        string[] serializedFiles = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
+    public SavesScript.SaveData_SaveEntry[] ListSaveFiles() {
+        if (PlayerPrefs.HasKey("Saves")) {
+            SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
+            return loadedSaves.Saves;
+        }
+        /*string[] serializedFiles = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
         List<JClass> saveFiles = new List<JClass>();
 
         foreach (string serializedFile in serializedFiles) {
@@ -530,7 +550,8 @@ public class GameScript : MonoBehaviour {
                 saveFiles.Add(GetSaveFile(serializedFile));
         }
 
-        return saveFiles.ToArray();
+        return saveFiles.ToArray();*/
+        return null;
     }
 
     public JClass GetSaveFile(string serializedFile) {

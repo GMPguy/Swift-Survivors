@@ -254,15 +254,16 @@ public class PlayerScript : MonoBehaviour {
 
         // Use kit
         if (GS.Round == 1) {
-            if (GS.RoundSetting.GetInt(JType.RoundSettings_ProfileDependance) == 0) {
+            if (GS.RoundSetting.GetInt(JType.RoundSettings_ProfileDependance) != 1) {
                 string usedKit = "";
 
-                for (int gk = 0; gk < GS.PS.InUse.Length; gk++)
+                for (int gk = 0; gk < GS.PS.InUse.Length; gk++) {
                     if (GS.PS.InUse[gk].GetString(JType.Profile_Item_Type) == "Kits") {
                         KitInUse = GS.PS.InUse[gk];
                         usedKit = KitInUse.GetString(JType.Profile_Item_ID);
                         break;
                     }
+                }
                 
                 switch (usedKit) {
                     case "StarterKit":
@@ -1219,7 +1220,7 @@ public class PlayerScript : MonoBehaviour {
                         GS.PS.AchProg("Ach_TheNextDay", -1);
                     
                     // Remove kit in use - after escaping
-                    if (KitInUse != null)
+                    if (KitInUse.GetString(JType.Profile_Item_ID) != "")
                         GS.PS.RemoveItem(KitInUse, 1);
                 } else if (InteractedGameobject.GetComponent<Interactions>().Options[InteractedGameobject.GetComponent<Interactions>().ThisOption] == "Door" && CantInteract <= 0f) {
                     CantInteract = 0.5f;

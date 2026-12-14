@@ -454,6 +454,8 @@ public class ProfileScript : MonoBehaviour{
 
                             if (item.GetInt(JType.Profile_Item_Amount) <= 0)
                                 remove = true;
+                            else
+                                return;
                         }
 
                         if (!remove)
