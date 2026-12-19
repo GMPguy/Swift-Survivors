@@ -264,21 +264,181 @@ public class PlayerScript : MonoBehaviour {
                         break;
                     }
                 }
+
+                JEntry casualAmmo = RS.IsCausual ? new JString(JType.Item_Cacheable, "Ammo") : new JTag(JType.Item_AmmoStack);
                 
                 switch (usedKit) {
                     case "StarterKit":
                         InvGet(GS.ItemCache[29].startVariables, 0, 1);
+                        InvGet(new JClass(new JEntry[]{
+                            new JInt (JType.ID, 30),
+                            new JFloat (JType.VariableA, 16),
+                            casualAmmo
+                        }), 0, 1);
                         InvGet(GS.ItemCache[16].startVariables, 0, 1);
-                        InvGet(GS.ItemCache[4].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[4].startVariables, 0, 2);
+                        // Two mags for pistol 28
 
                         Equipment[0] = GS.ItemCache[46].startVariables;
                         break;
-                    case "":
+                    case "SurvivalKit":
+                        InvGet(GS.ItemCache[16].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[4].startVariables, 0, 4);
+                        // Fireaxe 16
+                        // Cans of sup x4 4
+
+                        // Backpack 46
+                        Equipment[0] = GS.ItemCache[46].startVariables;
+                        break;
+                    case "HuntingKit":
+                        InvGet(new JClass(new JEntry []{
+                            new JInt (JType.ID, 34),
+                            new JFloat (JType.VariableA, 0),
+                            new JInt (JType.Item_Attachment, 100)
+                        }), 0, 1);
+                        InvGet(new JClass(new JEntry[]{
+                            new JInt (JType.ID, 33),
+                            new JFloat (JType.VariableA, 30),
+                            casualAmmo
+                        }), 0, 1);
+                        InvGet(GS.ItemCache[93].startVariables, 0, 1);
+                        // Hunting rifle 34 with suppressor 100 and 30 rounds 33
+                        // Cowbell 93
+                        break;
+                    case "AthletesKit":
+                        InvGet(GS.ItemCache[51].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[100].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[18].startVariables, 0, 10);
+                        // Sport shoes 51
+                        // Lunar shoes 180
+                        // Energy drink x10 18
+
+                        // Fanny pack 45
+                        Equipment[0] = GS.ItemCache[45].startVariables;
+                        break;
+                    case "ExplosiveKit":
+                        // 4 random explosive items
+                        int[,] explosives = {
+                            {66, 10},
+                            {67, 10},
+                            {110, 10},
+                            {111, 1},
+                            {131, 10},
+                            {133, 10},
+                            {139, 1}
+                        };
+
+                        int explosiveID = Random.Range(0, explosives.Length);
+                        for (int e = 0; e < 4; e++) {
+                            explosiveID = (explosiveID + 1) % explosives.Length;
+                            InvGet(
+                                GS.ItemCache[explosives[explosiveID, 0]].startVariables,
+                                0,
+                                explosives[explosiveID, 1]
+                            );
+                        }
+                        break;
+                    case "ExplorationKit":
+                        // Map with 10 uses 99
+                        // Crank flashlight 127
+                        // Scanner 130
+                        InvGet(new JClass(new JEntry [] {
+                            new JInt (JType.ID, 99),
+                            new JFloat (JType.VariableA, 10)
+                        }), 0, 1);
+                        InvGet(GS.ItemCache[127].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[130].startVariables, 0, 1);
+
+                        // Military backpack 47
+                        Equipment[0] = GS.ItemCache[47].startVariables;
+                        break;
+                    case "MilitaryKit":
+                        // Military vest 49
+                        Equipment[0] = GS.ItemCache[49].startVariables;
+                        EquipmentFunctions();
+
+                        // A firearm with 3 mags
+                        // A melee weapon
+                        // A grenade
+                        int[,] guns = {
+                            {32, 33},
+                            {34, 33},
+                            {36, 37},
+                            {38, 39},
+                            {40, 33},
+                            {41, 37},
+                            {42, 39},
+                            {55, 37},
+                            {56, 33},
+                            {57, 39},
+                            {59, 39},
+                            {60, 39},
+                            {61, 33},
+                            {62, 63},
+                            {65, 33},
+                            {137, 39}
+                        };
+
+                        int[] melees = {14, 15, 115, 152, 156, 189, 190, };
+
+                        int[] grenade = {66, 67, 110, 131};
+
+                        int4 picks = new int4(
+                            Random.Range(0, guns.Length),
+                            0,
+                            melees[Random.Range(0, melees.Length)],
+                            grenade[Random.Range(0, grenade.Length)]
+                        );
+
+                        picks.y = guns[picks.x, 1];
+                        picks.x = guns[picks.x, 0];
+
+                        for (int gi = 0; gi < 4; gi++)
+                            InvGet(GS.ItemCache[picks[gi]].startVariables, 0, 1);
+                        break;
+                    case "ThiefsKit":
+                        // cardboard 96
+                        // lockpick x10 97
+                        // Flares 12 x5
+                        InvGet(GS.ItemCache[96].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[97].startVariables, 0, 10);
+                        InvGet(GS.ItemCache[12].startVariables, 0, 5);
+
+                        // Backpack 46
+                        // night vision goggles 53
+                        Equipment[0] = GS.ItemCache[46].startVariables;
+                        Equipment[1] = new JClass(new JEntry[]{
+                            new JInt (JType.ID, 53),
+                            new JFloat (JType.VariableA, 100f),
+                            new JInt (JType.Item_ClothingCategory, 4),
+                            new JInt (JType.Item_NightVision, 0)
+                        });
+                        EquipmentFunctions();
+                        break;
+                    case "DivingKit":
+                        // Flippers 126
+                        // Scuba tank 125
+                        // Sea scooter 177
+                        // Lifebuoy87
+                        InvGet(GS.ItemCache[87].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[177].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[125].startVariables, 0, 1);
+
+                        Equipment[0] = GS.ItemCache[126].startVariables;
+                        break;
+                    case "WickedKit":
+                        // Random 6 items
+                        for (int gr = 0; gr < 6; gr++) {
+                            int GivenID = RS.TotalItems[(int)Random.Range(0f, RS.TotalItems.Length - 0.1f)];
+                            InvGet(GS.ItemCache[GivenID].startVariables, 0);
+                        }
                         break;
                     default:
                         Debug.LogError($"Unknown kit iD {usedKit}");
                         break;
                 }
+
+                // Carboard 96 lockpic 97
             }
         }
 
