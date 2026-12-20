@@ -361,12 +361,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_SmallLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4838767735896642656
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,12 +558,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Doors
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7645751374927529045
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,12 +614,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigKitchen
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8386760913047189186
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,12 +670,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &5869755175031547131
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -784,6 +800,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1433107882233079100}
+    - targetCorrespondingSourceObject: {fileID: 9197882767876750627, guid: 3f0165b4cfe4e5146817f56b454a7de1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8461175709837047537}
+    - targetCorrespondingSourceObject: {fileID: 9197882767876750627, guid: 3f0165b4cfe4e5146817f56b454a7de1,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8517854973877311677}
     - targetCorrespondingSourceObject: {fileID: -33912232281759189, guid: 3f0165b4cfe4e5146817f56b454a7de1,
         type: 3}
       insertIndex: -1
@@ -913,6 +937,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+--- !u!64 &8461175709837047537
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373476077182573016}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4281462024987811741, guid: 3f0165b4cfe4e5146817f56b454a7de1, type: 3}
+--- !u!114 &8517854973877311677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3373476077182573016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b753c5351f111ce4f8f74613b0f46d26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Health: 10
+  mainType: Construction3
+  subType: Window
+  penType: 
+  State: 
+  KeepState: 0
 --- !u!1 &3382777515927537360 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -33912232281759189, guid: 3f0165b4cfe4e5146817f56b454a7de1,

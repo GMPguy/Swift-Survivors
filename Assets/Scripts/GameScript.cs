@@ -372,7 +372,7 @@ public class GameScript : MonoBehaviour {
             MaxInventory = FoundPlayer.GetComponent<PlayerScript>().MaxInventorySlots;
             PlayerBuffs = FoundPlayer.GetComponent<PlayerScript>().BuffsText;
 
-            //SaveManipulation(CurrentSave, 0);
+            SaveManipulation(CurrentSave, 0);
             WhatOnStart = 1;
 
             SceneManager.LoadScene("MainGame");
@@ -421,8 +421,7 @@ public class GameScript : MonoBehaviour {
 
         switch (WhatToDo){
             case 0: // Save
-                
-                // Create save file entry
+
                 SavesScript.SaveData_SaveEntry entry = new SavesScript.SaveData_SaveEntry{
                     ID = SaveID,
                     Name = SaveFileName,
@@ -445,92 +444,112 @@ public class GameScript : MonoBehaviour {
                     Buffs = PlayerBuffs
                 };
 
-                // Create or update the file
-                List<SavesScript.SaveData_SaveEntry> newies = new ();
-                for (int u = 0; u <= Saves.Length; u++)
-                    if (u == Saves.Length) {
-                        newies.Add(entry);
-                        Saves = newies.ToArray();
-                    } else if (Saves[u].ID == SaveID) {
-                        Saves[u] = entry;
-                        break;
-                    } else
-                        newies.Add(Saves[u]);
-                
+                List<SavesScript.SaveData_SaveEntry> updatedSaves = new List<SavesScript.SaveData_SaveEntry>();
+                bool found = false;
+
+                if (PlayerPrefs.HasKey("Saves")) {
+                    SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
+                    if (loadedSaves != null && loadedSaves.Saves != null) {
+                        foreach (SavesScript.SaveData_SaveEntry existingEntry in loadedSaves.Saves) {
+                            if (existingEntry == null)
+                                continue;
+
+                            if (existingEntry.ID == SaveID) {
+                                updatedSaves.Add(entry);
+                                found = true;
+                            } else {
+                                updatedSaves.Add(existingEntry);
+                            }
+                        }
+                    }
+                }
+
+                if (!found)
+                    updatedSaves.Add(entry);
+
+                Saves = updatedSaves.ToArray();
                 SavesScript.SaveData_Saves savesJSON = new SavesScript.SaveData_Saves{
                     Saves = Saves
                 };
 
                 PlayerPrefs.SetString("Saves", JsonUtility.ToJson(savesJSON));
+                PlayerPrefs.Save();
                 break;
+
             case 1: // Load
                 if (PlayerPrefs.HasKey("Saves")) {
                     SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
-                
-                    for (int gs = 0; gs <= loadedSaves.Saves.Length; gs++)
-                        if (gs == loadedSaves.Saves.Length)
-                            Debug.LogError("Failed to find a save file of ID " + SaveID);
-                        else if (loadedSaves.Saves[gs].ID == SaveID) {
-                            SavesScript.SaveData_SaveEntry loadedEntry = loadedSaves.Saves[gs];
 
-                            SaveFileName = loadedEntry.Name;
-                            PlaythroughStats = loadedEntry.PlaythroughStats;
-                            Round = loadedEntry.Round;
-                            Score = loadedEntry.Score;
-                            Biome = loadedEntry.Biome;
-                            Money = loadedEntry.Money;
-                            Ammo = loadedEntry.Ammo;
-                            FileSeed = loadedEntry.FileSeed;
-                            RoundsSeed = loadedEntry.RoundsSeed;
-                            HealthSave.x = loadedEntry.HealthCurrent;
-                            HealthSave.y = loadedEntry.HealthMaximum;
-                            HungerSave.x = loadedEntry.HungerCurrent;
-                            HungerSave.y = loadedEntry.HungerMaximum;
-                            PlayerSpeed = loadedEntry.PlayerSpeed;
-                            PlayerInvEq = loadedEntry.Inventory;
-                            MaxInventory = loadedEntry.MaxInventory;
-                            break;
+                    if (loadedSaves != null && loadedSaves.Saves != null) {
+                        foreach (SavesScript.SaveData_SaveEntry loadedEntry in loadedSaves.Saves) {
+                            if (loadedEntry == null)
+                                continue;
+
+                            if (loadedEntry.ID == SaveID) {
+                                SaveFileName = loadedEntry.Name;
+                                RoundSetting = loadedEntry.RoundSettings == null ? new JClass() : new JClass(loadedEntry.RoundSettings);
+                                PlaythroughStats = loadedEntry.PlaythroughStats == null ? new JClass() : new JClass(loadedEntry.PlaythroughStats);
+                                Round = loadedEntry.Round;
+                                Score = loadedEntry.Score;
+                                Biome = loadedEntry.Biome;
+                                Money = loadedEntry.Money;
+                                Ammo = loadedEntry.Ammo;
+                                FileSeed = loadedEntry.FileSeed;
+                                RoundsSeed = loadedEntry.RoundsSeed;
+                                HealthSave.x = loadedEntry.HealthCurrent;
+                                HealthSave.y = loadedEntry.HealthMaximum;
+                                HungerSave.x = loadedEntry.HungerCurrent;
+                                HungerSave.y = loadedEntry.HungerMaximum;
+                                PlayerSpeed = loadedEntry.PlayerSpeed;
+                                PlayerInvEq = loadedEntry.Inventory == null ? new JClass() : new JClass(loadedEntry.Inventory);
+                                MaxInventory = loadedEntry.MaxInventory;
+                                PlayerBuffs = loadedEntry.Buffs;
+                                Saves = loadedSaves.Saves;
+                                return loadedEntry;
+                            }
                         }
+                    }
+
+                    Debug.LogError("Failed to find a save file of ID " + SaveID);
                 }
                 break;
+
             case 2: // Delete
                 if (PlayerPrefs.HasKey("Saves")) {
                     SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
-                
-                    List<SavesScript.SaveData_SaveEntry> safeEntries = new ();
-                    for (int gs = 0; gs < loadedSaves.Saves.Length; gs++)
-                        if (loadedSaves.Saves[gs].ID != SaveID)
-                            safeEntries.Add(loadedSaves.Saves[gs]);
-                    
+
+                    List<SavesScript.SaveData_SaveEntry> safeEntries = new List<SavesScript.SaveData_SaveEntry>();
+                    if (loadedSaves != null && loadedSaves.Saves != null) {
+                        foreach (SavesScript.SaveData_SaveEntry existingEntry in loadedSaves.Saves)
+                            if (existingEntry != null && existingEntry.ID != SaveID)
+                                safeEntries.Add(existingEntry);
+                    }
+
+                    Saves = safeEntries.ToArray();
                     SavesScript.SaveData_Saves safeEntriesJSON = new SavesScript.SaveData_Saves{
                         Saves = Saves
                     };
 
                     PlayerPrefs.SetString("Saves", JsonUtility.ToJson(safeEntriesJSON));
+                    PlayerPrefs.Save();
                 }
-                /*string[] FullList = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
-                string Utilization = "";
-                for(int to = 0; to < FullList.Length; to++){
-                    if (GetSemiClass(FullList[to], "id", "®") != SaveID.ToString()) Utilization += FullList[to] + "©";
-                }
-
-                PlayerPrefs.SetString("Saves", Utilization);*/
                 break;
+
             case 3: // ReceiveInstance
                 if (PlayerPrefs.HasKey("Saves")) {
                     SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
-                
-                    for (int gs = 0; gs < loadedSaves.Saves.Length; gs++)
-                        if (loadedSaves.Saves[gs].ID == SaveID)
-                            return loadedSaves.Saves[gs];
+
+                    if (loadedSaves != null && loadedSaves.Saves != null)
+                        foreach (SavesScript.SaveData_SaveEntry existingEntry in loadedSaves.Saves)
+                            if (existingEntry != null && existingEntry.ID == SaveID)
+                                return existingEntry;
                 }
-                /*string[] Checkers = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
-                for(int to = 0; to <= Checkers.Length; to++){
-                    if (GetSemiClass(Checkers[to], "id", "®") == SaveID.ToString()) return Checkers[to];
-                }*/
                 break;
+
             case 4: // DeleteAll
                 PlayerPrefs.DeleteKey("Saves");
+                Saves = new SavesScript.SaveData_SaveEntry[0];
+                PlayerPrefs.Save();
                 break;
         }
 
@@ -540,18 +559,10 @@ public class GameScript : MonoBehaviour {
     public SavesScript.SaveData_SaveEntry[] ListSaveFiles() {
         if (PlayerPrefs.HasKey("Saves")) {
             SavesScript.SaveData_Saves loadedSaves = JsonUtility.FromJson<SavesScript.SaveData_Saves>(PlayerPrefs.GetString("Saves"));
-            return loadedSaves.Saves;
+            if (loadedSaves != null && loadedSaves.Saves != null)
+                return loadedSaves.Saves;
         }
-        /*string[] serializedFiles = ListSemiClass(PlayerPrefs.GetString("Saves"), "©");
-        List<JClass> saveFiles = new List<JClass>();
-
-        foreach (string serializedFile in serializedFiles) {
-            if (serializedFile != "")
-                saveFiles.Add(GetSaveFile(serializedFile));
-        }
-
-        return saveFiles.ToArray();*/
-        return null;
+        return new SavesScript.SaveData_SaveEntry[0];
     }
 
     public JClass GetSaveFile(string serializedFile) {
@@ -1113,7 +1124,7 @@ public class GameScript : MonoBehaviour {
                 new (10f, 25f, 5f)
             ),
             new(this, new string[]{"Ammo pack", "Paczka z amunicją"},
-                new string[]{"It contains ammo which can be used to reload guns that don't have magazines. It also can be used to reload other magazines.", "To zawiera amunicję, którą można przeładowywać bronie które nie mają magazynków. Można nią także naładowywać inne magazynki."},
+                new string[]{"It contains ammo which can be used to reload guns that don't have magazines. It also can be used to reload other magazines.", "To zawiera amunicję, którą można przeładowywać bronie które nie mają magazynków. Można nią także naładować inne magazynki."},
                 new JClass(new JEntry[]{
                     new JInt (JType.ID,33),
                     new JFloat (JType.VariableA, 5 * Random.Range(1, 10)),
@@ -1156,7 +1167,7 @@ public class GameScript : MonoBehaviour {
                 })
             ),
             new(this, new string[]{"AK47", "AK47"},
-                new string[]{"Popular, reliable, and very deadly. This is one of the best assault rifle you can get.", "Popularny, niezawodny, i niosiący śmierć. To jest jeden z najlepszych karabinów szturmowych"},
+                new string[]{"Popular, reliable, and very deadly. This is one of the best assault rifle you can get.", "Popularny, niezawodny, i niosący śmierć. To jest jeden z najlepszych karabinów szturmowych"},
                 new JClass(new JEntry[]{
                     new JInt (JType.ID, 38),
                     new JFloat (JType.VariableA, 30f),
@@ -1293,7 +1304,7 @@ public class GameScript : MonoBehaviour {
                 new (7f, 25f, 5f)
             ),
             new(this, new string[]{"Garand", "Garand"},
-                new string[]{"Classic american rifle. It is very powerful, very accurate, but isn't that fast. It also can be reloaded, only if it's empty.", "Klasyczny amerykański karabin. Zadaje dużo obrażeń, jest dokładny, jednak nie jest taki szybki. Nie można go przeładowywać, jeżeli nie jest pusty."},
+                new string[]{"Classic american rifle. It is very powerful, very accurate, but isn't that fast. It also can be reloaded, only if it's empty.", "Klasyczny amerykański karabin. Zadaje dużo obrażeń, jest dokładny, jednak nie jest zbytnio szybki. Nie można go przeładować, jeżeli nie jest pusty."},
                 new JClass(new JEntry[]{
                     new JInt (JType.ID, 56),
                     new JFloat (JType.VariableA, 8f),
@@ -1373,7 +1384,7 @@ public class GameScript : MonoBehaviour {
                 new (2f, 25f, 0f)
             ),
             new(this, new string[]{"Mosin Nagant", "Karabin Mosina"},
-                new string[]{"A bolt-action rifle of soviet construction. It is a very accurate weapon, and is perfect for taking out targets from long distances.", "Karabin powtarzalny sowjeckiej konstrukcji. Jest bardzo dokładny, i sprawdza się idealnie na dalekie dystanse."},
+                new string[]{"A bolt-action rifle of soviet construction. It is a very accurate weapon, and is perfect for taking out targets from long distances.", "Karabin powtarzalny sowjeckiej konstrukcji. Jest bardzo dokładny, i sprawdza się idealnie na dalekie tereny."},
                 new JClass(new JEntry[]{
                     new JInt (JType.ID, 65),
                     new JFloat (JType.VariableA, 5f),
@@ -1467,8 +1478,7 @@ public class GameScript : MonoBehaviour {
             ),
             new(this, new string[]{"Milk", "Mleko"},
                 new string[]{"A carton of cow milk. Will rehydrate you, and will make your bones grow strong.", "Karton krowiego mleka. Wypicie nawodni, i wzmocni twoje kości."},
-                new JClass (83, JTemplate.BasicItemStackable),
-                new (10f, 25f, 0f)
+                new JClass (83, JTemplate.BasicItemStackable)
             ),
             new(this, new string[]{"Biscuits", "Herbatniki"},
                 new string[]{"A bunch of small and flat cookies.", "Paczka z małymi, płaskimi ciasteczkami."},
@@ -1989,8 +1999,7 @@ public class GameScript : MonoBehaviour {
             ),
             new(this, new string[]{"Watermelon", "Arbuz"},
                 new string[]{"A very big fruit. Should be smashed/sliced into smaller pieces first.", "Bardzo duży owoc. Przed spożyciem potnij/rozłup na mniejsze kawałki."},
-                new JClass (168, JTemplate.BasicItemStackable),
-                new (5f, 75f, 0f)
+                new JClass (168, JTemplate.BasicItemStackable)
             ),
             new(this, new string[]{"Watermelon slice", "Kawałek arbuza"},
                 new string[]{"Delicious yet watery slice of melon. It has ability to rehydrate you, but you can also get stained with water.", "Pyszny kawałek arbuza. Spożycie go cię nawodni, ale również można się przy tym poplamić."},

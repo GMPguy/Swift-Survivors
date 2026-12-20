@@ -292,7 +292,7 @@ public class PlayerScript : MonoBehaviour {
                         break;
                     case "HuntingKit":
                         InvGet(new JClass(new JEntry []{
-                            new JInt (JType.ID, 34),
+                            new JInt (JType.ID, 65),
                             new JFloat (JType.VariableA, 0),
                             new JInt (JType.Item_Attachment, 100)
                         }), 0, 1);
@@ -328,9 +328,9 @@ public class PlayerScript : MonoBehaviour {
                             {139, 1}
                         };
 
-                        int explosiveID = Random.Range(0, explosives.Length);
+                        int explosiveID = Random.Range(0, explosives.GetLength(0));
                         for (int e = 0; e < 4; e++) {
-                            explosiveID = (explosiveID + 1) % explosives.Length;
+                            explosiveID = (explosiveID + 1) % explosives.GetLength(0);
                             InvGet(
                                 GS.ItemCache[explosives[explosiveID, 0]].startVariables,
                                 0,
@@ -348,6 +348,7 @@ public class PlayerScript : MonoBehaviour {
                         }), 0, 1);
                         InvGet(GS.ItemCache[127].startVariables, 0, 1);
                         InvGet(GS.ItemCache[130].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[92].startVariables, 0, 1);
 
                         // Military backpack 47
                         Equipment[0] = GS.ItemCache[47].startVariables;
@@ -384,7 +385,7 @@ public class PlayerScript : MonoBehaviour {
                         int[] grenade = {66, 67, 110, 131};
 
                         int4 picks = new int4(
-                            Random.Range(0, guns.Length),
+                            Random.Range(0, guns.GetLength(0)),
                             0,
                             melees[Random.Range(0, melees.Length)],
                             grenade[Random.Range(0, grenade.Length)]
@@ -402,7 +403,8 @@ public class PlayerScript : MonoBehaviour {
                         // Flares 12 x5
                         InvGet(GS.ItemCache[96].startVariables, 0, 1);
                         InvGet(GS.ItemCache[97].startVariables, 0, 10);
-                        InvGet(GS.ItemCache[12].startVariables, 0, 5);
+                        InvGet(GS.ItemCache[12].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[12].startVariables, 0, 1);
 
                         // Backpack 46
                         // night vision goggles 53
@@ -1429,9 +1431,14 @@ public class PlayerScript : MonoBehaviour {
         switch(Spec){
             case 1: // remove item
                 if(Inventory[Where].Exists(JType.Item_StackQuantity) && Inventory[Where].GetInt(JType.Item_StackQuantity) > stackAmount) {
+                    Debug.Log($"Zastane quantity {Inventory[Where].GetInt(JType.Item_StackQuantity)} remove by {stackAmount}");
+                    
+                    int itemID = Inventory[Where].GetInt(JType.ID);
                     int keepStack = Inventory[Where].GetInt(JType.Item_StackQuantity) - stackAmount;
-                    Inventory[Where].CopyFrom(GS.ItemCache[ Inventory[Where].GetInt(JType.ID) ].startVariables);
+                    Inventory[Where] = new JClass(GS.ItemCache[itemID].startVariables);
                     Inventory[Where].SetInt(JType.Item_StackQuantity, keepStack);//= GS.SetSemiClass(Inventory[at], "sq", keepStack.ToString());
+                
+                    Debug.Log($"Remainder {Inventory[Where].GetInt(JType.Item_StackQuantity)}");
                 } else 
                     Inventory[Where] = new (0, JTemplate.JustID);
                 break;
@@ -1472,7 +1479,10 @@ public class PlayerScript : MonoBehaviour {
                     int stackable = 0;
                     int ammostack = 0;
 
-                    if(What.Exists(JType.Item_StackQuantity)) {
+                    if (stackAmount > 1) {
+                        stackable = 1;
+                        What.SetInt(JType.Item_StackQuantity, stackAmount);
+                    } else if(What.Exists(JType.Item_StackQuantity)) {
                         stackable = 1;
                         stackAmount = What.GetInt(JType.Item_StackQuantity);
                     } else if(What.Exists(JType.Item_AmmoStack)) {
@@ -1546,8 +1556,10 @@ public class PlayerScript : MonoBehaviour {
                 for(int rs = 0; rs < MaxInventorySlots; rs++) 
                     if (Inventory[rs].CompareTo(What)) {
                         if(Inventory[rs].Exists(JType.Item_StackQuantity) && Inventory[rs].GetInt(JType.Item_StackQuantity) > stackAmount) {
+                            int itemID = Inventory[rs].GetInt(JType.ID);
                             int keepStack = Inventory[rs].GetInt(JType.Item_StackQuantity) - stackAmount;
-                            Inventory[rs] = GS.ItemCache[ Inventory[rs].GetInt(JType.ID) ].startVariables;
+                            Inventory[rs] = new JClass(GS.ItemCache[itemID].startVariables);
+                            Inventory[rs].SetInt(JType.ID, itemID);
                             Inventory[rs].SetInt(JType.Item_StackQuantity, keepStack);// = GS.SetSemiClass(Inventory[rs], "sq", keepStack.ToString());
                         } else // ] == null
                             Inventory[rs] = new (0, JTemplate.JustID);

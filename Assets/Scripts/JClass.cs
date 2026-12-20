@@ -207,27 +207,46 @@ public class JClass {
     }
 
     public void CopyFrom(JClass where) {
-        
-        Values = new ();
-        for (int c = 0; c < where.Values.Count; c++) {
-            JType entryType = where.Values[c].Name;
 
-            switch (where.Values[c]) {
-                case JInt:
-                    JInt getInt = (JInt)where.Values[c];
+        Values = new ();
+        if (where == null || where.Values == null)
+            return;
+
+        for (int c = 0; c < where.Values.Count; c++) {
+            JEntry entry = where.Values[c];
+            if (entry == null)
+                continue;
+
+            JType entryType = entry.Name;
+
+            switch (entry) {
+                case JInt getInt:
                     SetInt(entryType, getInt.Value);
                     break;
-                case JFloat:
-                    JFloat getFloat = (JFloat)where.Values[c];
+                case JFloat getFloat:
                     SetFloat(entryType, getFloat.Value);
                     break;
-                case JString:
-                    JString getString = (JString)where.Values[c];
+                case JBool getBool:
+                    SetBool(entryType, getBool.Value);
+                    break;
+                case JString getString:
                     SetString(entryType, getString.Value);
                     break;
-                case JClassEntry:
-                    JClassEntry getClass = (JClassEntry)where.Values[c];
-                    SetClass(entryType, getClass.Value);
+                case JList getList:
+                    if (getList.Value == null) {
+                        SetList(entryType, new List<JClass>());
+                    } else {
+                        List<JClass> copiedList = new (getList.Value.Count);
+                        foreach (JClass item in getList.Value)
+                            copiedList.Add(item == null ? null : new JClass(item));
+                        SetList(entryType, copiedList);
+                    }
+                    break;
+                case JClassEntry getClass:
+                    SetClass(entryType, getClass.Value == null ? null : new JClass(getClass.Value));
+                    break;
+                case JTag:
+                    SetEntry(entryType);
                     break;
                 default:
                     SetEntry(entryType);

@@ -86,10 +86,34 @@ public class ProfileScript : MonoBehaviour{
             if (Exp[1] >= Exp[2]){
 
                 // Rewards
-                int nItems = 0;//(int)Random.Range(0f, 2.9f);
+                int nItems = (int)Random.Range(0f, 2.9f);
                 string nRewards = GS.SetString("\n\nRewards:", "\n\nNagrody:");
-                if(nItems > 0) nRewards += "\n- " + nItems + GS.SetString(" new items in inventory", " nowe przedmioty w ekwipunku");
-                if(nItems <= 0) nRewards = "";
+
+                if(nItems > 0) {
+                    nRewards += "\n- " + nItems + GS.SetString(" new items in inventory", " nowe przedmioty w ekwipunku");
+                
+                    // Actually give rewards
+                    string[,] items = {
+                        {"SurvivalKit", "Kits", "Kits"},
+                        {"HuntingKit", "Kits", "Kits"},
+                        {"AtheletesKit", "Kits", "Kits"},
+                        {"ExplosiveKit", "Kits", "Kits"},
+                        {"ExplorationKit", "Kits", "Kits"},
+                        {"MilitaryKit", "Kits", "Kits"},
+                        {"ThiefsKit", "Kits", "Kits"},
+                        {"DivingKit", "Kits", "Kits"},
+                        {"WickedKit", "Kits", "Kits"}
+                    };
+                    
+                    for (int gi = 0; gi < nItems; gi++) {
+                        int ri = Random.Range(0, items.GetLength(0));
+
+                        AddItem(items[ri, 0], items[ri, 1], items[ri, 2], 1);
+                        nRewards += "\n+ " + GetProfileItemName(items[ri, 0]);
+                    }
+
+                } else if(nItems <= 0) 
+                    nRewards = "";
 
                 Exp[0] += 1;
                 Exp[1] -= Exp[2];
@@ -552,14 +576,18 @@ public class ProfileScript : MonoBehaviour{
             case "SoldierClothes":
                 return GS.SetString("Soldier clothes", "Mundur żołnierza");
 
+            case "StarterKit":
+                return GS.SetString(
+                    "This kit gives you:\n- Colt with two mags\n- Backpack\n- Fireaxe\n- Cans of soup x2\n\nIntended for new players, to make the first few runs easier.",
+                    "Zestaw zawiera:\n- Pistolet colt z dwoma magazynkami\n- Plecak\n- Siekierę strażacką\n- Puszki z zupą x2\n\nPrzeznaczone dla nowych graczy, w celu ułatwienia pierwszych kilku gier.");
             case "SurvivalKit":
                 return GS.SetString(
                     "This kit gives you:\n- Backpack\n- Fireaxe\n- Cans of soup x4\n\nIt will help you stay alive for a bit longer.", 
                     "Zestaw zawiera:\n- Plecak\n- Siekierę strażacką\n- Puszki z zupą x4\n\nPozwoli pozostać ci przy życiu trochę dłużej.");
             case "HuntingKit":
                 return GS.SetString(
-                    "This kit gives you:\n- Hunting rifle, with suppressor, with 30 rounds\n- Cowbell\n\nBait wildlife (and other mobs) with the cowbell, and hunt them down with the rifle, for the items! ",
-                    "Zestaw zawiera:\n- Karabin myśliwski z tłumikiem i 30 nabojami\n- Dzwonek\n\nZwab zwierzęta (i inne moby) dzwonkiem, i zabijaj je karabinkiem, dla ich przedmiotów!");
+                    "This kit gives you:\n- Mosin Nagant, with suppressor, with 30 rounds\n- Cowbell\n\nBait wildlife (and other mobs) with the cowbell, and hunt them down with the rifle, for the items! ",
+                    "Zestaw zawiera:\n- Karabin Mosina z tłumikiem i 30 nabojami\n- Dzwonek\n\nZwab zwierzęta (i inne moby) dzwonkiem, i zabijaj je karabinkiem, dla ich przedmiotów!");
             case "AthletesKit":
                 return GS.SetString(
                     "This kit gives you:\n- Sport shoes\n- Lunar shoes\n- Energy drink x10\n- Fanny pack\n\nIt will help you traversing the world greatly.",
@@ -570,8 +598,8 @@ public class ProfileScript : MonoBehaviour{
                     "Zestaw zawiera 4 losowe przedmioty wybuchowe, takie jak:\n- Bazooka czy wyrzutnik granatów\n- Granaty i granaty odłamkowe\n- Granaty hukowe i mołotowy");
             case "ExplorationKit":
                 return GS.SetString(
-                    "This kit gives you:\n- Military backpack\n- Map with 10 uses\n- Crank flashlight\n- Scanner\n\nMakes exploration much easier.",
-                    "Zestaw zawiera:\n- Plecak wojskowy\n- Mapę którą można użyć 10 razy\n- Latarka na korbkę\n- Skaner\n\nUłatwia eksplorację świata.");
+                    "This kit gives you:\n- Military backpack\n- Map with 10 uses\n- Crank flashlight\n- Scanner\n- Binoculars\n\nMakes exploration much easier.",
+                    "Zestaw zawiera:\n- Plecak wojskowy\n- Mapę którą można użyć 10 razy\n- Latarka na korbkę\n- Skaner\n- Lornetki\n\nUłatwia eksplorację świata.");
             case "MilitaryKit":
                 return GS.SetString(
                     "This kit gives you:\n- A firearm with three mags\n- A melee weapon\n- One random grenade\n- Military vest\n\nPerfect for people who prefer violence as universal solution.",
