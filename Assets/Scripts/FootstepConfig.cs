@@ -6,6 +6,7 @@ using UnityEngine;
 public class FootstepConfig : ScriptableObject {
 
     public Footstep[] MaterialBanks;
+    
 
     public AudioClip GetFootstep (string theType, ref int sequence) {
         for (int f = 0; f < MaterialBanks.Length; f++)

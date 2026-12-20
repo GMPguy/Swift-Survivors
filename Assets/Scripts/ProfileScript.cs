@@ -614,8 +614,8 @@ public class ProfileScript : MonoBehaviour{
                     "Zestaw zawiera:\n- Płetwy\n- Butlę do nurkowania\n- Skuter podwodny\n- Koło ratunkowe\n\nPrzydatne do podwodnych eksploracji.");
             case "WickedKit":
                 return GS.SetString(
-                    "This kit gives you 8 random items.\n\nHave fun!",
-                    "Zestaw zawiera 8 losowych przedmiotów.\n\nMiłej zabawy!");
+                    "This kit gives you 6 random items.\n\nHave fun!",
+                    "Zestaw zawiera 6 losowych przedmiotów.\n\nMiłej zabawy!");
 
             case "Ach_Headshot-A":
                 return GS.SetString(

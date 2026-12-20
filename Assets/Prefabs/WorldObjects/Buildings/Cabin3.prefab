@@ -46,12 +46,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigHouse
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &375188263326178957
 GameObject:
   m_ObjectHideFlags: 0
@@ -172,6 +176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 4
 --- !u!1 &4997596400952087400
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,12 +223,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_SmallHouse
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &7328153400345348813
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -423,6 +432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &4443621506050411233 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6347892426858561580, guid: bbcee45d31df9b842bc067c190c5d71d,
@@ -483,6 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6316442191395213868 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3610292634947492065, guid: bbcee45d31df9b842bc067c190c5d71d,
@@ -543,6 +554,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6925409776952053649 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 407905409582056796, guid: bbcee45d31df9b842bc067c190c5d71d,
@@ -585,6 +597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!4 &7077527543822855462 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bbcee45d31df9b842bc067c190c5d71d,
@@ -651,3 +664,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0

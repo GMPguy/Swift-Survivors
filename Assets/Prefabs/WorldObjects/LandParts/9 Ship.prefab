@@ -69,6 +69,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Water
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &1673583495776885815
 GameObject:
   m_ObjectHideFlags: 0
@@ -195,6 +196,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &2155193602241566238
 GameObject:
   m_ObjectHideFlags: 0
@@ -933,6 +935,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3474418036279919397}
     m_Modifications:
+    - target: {fileID: 1296168485829885251, guid: d26d4b2cb7fca754da985deac5842130,
+        type: 3}
+      propertyPath: TypeOfFlora
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7274649305332724558, guid: d26d4b2cb7fca754da985deac5842130,
         type: 3}
       propertyPath: m_Name

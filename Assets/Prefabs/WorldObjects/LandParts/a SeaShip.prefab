@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: 
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance:
   - 25
   - 10
@@ -55,6 +56,9 @@ MonoBehaviour:
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &1550159590495604786
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -123,12 +127,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: WellSpecial
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &6359203347800064640
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -276,6 +284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &5364328542580797344
 GameObject:
   m_ObjectHideFlags: 0
@@ -323,12 +332,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: WellSpecial
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &5152004051635559485
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -397,12 +410,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: WellSpecial
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &912308548931345526
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -493,6 +510,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Water
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &7348067585394372927
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,12 +558,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: WellSpecial
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &5133478761204245897
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -625,7 +647,11 @@ MonoBehaviour:
   - 180
   - 270
   SmoothRotation: 0
+  LandHeight: []
+  LandHeightMap: -1
+  SmoothHeight: 0
   KeepTransforms: []
+  ObjectAnchors: []
 --- !u!1 &8824602488283089566
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,6 +743,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 758570220796200347}
     m_Modifications:
+    - target: {fileID: 1296168485829885251, guid: d26d4b2cb7fca754da985deac5842130,
+        type: 3}
+      propertyPath: TypeOfFlora
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7274649305332724558, guid: d26d4b2cb7fca754da985deac5842130,
         type: 3}
       propertyPath: m_Name

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -696,16 +696,30 @@ public class LandScript : MonoBehaviour {
                     MeshFilter GrassFiler = Grass_MeshFilters[GrassX, GrassZ];
                     GrassRenderer.enabled = false;
 
-                    if (CheckGrassPosition(GrassQuality, new Vector3(PreviousCampos.x - (intDistance * 2.5f) + (GrassX * 5f) + 2.4f, 1000f, PreviousCampos.z - (Distance * 2.5f) + (GrassZ * 5f) + 2.4f), out Vector3 point, out Vector3 normal)) {
+                    FootstepMaterial.FloraType checkStatus = CheckGrassPosition(
+                        GrassQuality,
+                        new Vector3(PreviousCampos.x - (intDistance * 2.5f) + (GrassX * 5f) + 2.4f, 1000f, PreviousCampos.z - (Distance * 2.5f) + (GrassZ * 5f) + 2.4f), 
+                        out Vector3 point,
+                        out Vector3 normal
+                    );
+
+                    if (checkStatus != FootstepMaterial.FloraType.None) {
                         Vector3 PlantedPos = point;
                         float PerlinA = GS.FixedPerlinNoise(PlantedPos.x / 2f, PlantedPos.z / 2f);
                         float PerlinB = GS.FixedPerlinNoise(PlantedPos.x, PlantedPos.z);
 
-                        float2 grassMargins = GetNoise(PlantedPos.x, PlantedPos.z, 1);
-                        grassMargins.x *= Biome.Grasses.Length - .01f;
-                        grassMargins.y *= Biome.Grasses.Length - .01f;
+                        GameObject[] grasses = checkStatus switch {
+                            FootstepMaterial.FloraType.Grass => Biome.Grasses,
+                            FootstepMaterial.FloraType.Sponges_Shallow => Biome.Sponges_Shallow,
+                            FootstepMaterial.FloraType.Sponges_Deep => Biome.Sponges_Deep,
+                            _ => Biome.Grasses
+                        };
 
-                        GameObject ToInstantiante = Biome.Grasses[(int)Mathf.Lerp(grassMargins.x, grassMargins.y, PerlinA)];
+                        float2 grassMargins = GetNoise(PlantedPos.x, PlantedPos.z, 1);
+                        grassMargins.x *= grasses.Length - .01f;
+                        grassMargins.y *= grasses.Length - .01f;
+
+                        GameObject ToInstantiante = grasses[(int)Mathf.Lerp(grassMargins.x, grassMargins.y, PerlinA)];
 
                         if (ToInstantiante != null) {
                             MeshRenderer SourceRenderer = ToInstantiante.GetComponent<MeshRenderer>();
@@ -742,7 +756,7 @@ public class LandScript : MonoBehaviour {
         new (2.5f, 0f, -2.5f)
     };
 
-    bool CheckGrassPosition (int quality, Vector3 rayCenter, out Vector3 point, out Vector3 normal) {
+    FootstepMaterial.FloraType CheckGrassPosition (int quality, Vector3 rayCenter, out Vector3 point, out Vector3 normal) {
 
         Vector3[] Verts = new Vector3 [4];
         Vector3[] Norms = new Vector3 [4];
@@ -750,26 +764,42 @@ public class LandScript : MonoBehaviour {
         point = Vector3.zero;
         normal = Vector3.zero;
         
+        FootstepMaterial.FloraType mainFlora = FootstepMaterial.FloraType.None;
         for (int cr = 0; cr < quality; cr++) {
             Ray CheckForLand = new Ray(rayCenter + rayOffset[cr], Vector3.down );
-            RaycastHit CheckForLandHIT;
+            RaycastHit CheckForLandHIT = default;
 
-            if (Physics.Raycast(CheckForLand, out CheckForLandHIT, Mathf.Infinity)) {
-                if (Vector3.Angle(CheckForLandHIT.normal, Vector3.up) > 45f)
-                    goto UtterFail;
+            // Get highest raycast point
+            float highestPoint = -9999f;
+            foreach (RaycastHit checkedPoint in Physics.RaycastAll(CheckForLand, Mathf.Infinity)) {
+                if (checkedPoint.point.y > highestPoint && checkedPoint.collider.TryGetComponent<FootstepMaterial>(out FootstepMaterial fs))
+                    if (fs.TypeOfFlora == FootstepMaterial.FloraType.Prevent)
+                        goto UtterFail;
+                    else if (fs.TypeOfFlora != FootstepMaterial.FloraType.None) {
+                        if (mainFlora == FootstepMaterial.FloraType.None)
+                            mainFlora = fs.TypeOfFlora;
+                        else if (fs.TypeOfFlora != mainFlora)
+                            continue;
 
-                if (CheckForLandHIT.collider.GetComponent<FootstepMaterial>() != null && CheckForLandHIT.collider.GetComponent<FootstepMaterial>().IsTerrain == true) {
-                    if (cr == 0) {
-                        normal = CheckForLandHIT.normal;
-                        point = CheckForLandHIT.point;
-                    } else {
-                        Verts[cr - 1] = CheckForLandHIT.point;
-                        Norms[cr - 1] = CheckForLandHIT.normal;
+                        highestPoint = checkedPoint.point.y;
+                        CheckForLandHIT = checkedPoint;
                     }
-                } else
-                    goto UtterFail;
-            } else
+            }
+
+            // One of the points is missing - cannot place grass
+            if (highestPoint < -9998f)
                 goto UtterFail;
+
+            if (Vector3.Angle(CheckForLandHIT.normal, Vector3.up) > 60f)
+                goto UtterFail;
+
+            if (cr == 0) {
+                normal = CheckForLandHIT.normal;
+                point = CheckForLandHIT.point;
+            } else {
+                Verts[cr - 1] = CheckForLandHIT.point;
+                Norms[cr - 1] = CheckForLandHIT.normal;
+            }
         }
 
         switch (quality) {
@@ -795,11 +825,11 @@ public class LandScript : MonoBehaviour {
                 break;
         }
 
-        return true;
+        return mainFlora;
 
         UtterFail:;
         point = normal = Vector3.zero;
-        return false;
+        return FootstepMaterial.FloraType.None;
     }
 
 }

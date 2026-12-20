@@ -429,11 +429,17 @@ public class PlayerScript : MonoBehaviour {
                         Equipment[0] = GS.ItemCache[126].startVariables;
                         break;
                     case "WickedKit":
+                        Equipment[0] = GS.ItemCache[46].startVariables;
+                        EquipmentFunctions();
+
                         // Random 6 items
                         for (int gr = 0; gr < 6; gr++) {
                             int GivenID = RS.TotalItems[(int)Random.Range(0f, RS.TotalItems.Length - 0.1f)];
                             InvGet(GS.ItemCache[GivenID].startVariables, 0);
                         }
+                        break;
+                    case "":
+                        // No kit in use
                         break;
                     default:
                         Debug.LogError($"Unknown kit iD {usedKit}");

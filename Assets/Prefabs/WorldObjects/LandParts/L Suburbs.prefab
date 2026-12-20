@@ -122,6 +122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 4
 --- !u!1 &551174969628593574
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &1539330278889146818
 GameObject:
   m_ObjectHideFlags: 0
@@ -518,6 +520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &3595395825687100044
 GameObject:
   m_ObjectHideFlags: 0
@@ -789,6 +792,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Metal
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &3792371924220284305
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,12 +861,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: LeftBarrel
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3852647379775834887
 GameObject:
   m_ObjectHideFlags: 0
@@ -1370,7 +1378,11 @@ MonoBehaviour:
   - 180
   - 270
   SmoothRotation: 0
+  LandHeight: []
+  LandHeightMap: -1
+  SmoothHeight: 0
   KeepTransforms: []
+  ObjectAnchors: []
 --- !u!1 &8829688726823485761
 GameObject:
   m_ObjectHideFlags: 0
@@ -1495,6 +1507,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &8874310361770105517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1617,6 +1630,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 4
 --- !u!1001 &3144844920742470897
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -14,6 +14,8 @@ public class BiomeConfig : ScriptableObject {
     public GameObject Bottomland;
 
     public GameObject[] Grasses;
+    public GameObject[] Sponges_Shallow;
+    public GameObject[] Sponges_Deep;
     public string[] Sponges;
     public Color32[] GrassColor;
     public NoiseMap[] Noises;

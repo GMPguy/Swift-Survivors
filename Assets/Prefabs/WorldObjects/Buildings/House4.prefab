@@ -293,12 +293,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_SmallLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3285605984937364540
 GameObject:
   m_ObjectHideFlags: 0
@@ -450,12 +454,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigKitchen
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6687668693815018160
 GameObject:
   m_ObjectHideFlags: 0
@@ -607,12 +615,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Doors
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7078630933034379939
 GameObject:
   m_ObjectHideFlags: 0
@@ -659,12 +671,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7399169389802757433
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,12 +729,16 @@ MonoBehaviour:
   Special: BasementSpecial
   NewStuffToSpawn:
   - 
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &8167262771579880053
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -974,6 +994,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 4
 --- !u!1 &3161266742250690682 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 971344823441209917, guid: f42c1909d65b9ff47b65a9bc4196ae83,
@@ -1034,6 +1055,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &3249765308199657333 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 845700321762852146, guid: f42c1909d65b9ff47b65a9bc4196ae83,
@@ -1094,6 +1116,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6325725051879600062 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1050316414035309063, guid: f42c1909d65b9ff47b65a9bc4196ae83,
@@ -1154,6 +1177,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6422835257379471468 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -33912232281759189, guid: f42c1909d65b9ff47b65a9bc4196ae83,
@@ -1214,6 +1238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!4 &6935916458732315781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5108393588597524162, guid: f42c1909d65b9ff47b65a9bc4196ae83,

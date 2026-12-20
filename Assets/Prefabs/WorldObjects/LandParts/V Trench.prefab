@@ -124,6 +124,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Grass
   IsTerrain: 1
+  TypeOfFlora: 1
 --- !u!1 &2505460780715542452
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,4 +176,8 @@ MonoBehaviour:
   - 180
   - 270
   SmoothRotation: 0
+  LandHeight: []
+  LandHeightMap: -1
+  SmoothHeight: 0
   KeepTransforms: []
+  ObjectAnchors: []

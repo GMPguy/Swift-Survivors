@@ -46,12 +46,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigKitchen
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1696196119241004468
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,12 +312,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7691673157593165645
 GameObject:
   m_ObjectHideFlags: 0
@@ -362,6 +370,7 @@ MonoBehaviour:
   NewStuffToSpawn:
   - Chest
   - Safe
+  theNewStuffToSpawn: []
   Chance:
   - 10
   - 10
@@ -370,6 +379,9 @@ MonoBehaviour:
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8820217348635006130
 GameObject:
   m_ObjectHideFlags: 0
@@ -416,12 +428,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Doors
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1290440283570394, guid: 2289d9dd8a0faa744b238b8a61146ddf,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &2176931797797126461
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -616,6 +632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Metal
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &404447203275469931 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7229718341943741098, guid: 103949aaabb02d649878d5b8eff18192,
@@ -658,6 +675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 4
 --- !u!1 &1552198268432743439 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 845700321762852146, guid: 103949aaabb02d649878d5b8eff18192,
@@ -718,6 +736,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!4 &1854562286376462038 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 103949aaabb02d649878d5b8eff18192,
@@ -796,3 +815,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0

@@ -99,6 +99,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!64 &5882407592312886883
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -221,6 +222,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!64 &7862377109214770535
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -289,12 +291,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: Chests_BigLivingroom
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance: []
   Freeze: 0
   GS: {fileID: 0}
   ObjectToSpawn: {fileID: 1823309744821960283, guid: c7d0af915eaf9484f8ae62d6fd497e35,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &173907744647509188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -450,6 +456,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!64 &6963779618148940950
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -492,6 +499,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Wood
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!64 &5374426335407458341
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -534,6 +542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Grass
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!64 &6337385903984504525
 MeshCollider:
   m_ObjectHideFlags: 0

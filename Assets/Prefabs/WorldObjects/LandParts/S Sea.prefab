@@ -69,6 +69,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Water
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &3547003937939082279
 GameObject:
   m_ObjectHideFlags: 0
@@ -257,6 +258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Special: 
   NewStuffToSpawn: []
+  theNewStuffToSpawn: []
   Chance:
   - 25
   - 10
@@ -265,6 +267,9 @@ MonoBehaviour:
   ObjectToSpawn: {fileID: 1191867786219568, guid: 7941e8ca98a2ee94182c6c4576ff2398,
     type: 3}
   RS: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!65 &7064555493809118840
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -294,6 +299,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4634981830058904766}
     m_Modifications:
+    - target: {fileID: 5852353048386768392, guid: 406b25dba871aa24098f27313716db0e,
+        type: 3}
+      propertyPath: TypeOfFlora
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8287798754037187932, guid: 406b25dba871aa24098f27313716db0e,
         type: 3}
       propertyPath: m_Name

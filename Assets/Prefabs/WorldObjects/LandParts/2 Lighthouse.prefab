@@ -68,6 +68,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &362950976322294862
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &848521636850989639
 GameObject:
   m_ObjectHideFlags: 0
@@ -414,6 +416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &1846821311106053295
 GameObject:
   m_ObjectHideFlags: 0
@@ -482,6 +485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &2051285328304052081
 GameObject:
   m_ObjectHideFlags: 0
@@ -550,6 +554,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &2459912925903774861
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,6 +702,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Water
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &3306131999001409646
 GameObject:
   m_ObjectHideFlags: 0
@@ -968,6 +974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6804664672204465832
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,6 +1043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6820367845822378550
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,6 +1200,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &6954096647459433213
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,6 +1331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &7322950509750644016
 GameObject:
   m_ObjectHideFlags: 0
@@ -1390,6 +1400,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &7789556827174178845
 GameObject:
   m_ObjectHideFlags: 0
@@ -1458,6 +1469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WhatToPlay: Block
   IsTerrain: 0
+  TypeOfFlora: 0
 --- !u!1 &8801139657444165548
 GameObject:
   m_ObjectHideFlags: 0
@@ -1627,6 +1639,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 347657422420311000}
     m_Modifications:
+    - target: {fileID: 1296168485829885251, guid: d26d4b2cb7fca754da985deac5842130,
+        type: 3}
+      propertyPath: TypeOfFlora
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7274649305332724558, guid: d26d4b2cb7fca754da985deac5842130,
         type: 3}
       propertyPath: m_Name
