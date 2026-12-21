@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Transactions;
 using Unity.Mathematics;
 using UnityEngine;
 using Random=UnityEngine.Random;
@@ -17,6 +16,8 @@ public class MobPH : MonoBehaviour {
     public float DifficultyLevel = 0f;
     public bool Curious = false;
     float setDistance;
+
+    RoundScript RS;
 
     // Misc
     public int SpawnRadius;
@@ -43,27 +44,42 @@ public class MobPH : MonoBehaviour {
         this.transform.position = flopin;
         Seed = Random.Range(int.MinValue, int.MaxValue);
 
+        RS = GameObject.Find("_RoundScript").GetComponent<RoundScript>();
+
         // read suggestion
         prevSpec = spawnType;
         List<string> Lottery = new List<string>();
+        int maxS, maxM, maxB;
         switch(spawnType){
             case "Default": case "Urban": case "Wilderness":
-                for(int sb = (int)Mathf.Lerp(10f, 1f, DifficultyLevel); sb > 0; sb--) Lottery.Add(Ticket("Survivor"));
-                for(int bb = (int)Mathf.Lerp(10f, 5f, DifficultyLevel); bb > 0; bb--) Lottery.Add(Ticket("Bandit"));
-                for(int mb = (int)Mathf.Lerp(15f, 25f, DifficultyLevel); mb > 0; mb--) Lottery.Add(Ticket("Mutant"));
+                maxS = (int)Mathf.Lerp(10f, 1f, DifficultyLevel);
+                maxB = (int)Mathf.Lerp(10f, 5f, DifficultyLevel);
+                maxM = (int)Mathf.Lerp(15f, 25f, DifficultyLevel);
+
+
+                for(int sb = maxS; sb > 0; sb--) Lottery.Add(Ticket("Survivor", (float)sb / maxB));
+                for(int bb = maxB; bb > 0; bb--) Lottery.Add(Ticket("Bandit", (float)bb / maxB));
+                for(int mb = maxM; mb > 0; mb--) Lottery.Add(Ticket("Mutant", (float)mb / maxM));
 
                 spawnType = Lottery.ToArray()[(int)Random.Range(0f, Lottery.ToArray().Length-0.01f)];
                 break;
             case "War":
-                for(int sb = (int)Mathf.Lerp(20f, 10f, DifficultyLevel); sb > 0; sb--) Lottery.Add(Ticket("Survivor"));
-                for(int bb = (int)Mathf.Lerp(10f, 20f, DifficultyLevel); bb > 0; bb--) Lottery.Add(Ticket("Bandit"));
-                for(int mb = (int)Mathf.Lerp(0f, 5f, DifficultyLevel); mb > 0; mb--) Lottery.Add(Ticket("Mutant"));
+                maxS = (int)Mathf.Lerp(10f, 1f, DifficultyLevel);
+                maxB = (int)Mathf.Lerp(10f, 5f, DifficultyLevel);
+                maxM = (int)Mathf.Lerp(15f, 25f, DifficultyLevel);
+
+                for(int sb = maxS; sb > 0; sb--) Lottery.Add(Ticket("Survivor", (float)sb / maxB));
+                for(int bb = maxB; bb > 0; bb--) Lottery.Add(Ticket("Bandit", (float)bb / maxB));
+                for(int mb = maxM; mb > 0; mb--) Lottery.Add(Ticket("Mutant", (float)mb / maxM));
 
                 spawnType = Lottery.ToArray()[(int)Random.Range(0f, Lottery.ToArray().Length-0.01f)];
                 break;
             case "Infested":
-                for(int bb = (int)Mathf.Lerp(5f, 0f, DifficultyLevel); bb > 0; bb--) Lottery.Add(Ticket("Bandit"));
-                for(int mb = (int)Mathf.Lerp(30f, 60f, DifficultyLevel); mb > 0; mb--) Lottery.Add(Ticket("Mutant"));
+                maxB = (int)Mathf.Lerp(10f, 5f, DifficultyLevel);
+                maxM = (int)Mathf.Lerp(15f, 25f, DifficultyLevel);
+
+                for(int bb = maxB; bb > 0; bb--) Lottery.Add(Ticket("Bandit", (float)bb / maxB));
+                for(int mb = maxM; mb > 0; mb--) Lottery.Add(Ticket("Mutant", (float)mb / maxM));
 
                 spawnType = Lottery.ToArray()[(int)Random.Range(0f, Lottery.ToArray().Length-0.01f)];
                 break;
@@ -73,6 +89,12 @@ public class MobPH : MonoBehaviour {
         switch(spawnType){
             case "Survivors": case "Bandits": case "BanditAmbush":
                 SpawnAmount = (int)Mathf.Clamp(Random.Range(-1f, 4f), 1f, 4f);
+                SpawnRadius = 3;
+                Activation = 0;
+                Curious = true;
+                break;
+            case "Liquidators": case "LiquidatorsAmbush":
+                SpawnAmount = (int)Mathf.Clamp(Random.Range(-3f, 5f), 3f, 5f);
                 SpawnRadius = 3;
                 Activation = 0;
                 Curious = true;
@@ -239,7 +261,7 @@ public class MobPH : MonoBehaviour {
 
         List<GameObject> addSubs = new List<GameObject>();
         switch(spawnType){
-            case "Survivors": case "Bandits": case "BanditAmbush": case "RaidSurvivors": case "RaidBandits": case "MonumentOverride":
+            case "Survivors": case "Bandits": case "BanditAmbush": case "RaidSurvivors": case "RaidBandits": case "MonumentOverride": case "Liquidators": case "LiquidatorsAmbush":
                 int squadA = Random.Range(1, 9999);
                 for(int spon = SpawnAmount; spon > 0; spon--){
                     GameObject NewSurvivor = Instantiate(MobPrefab) as GameObject;
@@ -253,6 +275,9 @@ public class MobPH : MonoBehaviour {
                     } else if (spawnType == "MonumentOverride") {
                         NewSurvivor.GetComponent<MobScript>().TypeOfMob = 1;
                         Activation = 4;
+                    } else if (spawnType == "Liquidators" || spawnType == "LiquidatorsAmbush") {
+                        NewSurvivor.GetComponent<MobScript>().TypeOfMob = 14;
+                        Activation = 4;
                     }
                     float rdp = Random.Range(-Mathf.PI, Mathf.PI);
                     NewSurvivor.transform.position = this.transform.position + new Vector3(math.sin(rdp) * SpawnRadius, 1000f, math.cos(rdp) * SpawnRadius);
@@ -260,7 +285,7 @@ public class MobPH : MonoBehaviour {
                     NewSurvivor.GetComponent<MobScript>().Squad = new int[] {squadA, spon};
                     addSubs.Add(NewSurvivor);
 
-                    if(spawnType == "BanditAmbush"){
+                    if(spawnType == "BanditAmbush" || spawnType == "LiquidatorsAmbush"){
                         TimeTillActivation = 0.1f;
                         Activation = 5;
                         ActivationBonus = "Chase";
@@ -371,9 +396,15 @@ public class MobPH : MonoBehaviour {
 
     }
 
-    string Ticket(string type){
+    string Ticket(string type, float meta){
         int offShoot = (int)Random.Range(0f, 15f);
-        if(prevSpec == "War" && (type == "Survivor" || type == "Bandit") && Random.Range(0f, 1f) < 0.3f) offShoot = 1;
+
+        if (Mathf.Clamp(RS.DifficultySliderC - 1f, 0f, .75f) > meta)
+            type = "Liquidator";
+
+        if(prevSpec == "War" && (type == "Survivor" || type == "Bandit") && Random.Range(0f, 1f) < 0.3f) 
+            offShoot = 1;
+
         switch(type){
             case "Survivor":
                 switch(offShoot){
@@ -412,6 +443,13 @@ public class MobPH : MonoBehaviour {
                     default:
                         return "Mutants"; // done
                 }
+            case "Liquidator":
+                switch(offShoot) {
+                    case 0: case 1: case 2: case 3: case 4:
+                        return "LiquidatorsAmbush";
+                    default:
+                        return "Liquidators";
+                }
             default:
                 return "";
         }
@@ -420,10 +458,10 @@ public class MobPH : MonoBehaviour {
     void ResetPosition(){
 
         Vector3[] quarters = new Vector3[]{
-            new Vector3(125f, 10f, 125f),
-            new Vector3(-125f, 10f, 125f),
-            new Vector3(125f, 10f, -125f),
-            new Vector3(-125f, 10f, -125f),
+            new Vector3(120f, 10f, 120f),
+            new Vector3(-120f, 10f, 120f),
+            new Vector3(120f, 10f, -120f),
+            new Vector3(-120f, 10f, -120f),
         };
 
         for(int checkpos = 10; checkpos > 0; checkpos--){

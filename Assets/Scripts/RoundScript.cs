@@ -96,8 +96,9 @@ public class RoundScript : MonoBehaviour {
     // Nuke variables
 
     public float DetectionRange = 0f;
-    public float DifficultySliderA = 0f;
-    public float DifficultySliderB = 0f;
+    public float DifficultySliderA = 0f; // De facto slider
+    public float DifficultySliderB = 0f; // Effective slider
+    public float DifficultySliderC = 0f; // Unclamped de facto slider
     public float Sunnyness = 1f;
     public float[] TimeOfDay = {0, 0, 0}; // Time of day, hour (is displayed in minutes), dynamic time change
     public int Weather = 0;
@@ -268,7 +269,9 @@ public class RoundScript : MonoBehaviour {
                 bool playerPermission = false;
                 Random.InitState(GS.RoundsSeed);
 
-                DifficultySliderA = Mathf.Clamp(GS.Round / (30f - (GS.RoundSetting.GetInt(JType.RoundSettings_Difficulty) * 5f)), 0f, 1f);
+                DifficultySliderC = GS.Round / (30f - (GS.RoundSetting.GetInt(JType.RoundSettings_Difficulty) * 5f));
+                DifficultySliderA = Mathf.Clamp(DifficultySliderC, 0f, 1f);
+                
                 if (IsCausual)
                     DifficultySliderB = GS.Round > 1 ? Mathf.Lerp(Random.Range(0f, .75f), Random.Range(.75f, 1f), DifficultySliderA * .66f) : .1f;
                 else

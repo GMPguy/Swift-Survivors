@@ -724,6 +724,118 @@ public class MobScript : MonoBehaviour {
                 MobAudio = "Mutant";
                 MobColor = new Color32(255, 0, 0, 255);
                 break;
+            case 14:
+                // Liquidator
+                MobName = GS.SetString("Liquidator", "Likwidator");
+                ClassOfMob = "Liquidator";
+                MobHealth = new float[] { 50f, 50f };
+                MovementSpeed = new float[] { 5f, 10f };
+                DetectionRange = new float[] { 25f, 50f, 25f };
+                WhichSubModels = "Liquidator";
+                int PickWeapon4 = Random.Range(1, 11);
+                switch(PickWeapon4){
+                    case 1:
+                        AttackRange = 25f;
+                        AttackType = "Garand";
+                        ItemHeld = GS.ItemCache[56].startVariables;
+                        WeaponToDrop = 56;
+                        AttackCooldown = .25f;
+                        Ammo = new int[] { 8, 8 };
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 2:
+                        AttackRange = 25f;
+                        AttackType = "SPAS";
+                        ItemHeld = GS.ItemCache[61].startVariables;
+                        WeaponToDrop = 61;
+                        AttackCooldown = 0.5f;
+                        Ammo = new int[] { 8, 8 };
+                        ToAttack[2] = 3;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 3:
+                        AttackRange = 12f;
+                        AttackType = "SAW";
+                        ItemHeld = GS.ItemCache[62].startVariables;
+                        WeaponToDrop = 62;
+                        AttackCooldown = 0.05f;
+                        Ammo = new int[] { 100, 100 };
+                        ToAttack[1] = 5;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 4:
+                        AttackRange = 15f;
+                        AttackType = "M4";
+                        ItemHeld = GS.ItemCache[42].startVariables;
+                        WeaponToDrop = 42;
+                        AttackCooldown = 0.1f;
+                        Ammo = new int[] { 30, 30 };
+                        ToAttack[1] = 3;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 5:
+                        AttackRange = 25f;
+                        AttackType = "Famas";
+                        ItemHeld = GS.ItemCache[57].startVariables;
+                        WeaponToDrop = 57;
+                        AttackCooldown = 0.1f;
+                        Ammo = new int[] { 25, 25 };
+                        ToAttack[1] = 2;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 6:
+                        AttackRange = 25f;
+                        AttackType = "Scar";
+                        ItemHeld = GS.ItemCache[60].startVariables;
+                        WeaponToDrop = 60;
+                        AttackCooldown = 0.1f;
+                        Ammo = new int[] { 25, 25 };
+                        ToAttack[1] = 2;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 7:
+                        AttackRange = 25f;
+                        AttackType = "Minigun";
+                        ItemHeld = GS.ItemCache[64].startVariables;
+                        WeaponToDrop = 64;
+                        AttackCooldown = 0.025f;
+                        Ammo = new int[] { 500, 500 };
+                        ToAttack[1] = 2;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 8:
+                        AttackRange = 25f;
+                        AttackType = "G3";
+                        ItemHeld = GS.ItemCache[59].startVariables;
+                        WeaponToDrop = 59;
+                        AttackCooldown = 0.1f;
+                        Ammo = new int[] { 20, 20 };
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 9:
+                        AttackRange = 20f;
+                        AttackType = "Arrow";
+                        ItemHeld = GS.ItemCache[112].startVariables;
+                        WeaponToDrop = 112;
+                        AttackCooldown = 1f;
+                        AnimationSet = "HumanoidGun";
+                        break;
+                    case 10:
+                        AttackRange = 25f;
+                        AttackType = "Bazooka";
+                        ItemHeld = GS.ItemCache[139].startVariables;
+                        WeaponToDrop = 139;
+                        AttackCooldown = 1f;
+                        Ammo = new int[] { 1, 1 };
+                        AnimationSet = "HumanoidGun";
+                        break;
+                }
+                WhichModels = "Humanoid";
+                Humanoid.SetActive(true);
+                SelectedMobModel = Humanoid;
+                MobAudio = "Guard";
+                MobColor = new Color32(255, 0, 0, 255);
+                break;
         }
 
         // Set up navmesh agent
@@ -1042,6 +1154,9 @@ public class MobScript : MonoBehaviour {
                     case "Guard":
                         AiThink("Guard", deltaTime, true);
                         break;
+                    case "Liquidator":
+                        AiThink("Liquidator", deltaTime, true);
+                        break;
                 }
             } else if (GameObject.Find("MainCanvas").GetComponent<CanvasScript>().DialogedMob != this.gameObject) {
                 switch(ClassOfMob){
@@ -1056,6 +1171,9 @@ public class MobScript : MonoBehaviour {
                         break;
                     case "Guard":
                         AiThink("Guard", deltaTime, false);
+                        break;
+                    case "Liquidator":
+                        AiThink("Liquidator", deltaTime, true);
                         break;
                 }
             }
@@ -1602,7 +1720,7 @@ public class MobScript : MonoBehaviour {
 
             // Attack if too close
             bool Gun = false;
-            if ((AnimationSet == "HumanoidGun" || AnimationSet == "HumanoidPistol") && Ammo[0] <= 0 && CantDoAnything <= 0f) {
+            if (Ammo != null && Ammo.Length > 0 && Ammo[0] <= 0 && CantDoAnything <= 0f) {
                 Gun = true;
                 if (!Anim.GetCurrentAnimatorStateInfo(0).IsName("HumanoidGunReload") && !Anim.GetCurrentAnimatorStateInfo(0).IsName("HumanoidPistolReload")) {
                     Anim.Play(AnimationSet + "Reload", 0, 0f);
@@ -1652,7 +1770,7 @@ public class MobScript : MonoBehaviour {
                 Anim.Play(AnimationSet + "Attack", 0, 0f);
                 Anim.speed = 1f / AttackCooldown;
                 CantDoAnything = AttackCooldown;
-                if (AnimationSet == "HumanoidGun" || AnimationSet == "HumanoidPistol") {
+                if (Ammo != null && Ammo.Length > 0) {
                     Ammo[0] -= 1;
                     GunSpread[0] += RS.ReceiveGunSpred(WeaponToDrop, 0f, 1 - GunSpread[0]).y;
                     GunSpread[1] = AttackCooldown;
@@ -1708,7 +1826,7 @@ public class MobScript : MonoBehaviour {
             }
 
             // Wander off
-            if ((Philosophy == "Mutant" || Philosophy == "Bandit" || Philosophy == "Survivor") && !(mobOrigins == "RaidSurvivors" || mobOrigins == "RaidBandits") && Curious <= 0f) {
+            if ((Philosophy == "Mutant" || Philosophy == "Bandit" || Philosophy == "Survivor" || Philosophy == "Liquidator") && !(mobOrigins == "RaidSurvivors" || mobOrigins == "RaidBandits") && Curious <= 0f) {
                 if (SwitchPosition > 0f) {
                     SwitchPosition -= deltaTime;
                 } else {
@@ -1737,7 +1855,7 @@ public class MobScript : MonoBehaviour {
 
 
             // Find Targets
-            if ((Philosophy == "Mutant" || Philosophy == "Bandit" || Philosophy == "Survivor" || Philosophy == "Guard") && Check == true) {
+            if ((Philosophy == "Mutant" || Philosophy == "Bandit" || Philosophy == "Survivor" || Philosophy == "Guard" || Philosophy == "Liquidator") && Check == true) {
 
                 if (FrenStatus != 2) {
 
@@ -1783,7 +1901,7 @@ public class MobScript : MonoBehaviour {
                             Targets.Add(RS.MainPlayer.gameObject);
                         }
                         foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                            if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2f || (mobOrigins == "RaidSurvivors" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                            if ((FoundMob.GetComponent<MobScript>().TypeOfMob == 2 || (mobOrigins == "RaidSurvivors" && FoundMob.GetComponent<MobScript>().TypeOfMob == 8)) && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
                                 Targets.Add(FoundMob);
                             }
                         }
@@ -1795,12 +1913,26 @@ public class MobScript : MonoBehaviour {
                             Targets.Add(RS.MainPlayer.gameObject);
                         }
                         foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-                            if (FoundMob.GetComponent<MobScript>().TypeOfMob != 8f && FoundMob.GetComponent<MobScript>().MobHealth[0] > 0f) {
+                            MobScript om = FoundMob.GetComponent<MobScript>();
+                            if (om.TypeOfMob != 8 && om.TypeOfMob != 14 && om.MobHealth[0] > 0f) {
                                 Targets.Add(FoundMob);
                             }
                         }
 
-                    }
+                    } else if (Philosophy == "Liquidator") {
+                        FromPosition = this.transform.position;
+
+                        if (RS.MainPlayer.GetComponent<PlayerScript>().Health[0] > 0f) {
+                            Targets.Add(RS.MainPlayer.gameObject);
+                        }
+                        foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
+                            MobScript om = FoundMob.GetComponent<MobScript>();
+                            if (om.TypeOfMob != 8 && om.TypeOfMob != 14 && om.MobHealth[0] > 0f) {
+                                Targets.Add(FoundMob);
+                            }
+                        }
+
+                    } 
                     // Find Targets
 
                     // Acquire Targets

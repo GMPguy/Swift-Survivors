@@ -61,7 +61,7 @@ public class BiomeConfig : ScriptableObject {
             tile = null;
 
             // Check if perlin fits
-            float perlin = GS.FixedPerlinNoise(pos.x + PerlinShift, pos.y + PerlinShift);
+            float perlin = GS.FixedPerlinNoise((pos.x + PerlinShift) / PerlinSize, (pos.y + PerlinShift) / PerlinSize);
             if (perlin < PerlinMargins.x || perlin > PerlinMargins.y) {
                 return false;
             }

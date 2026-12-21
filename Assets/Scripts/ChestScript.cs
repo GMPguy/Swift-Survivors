@@ -167,6 +167,13 @@ public class ChestScript : MonoBehaviour {
                 break;
         }
 
+        // Check if in water
+        Ray CheckWaterUP = new Ray(this.transform.position, Vector3.up);
+        foreach (RaycastHit CheckWaterUPHIT in Physics.RaycastAll(CheckWaterUP, Mathf.Infinity)) {
+            if (CheckWaterUPHIT.collider.gameObject.layer == 4 || CheckWaterUPHIT.collider.gameObject.layer == 16)
+                MinimapMarker.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new (0f, .5f, 1f, Random.Range(0f, .25f));
+        }
+
         wasStarted = true;
 
     }

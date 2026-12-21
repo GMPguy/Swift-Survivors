@@ -4198,12 +4198,16 @@ MonoBehaviour:
   ProfileID: 1337
   Profilename: 
   Exp: 010000000000000064000000
-  Statistics: 
+  Statistics:
+    Values: []
   RecordDate: 0
-  Records: 
-  cl_Clothes: ClassicClothes
-  cl_Hat: Null
-  cl_Misc: Null
+  Records: []
+  cl_Clothes:
+    Values: []
+  cl_Hat:
+    Values: []
+  cl_Misc:
+    Values: []
   cl_Skin: 0
   SkinColors: []
   cl_Hair: 0
@@ -4215,6 +4219,9 @@ MonoBehaviour:
   Kits: []
   Achievements: []
   Trophies: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &934576619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4227,11 +4234,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c69d42a3607b18d4f939a9057d34bde5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Version: pt 0.1
+  Version: PT 1.1
   Platform: 0
   SaveFileName: 
   FileSeed: 0
-  RoundSetting: G0?D2?P1
+  RoundSetting:
+    Values: []
   GameModePrefab:
     x: 0
     y: 0
@@ -4249,9 +4257,11 @@ MonoBehaviour:
   MaxInventory: 4
   PlayerBuffs: 
   CurrentSave: 1
-  PlaythroughStats: 
+  PlaythroughStats:
+    Values: []
   NeueScore: []
   WhatOnStart: -1
+  Saves: []
   GraphicsQuality: 3
   LightingQuality: 3
   ParticlesQuality: 3

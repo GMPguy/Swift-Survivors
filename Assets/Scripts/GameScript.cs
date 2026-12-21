@@ -12,7 +12,7 @@ using UnityEngine.Audio;
 public class GameScript : MonoBehaviour {
 
     // Main Variables
-    public string Version = "1.0";
+    public string Version = "PT 1.1";
     public int Platform = 2; // 1 Desktop   2 WebGL
     // Main Variables
 
