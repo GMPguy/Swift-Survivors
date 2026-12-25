@@ -188,6 +188,7 @@ public class PlayerScript : MonoBehaviour {
     // Cants
     GameObject NullTester = null;
     static int SmokeWarning = -1;
+    int boomwackerHoldoff = 0;
     // Misc
 
     // Use this for initialization
@@ -840,6 +841,9 @@ public class PlayerScript : MonoBehaviour {
                 if (Health[0] <= 0f) {
                     State = 2;
                     GS.Mess(KilledBy);
+
+                    GS.RemoveRoundRewardsAndPunishments(GS.PlaythroughStats);
+                    GS.RemoveRoundRewardsAndPunishments(RS.TempStats);
 
                     if(GS.Round > 1) 
                         GS.PS.AchProg("Ach_TheCycleBegins", -1);
@@ -1884,11 +1888,17 @@ public class PlayerScript : MonoBehaviour {
                             GetChild.GetComponent<MeshRenderer>().materials[0].color = ItemScript.GetBoomwhackerColor(color);
                             GetChild.localScale = new Vector3 (1f, Mathf.Lerp(.5f, 1.5f, color / 6f), 1f);
                         } else if (GetChild.name == "CrankFlashlight"){
+                            float crankIntensity = 0f;
+
                             if (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) > 80f) {
-                                GetChild.transform.GetChild(0).GetComponent<Light>().intensity = Mathf.Lerp(0.5f, 2f, (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) - 80f) / 20f);
+                                crankIntensity = Mathf.Lerp(0.5f, 2f, (Inventory[CurrentItemHeld].GetFloat(JType.VariableA) - 80f) / 20f);
                             } else {
-                                GetChild.transform.GetChild(0).GetComponent<Light>().intensity = Mathf.Lerp(0f, 0.5f, Inventory[CurrentItemHeld].GetFloat(JType.VariableA) / 80f);
+                                crankIntensity = Mathf.Lerp(0f, 0.5f, Inventory[CurrentItemHeld].GetFloat(JType.VariableA) / 80f);
                             }
+
+                            GetChild.transform.GetChild(0).GetComponent<Light>().intensity = crankIntensity;
+                            ParticleSystem.MainModule crankMain = GetChild.transform.GetChild(0).GetComponent<ParticleSystem>().main;
+                            crankMain.startColor = new Color(1f, 1f, 1f, Mathf.Min(crankIntensity, .5f));
                         } else if (GetChild.GetComponent<MeshRenderer>() != null) {
                             foreach (Material mat in GetChild.GetComponent<MeshRenderer>().materials) {
                                 if (mat.name == "LASER (Instance)") {
@@ -2943,6 +2953,9 @@ public class PlayerScript : MonoBehaviour {
                             EnergyDrain = 2f;
                             ParryDrain = 10f;
                             AttackBonus = "Boomwhacker" + Inventory[CurrentItemHeld].GetInt(JType.Item_Color);
+                            
+                            if (boomwackerHoldoff > 0)
+                                boomwackerHoldoff -= 1;
                             break;
                         case 192:
                             UseDamage = 1f;
@@ -2981,14 +2994,27 @@ public class PlayerScript : MonoBehaviour {
                     }
 
                    if (GS.ReceiveButtonPress("AltAction", "Hold") > 0f && CantUseItem <= 0f && CheckStamina(ParryDrain, 0) && ParryDrain> -1f) {
-                        CantUseItem = ParryCooldown;
-                        CantSwitchItem = ParryCooldown;
-                        StaminaDrain(ParryDrain);
-                        ParryingDamage = UseDamage;
-                        ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Parry", Inventory[CurrentItemHeld].GetInt(JType.ID), AnimationAddition));
-                        GameObject Swoosh = Instantiate(EffectPrefab) as GameObject;
-                        Swoosh.transform.position = SlimEnd.transform.position;
-                        Swoosh.GetComponent<EffectScript>().EffectName = "Parry";
+                        if (currID == 191) {
+                            // Boomwhacker boom
+                            if (boomwackerHoldoff <= 0) {
+                                int bwScale = Inventory[CurrentItemHeld].GetInt(JType.Item_Color);
+                                ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Boomwhacker", Inventory[CurrentItemHeld].GetInt(JType.ID), AnimationAddition), 0, 0f);
+                                GameObject whack = Instantiate(EffectPrefab) as GameObject;
+                                whack.transform.position = SlimEnd.transform.position;
+                                whack.GetComponent<EffectScript>().EffectName = "Boomwhacker" + bwScale;
+                            }
+                            boomwackerHoldoff = 2;
+                        } else {
+                            // Parry
+                            CantUseItem = ParryCooldown;
+                            CantSwitchItem = ParryCooldown;
+                            StaminaDrain(ParryDrain);
+                            ParryingDamage = UseDamage;
+                            ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Parry", Inventory[CurrentItemHeld].GetInt(JType.ID), AnimationAddition));
+                            GameObject Swoosh = Instantiate(EffectPrefab) as GameObject;
+                            Swoosh.transform.position = SlimEnd.transform.position;
+                            Swoosh.GetComponent<EffectScript>().EffectName = "Parry";
+                        }
                    }
 
                     if (currID == 2) {

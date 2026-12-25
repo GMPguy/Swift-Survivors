@@ -521,6 +521,7 @@ public enum JType {
     RoundScore_Stats_KillBandit,
     RoundScore_Stats_KillSurvivor,
     RoundScore_Stats_KillGuard,
+    RoundScore_Stats_KillLiquidator,
     RoundScore_Stats_PickedLocks,
     RoundScore_Stats_ItemsFound,
     RoundScore_Stats_TreasuresFound,

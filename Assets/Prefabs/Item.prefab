@@ -99,7 +99,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31ed276f77a6952458a499c240f09bbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Variables: 
+  Variables:
+    Values: []
   Name: 
   State: 0
   ThrownVariables: {x: 0, y: 0, z: 0}
@@ -107,7 +108,7 @@ MonoBehaviour:
   CanBeFixed: 0
   CanHaveAttachments: 0
   InWater: 0
-  PickupReward: ItemsFound_
+  PickupReward: 184
   GS: {fileID: 0}
   RS: {fileID: 0}
   EffectPrefab: {fileID: 1917280440325604, guid: 2f76676a0f333824f8e5aaa957c7dd8e,
@@ -122,6 +123,9 @@ MonoBehaviour:
   AttackPrefab: {fileID: 1122782046160432, guid: df94e7c789fdc8c4b9809bbc57f2307f,
     type: 3}
   MinimapMarker: {fileID: 2700931293739213096}
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &114980692246735482
 MonoBehaviour:
   m_ObjectHideFlags: 0

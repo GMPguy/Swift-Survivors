@@ -1961,8 +1961,11 @@ public class CanvasScript : MonoBehaviour {
 
                 // Stats
                 if(RS.TempStats.Values.Count > 0)
-                    for (int s = 0; s < RS.TempStats.Values.Count; s++)
-                        EscapedTextes[3].text += "\n" + GS.GetStatName(RS.TempStats.Values[s]);
+                    for (int s = 0; s < RS.TempStats.Values.Count; s++) {
+                        string theValue = GS.GetStatName(RS.TempStats.Values[s]);
+                        if (theValue != "RP_SKIP")
+                            EscapedTextes[3].text += "\n" + theValue;
+                    }
 
             }
             

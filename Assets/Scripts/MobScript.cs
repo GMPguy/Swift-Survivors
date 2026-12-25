@@ -1354,6 +1354,7 @@ public class MobScript : MonoBehaviour {
                                 "Bandit" => JType.RoundScore_Stats_KillBandit,
                                 "Survivor" => JType.RoundScore_Stats_KillSurvivor,
                                 "Guard" => JType.RoundScore_Stats_KillGuard,
+                                "Liquidator" => JType.RoundScore_Stats_KillLiquidator,
                                 _ => JType.RoundScore_Stats_Killed
                             };
                             RS.SetScore(killType, "/+1");

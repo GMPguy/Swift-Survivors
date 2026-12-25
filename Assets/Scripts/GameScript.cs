@@ -2476,6 +2476,9 @@ public class GameScript : MonoBehaviour {
             case JType.RoundScore_Stats_KillSurvivor:
                 Result = SetString("Survivors killed: ", "Zabitych niedobitków: ") + ((JInt) stat).Value;
                 break;
+            case JType.RoundScore_Stats_KillLiquidator:
+                Result = SetString("Liquidators killed: ", "Zabitych likwidatorów: ") + ((JInt) stat).Value;
+                break;
             case JType.RoundScore_Stats_Damage:
                 Result = SetString("Damage dealt: ", "Zadanych obrażeń: ") + ((JInt) stat).Value;
                 break;
@@ -2524,16 +2527,33 @@ public class GameScript : MonoBehaviour {
             case JType.RoundScore_Stats_TradeSell:
                 Result = SetString("Trades (items sold): ", "Handle (sprzedano): ") + ((JInt) stat).Value;
                 break;
+            case JType.RoundReward_Adrenaline: case JType.RoundReward_Drunk: case JType.RoundReward_Healed: case JType.RoundReward_Item: case JType.RoundReward_Money: case JType.RoundReward_Treasure:
+            case JType.RoundPunishment_Damaged: case JType.RoundPunishment_Dirty: case JType.RoundPunishment_ItemLost: case JType.RoundPunishment_NoAmmo: case JType.RoundPunishment_Tired: case JType.RoundPunishment_Wet:
+            case JType.RoundScore_Hunger:
+                Result = "RP_SKIP";
+                break;
             case JType.none:
                 Result = "";
                 break;
             default:
-                Debug.LogError("Uknown stat type: " + stat);
+                Debug.LogError("Uknown stat type: " + stat.Name);
                 break;
         }
         
         return Result;
 
+    }
+
+    public void RemoveRoundRewardsAndPunishments(JClass stats) {
+        JType[] roundStats = {
+            JType.RoundReward_Adrenaline, JType.RoundReward_Drunk, JType.RoundReward_Healed,
+            JType.RoundReward_Item, JType.RoundReward_Money, JType.RoundReward_Treasure,
+            JType.RoundPunishment_Damaged, JType.RoundPunishment_Dirty, JType.RoundPunishment_ItemLost,
+            JType.RoundPunishment_NoAmmo, JType.RoundPunishment_Tired, JType.RoundPunishment_Wet, JType.RoundScore_Hunger
+        };
+
+        foreach (JType stat in roundStats)
+            stats.Remove(stat);
     }
 
     public void Mess(string Message, string TypeOfMessage = ""){
