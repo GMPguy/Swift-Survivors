@@ -231,7 +231,7 @@ public class InteractableScript : MonoBehaviour {
 
         } else if (Variables.GetInt(JType.ID) == 5f) {
             // EmergencyItem
-            Name = GS.SetString("Emergency Item Box", "Skrzynka z Przedmiotem");
+            Name = GS.SetString("Emergency Item Box", "Skrzynka z przedmiotem");
         } else if (Variables.GetInt(JType.ID) == 6f) {
             // EmergencyItem
             Name = GS.SetString("SKIPWAIT", "SKIPWAIT");

@@ -554,7 +554,7 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_Fisherman": return GS.SetString("Fishing fanatic", "Fanatyk wędkarstwa");
             case "Ach_Liquidator": return GS.SetString("Liquidator", "Likwidator");
             case "Ach_Murderer": return GS.SetString("Murderer", "Morderca");
-            case "Ach_Collectioner": return GS.SetString("Collectionner", "Kolekcjoner");
+            case "Ach_Collectioner": return GS.SetString("Collector", "Kolekcjoner");
             case "Ach_Airborne": return GS.SetString("Airborne", "Desantowiec");
             case "Ach_Birthday": return GS.SetString("Birthday", "Urodziny");
             case "Ach_10level": return GS.SetString("10th level", "10 poziom");
@@ -586,12 +586,12 @@ public class ProfileScript : MonoBehaviour{
                     "Zestaw zawiera:\n- Plecak\n- Siekierę strażacką\n- Puszki z zupą x4\n\nPozwoli pozostać ci przy życiu trochę dłużej.");
             case "HuntingKit":
                 return GS.SetString(
-                    "This kit gives you:\n- Mosin Nagant, with suppressor, with 30 rounds\n- Cowbell\n\nBait wildlife (and other mobs) with the cowbell, and hunt them down with the rifle, for the items! ",
-                    "Zestaw zawiera:\n- Karabin Mosina z tłumikiem i 30 nabojami\n- Dzwonek\n\nZwab zwierzęta (i inne moby) dzwonkiem, i zabijaj je karabinkiem, dla ich przedmiotów!");
+                    "This kit gives you:\n- Mosin-Nagant rifle with a suppressor and 30 rounds\n- Cowbell\n\nUse the cowbell to attract wildlife (and other enemies), then hunt them with the rifle for loot!",
+                    "Zestaw zawiera:\n- Karabin Mosin-Nagant z tłumikiem i 30 nabojami\n- Dzwonek\n\nUżyj dzwonka, aby zwabić zwierzęta i innych przeciwników, a następnie upoluj je, by zdobyć łupy!");
             case "AthletesKit":
                 return GS.SetString(
-                    "This kit gives you:\n- Sport shoes\n- Lunar shoes\n- Energy drink x10\n- Fanny pack\n\nIt will help you traversing the world greatly.",
-                    "Zestaw zawiera:\n- Buty sportowe\n- Buty kosmiczne\n- Energetyki x10\n- Torba na pas\n\nPomaga wielce w podróżowaniu po świecie.");
+                    "This kit gives you:\n- Sport shoes\n- Lunar shoes\n- Energy drinks x10\n- Fanny pack\n\nIt will help you travel around the world much faster.",
+                    "Zestaw zawiera:\n- Buty sportowe\n- Buty kosmiczne\n- Energetyki x10\n- Torbę na pas\n\nZnacznie ułatwi ci podróżowanie po świecie.");
             case "ExplosiveKit":
                 return GS.SetString(
                     "This kit gives you 4 random explosive items, among them:\n- Bazooka or a grenade launcher\n- Grenades and frag grenades\n- Flashbangs and molotows",
@@ -628,15 +628,15 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_Hour-A":
                 return GS.SetString(
                     "You have managed to play for an hour straight! This isn't really impressive.\n\n- Play for an hour straight",
-                    "Udało ci się grać w tą grę przez godzinę! Nie jesteśmy pod wrażeniem.\n\n- Graj przez godzinę bez przerw");
+                    "Udało ci się grać w tę grę przez godzinę! Nie jesteśmy pod wrażeniem.\n\n- Graj przez godzinę bez przerw");
             case "Ach_Hour-B":
                 return achDesc + GS.SetString(
                     "\n\n- Play for an hour straight",
                     "\n\n- Graj przez godzinę bez przerw");
             case "Ach_Dinner-A":
                 return GS.SetString(
-                    "If you wanna run away from the nuclear holocaust, it might be wise to be well fed before the departure!\n\n- Have enough excess food point to get a full stomach the next round",
-                    "Jak masz zamiar uciekać przed nuklearnym holokaustem, wypadało by dobrze podjeść przed wyprawą!\n\n- Miej wystarczająco zapasowych punktów jedzenia, by mieć pełen brzuch w następnej rundzie");
+                    "If you want to escape the nuclear holocaust, make sure you're well fed before you leave!\n\n- Have enough excess food point to get a full stomach the next round",
+                    "Jeśli zamierzasz uciec przed nuklearną zagładą, przed wyruszeniem warto się najeść!\n\n- Miej wystarczająco zapasowych punktów jedzenia, by mieć pełen brzuch w następnej rundzie");
             case "Ach_Dinner-B":
                 return achDesc + GS.SetString(
                     "\n\n- Have enough excess food point to get a full stomach the next round",
@@ -644,7 +644,7 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_TheCycleBegins-A":
                 return GS.SetString(
                     "That survivor has died. This wasn't the first nor the last one to go in this whole ordeal, but it's the first time that has happened to you.\n\n- Die",
-                    "Twój niedobitek zmarł. Nie był to pierwszy ni ostatni raz jak ktoś zmarł w tym całym zamieszaniu, lecz to był pierwszy raz kiedy to tobie się przytrafiło.\n\n- Zgiń");
+                    "Twój niedobitek zginął. W tym całym chaosie nie był ani pierwszy, ani ostatni — ale po raz pierwszy przydarzyło się to tobie.\n\n- Zgiń");
             case "Ach_TheCycleBegins-B":
                 return achDesc + GS.SetString(
                     "\n\n- Die",
@@ -652,38 +652,38 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_TheNextDay-A":
                 return GS.SetString(
                     "So you've managed to survive your first day. I hope you've slept well during the night!\n\n- Play on classic mode\n- Survive 5 rounds in a row",
-                    "A więc udało ci się przeżyć swój pierwszy dzień. Mam nadzieję, że dobrze się wam spało tej nocy!\n\n- Graj w trybie klasycznym\n- Przeżyj 5 pierwszych rund");
+                    "Udało ci się przeżyć pierwszy dzień. Mam nadzieję, że dobrze spałeś tej nocy!\n\n- Graj w trybie klasycznym\n- Przeżyj 5 pierwszych rund");
             case "Ach_TheNextDay-B":
                 return achDesc + GS.SetString(
                     "\n\n- Play on classic mode\n- Survive 5 rounds in a row",
                     "\n\n- Graj w trybie klasycznym\n- Przeżyj 5 pierwszych rund");
             case "Ach_AWholeWeek-A":
                 return GS.SetString(
-                    "You have managed to die, on the evening, on the fifth day of your run. I know it's weekend, but you didn't need to die on Friday night.\n\n- Play on classic mode\n- Die on the 19th round",
-                    "Udało ci się zginąć, wieczorem, piątego dnia swojej wędrówki. Wiem że jest weekend, ale nie musiałeś zdychać w piątek piąteczek piątunio.\n\n- Graj w trybie klasycznym\n- Zgiń podczas rundy 19");
+                    "You died on the evening of the fifth day of your run. I know it's the weekend, but you didn't have to die on a Friday night.\n\n- Play on classic mode\n- Die on the 19th round",
+                    "Udało ci się zginąć wieczorem piątego dnia rozgrywki. Wiem, że jest weekend, ale nie musiałeś umierać w piątkowy wieczór.\n\n- Graj w trybie klasycznym\n- Zgiń podczas rundy 19");
             case "Ach_AWholeWeek-B":
                 return achDesc + GS.SetString(
                     "\n\n- Play on classic mode\n- Die on the 19th round",
                     "\n\n- Graj w trybie klasycznym\n- Zgiń podczas rundy 19");
             case "Ach_StarveDeath-A":
                 return GS.SetString(
-                    "You know what happens when you try to leave maps on empty stomach. The only thing to wonder about now is: was that death by starvation, or by... you know...\n\n- Try to escape while starving\n- Die",
-                    "Wiesz co się dzieje, jak próbujesz uciec z mapy na pustym żołądku. Jedyną rzeczą nie wiadomą jest teraz: czy to była śmierć z głodu, czy... z... no wiesz...\n\n- Spróbuj uciec będąc głodnym\n- Zgiń");
+                    "You know what happens when you try to leave a map on an empty stomach. The only question now is whether you died of starvation or... you know...\n\n- Try to escape while starving\n- Die",
+                    "Wiesz, co się dzieje, gdy próbujesz uciec z mapy z pustym żołądkiem. Pozostaje tylko pytanie: czy zginąłeś z głodu, czy... no wiesz...\n\n- Spróbuj uciec będąc głodnym\n- Zgiń");
             case "Ach_StarveDeath-B":
                 return achDesc + GS.SetString(
                     "\n\n- Try to escape while starving\n- Die",
                     "\n\n- Spróbuj uciec będąc głodnym\n- Zgiń");
             case "Ach_BeatIntoSubmission-A":
                 return GS.SetString(
-                    "Considering what you have done, I'm surprised they haven't ran away the first they saw you!\n\n- Attack a bandit with a gun, using a melee weapon\n- Make the bandit run away from fear",
-                    "Biorąc pod uwagę czego dokonaliście, dziwi mnie, że ci bandyci nie uciekli na sam wasz widok!\n\n- Zaatakuj bandytę z bronią palną, przy użyciu broni białej\n- Spraw, by bandyta uciekł od ciebie");
+                    "Considering what you've done, I'm surprised they didn't run away the first time they saw you!\n\n- Attack a bandit with a gun, using a melee weapon\n- Make the bandit run away from fear",
+                    "Biorąc pod uwagę twoje czyny, dziwię się, że bandyci nie uciekają na twój widok!\n\n- Zaatakuj bandytę z bronią palną, przy użyciu broni białej\n- Spraw, by bandyta uciekł od ciebie");
             case "Ach_BeatIntoSubmission-B":
                 return achDesc + GS.SetString(
                     "\n\n- Attack a bandit with a gun, using a melee weapon\n- Make the bandit run away from fear",
                     "\n\n- Zaatakuj bandytę z bronią palną, przy użyciu broni białej\n- Spraw, by bandyta uciekł od ciebie");
             case "Ach_Merchant-A":
                 return GS.SetString(
-                    "You've made quite a lot of transactions in your playthrough. Whether they were worth it or not, is of lesser concern.\n\n- Trade items with other survivors a total of 10 times",
+                    "You've made quite a lot of trades during your playthrough. Whether they were worth it is less important.\n\n- Trade items with other survivors a total of 10 times",
                     "Udało ci się dokonać sporej ilości transakcji podczas grania. To czy były tego warte czy nie, nie jest istotne.\n\n- Dokonaj handlu z innymi niedobitkami 10 razy w sumie");
             case "Ach_Merchant-B":
                 return achDesc + GS.SetString(
@@ -691,7 +691,7 @@ public class ProfileScript : MonoBehaviour{
                     "\n\n- Dokonaj handlu z innymi niedobitkami 10 razy w sumie");
             case "Ach_RocketMan-A":
                 return GS.SetString(
-                    "The 'Extinguisher' part of that item wasn't enough. So we added another one.\n\n- Fly using fire extinguisher at an altitude of 10m",
+                    "The 'extinguisher' part of that item wasn't enough, so we added another use for it.\n\n- Fly using fire extinguisher at an altitude of 10m",
                     "Samo gaszenie, nie starczało. Dlatego dodaliśmy dodatkową funkcję dla gaśnicy.\n\n- Poleć 10m do góry używając gaśnicy");
             case "Ach_RocketMan-B":
                 return achDesc + GS.SetString(
@@ -699,8 +699,8 @@ public class ProfileScript : MonoBehaviour{
                     "\n\n- Poleć 10m do góry używając gaśnicy");
             case "Ach_Fisherman-A":
                 return GS.SetString(
-                    "Wędkarstwo to przydatna umiejętność! Dzięki temu, możesz wiele rzeczy osiągnąć w desperackich sytuacjach.\n\n- Fish out a carp\n- Fish out a garbage\n- Pull a fleeing NPC using fishing rod",
-                    "Fishing is a very useful skill! With it, uou can achieve a lot in desperate situations.\n\n- Wyłów karpia\n- Wyłów jakiegoś śmiecia\n- Przyciągnij uciekającego NPC wędką");
+                    "Fishing is a very useful skill! With it, you can achieve a lot in desperate situations.\n\n- Fish out a carp\n- Fish out a garbage\n- Pull a fleeing NPC using fishing rod",
+                    "Wędkarstwo to przydatna umiejętność! Dzięki niemu możesz wiele osiągnąć w trudnych sytuacjach.\n\n- Wyłów karpia\n- Wyłów jakiegoś śmiecia\n- Przyciągnij uciekającego NPC wędką");
             case "Ach_Fisherman-B":
                 return achDesc + GS.SetString(
                     "\n\n- Fish out a carp\n- Fish out a garbage\n- Pull a fleeing NPC using fishing rod",
@@ -715,24 +715,24 @@ public class ProfileScript : MonoBehaviour{
                     "\n\n- Zabij 100 mutantów w klasycznym trybie");
             case "Ach_Murderer-A":
                 return GS.SetString(
-                    "We're unsure, if that high amount of homicides was necessary... But given the fact there is no functioning government where you were then, you'll be let off easy probably.\n\n- Kill 50 people",
-                    "Nie jesteśmy pewni, czy taka ilość zabójstw była potrzebna... ale ponieważ nie ma żadnego działającego rządu tam gdzie byliście w trakcie tego, nic wam raczej nie będzie.\n\n- Zabij 50 ludzi");
+                    "We're not sure that many killings were necessary... But given that there was no functioning government where you were, you'll probably get off easy.\n\n- Kill 50 people",
+                    "Nie wiemy, czy aż tyle zabójstw było koniecznych... Ale skoro nie ma tam żadnego działającego rządu, prawdopodobnie ujdzie ci to na sucho.\n\n- Zabij 50 ludzi");
             case "Ach_Murderer-B":
                 return achDesc + GS.SetString(
                     "\n\n- Kill 50 people",
                     "\n\n- Zabij 50 ludzi");
             case "Ach_Collectioner-A":
                 return GS.SetString(
-                    "Ah, pretty things aren't they? No idea why you would want to sell them, but you did it anyway - fulfilling a niche on the market.\n\n- Sell 4 treasures found at monuments",
-                    "Ah, ładne cudeńka czyż nie? Nie wiem dlaczego chcieliście je sprzedać, no ale zostały sprzedane - wypełniacie niszę na rynku.\n\n- Sprzedaj 4 skarby które można znaleźć w monumentach");
+                    "Pretty things, aren't they? No idea why you'd want to sell them, but you did anyway, filling a niche in the market.\n\n- Sell 4 treasures found at monuments",
+                    "Ładne rzeczy, prawda? Nie wiem, po co chcesz je sprzedawać, ale i tak to robisz — wypełniasz niszę na rynku.\n\n- Sprzedaj 4 skarby które można znaleźć w monumentach");
             case "Ach_Collectioner-B":
                 return achDesc + GS.SetString(
                     "\n\n- Sell 4 treasures found at monuments",
                     "\n\n- Sprzedaj 4 skarby które można znaleźć w monumentach");
             case "Ach_Airborne-A":
                 return GS.SetString(
-                    "The frame must be like, made from pure titanium. You know what, I won't bother guessing how that would actually work in real life.\n\n- Use umbrella to glide for 5 seconds",
-                    "Framuga musi być wykonana chyba z tytanu. Wiecie co, może lepiej nie będę zgadywał jakby to miało działać w prawdziwym życiu.\n\n- Użyj parasolu do szybowania przez 5 sekund");
+                    "The frame must be made of pure titanium. You know what? I won't bother guessing how that would work in real life.\n\n- Use umbrella to glide for 5 seconds",
+                    "Stelaż musi być chyba z czystego tytanu. Wiesz co? Nie będę zgadywać, jak miałoby to działać w prawdziwym życiu.\n\n- Użyj parasolu do szybowania przez 5 sekund");
             case "Ach_Airborne-B":
                 return achDesc + GS.SetString(
                     "\n\n- Use umbrella to glide for 5 seconds",
@@ -740,7 +740,7 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_Birthday-A":
                 return GS.SetString(
                     "Happy birthday me! Here's a cake for you.\n\n- Play this game on 19th of May",
-                    "Sto lat ja! Masz torta.\n\n- Zagraj w tą grę 19 maja");
+                    "Wszystkiego najlepszego dla mnie! Mam dla ciebie tort.\n\n- Zagraj w tą grę 19 maja");
             case "Ach_Birthday-B":
                 return achDesc + GS.SetString(
                     "\n\n- Play this game on 19th of May",
@@ -748,23 +748,23 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_10level-A":
                 return GS.SetString(
                     "Congratulations! The progress that you've managed to achieve so far is pretty decent.\n\n- Get the 10th level on your profile",
-                    "Gratulacje! Postęp który udało ci się osiągnąć do tej pory jest godny podziwu.\n\n- Zdobądź 10 poziom na tym profilu");
+                    "Gratulacje! Osiągnięty przez ciebie postęp jest całkiem niezły.\n\n- Zdobądź 10 poziom na tym profilu");
             case "Ach_10level-B":
                 return achDesc + GS.SetString(
                     "\n\n- Get the 10th level on your profile",
                     "\n\n- Zdobądź 10 poziom na tym profilu");
             case "Ach_UnderwaterTreasure-A":
                 return GS.SetString(
-                    "These dark and traitorous cavities contain treasures... which can be easily found on the surface. And yet, you have prepared yourself for all those deep diving expeditions. You must have felt the depth, calling for you...\n\n- Collect 5 items from caves under water",
-                    "Te ciemne i zdradliwe czeluści posiadają skarby... które łatwo można znaleźć na powierzchni. Ale i tak, zadaliście sobie trudu w przygotowaniach do podwodnych ekspedycji. Widocznie, poczuliście wezwanie do tychże głębin.\n\n- Zdobądź 5 przedmiotów z podwodnych jaskiń");
+                    "These dark and treacherous caves contain treasures... which can also be found easily on the surface. And yet, you prepared for all those deep-diving expeditions. You must have felt the depths calling to you...\n\n- Collect 5 items from caves under water",
+                    "Te ciemne i zdradliwe jaskinie kryją skarby... które można łatwo znaleźć na powierzchni. Mimo to przygotowałeś się do podwodnych wypraw. Głębiny najwyraźniej cię wzywały...\n\n- Zdobądź 5 przedmiotów z podwodnych jaskiń");
             case "Ach_UnderwaterTreasure-B":
                 return achDesc + GS.SetString(
                     "\n\n- Collect 5 items from caves under water",
                     "\n\n- Zdobądź 5 przedmiotów z podwodnych jaskiń");
             case "Ach_EmergencyFlare-A":
                 return GS.SetString(
-                    "Flares can be used to light and mark areas. But they can also burn stuff obviously! Not the most efficient way to kill someone, but still.\n\n- Kill someone by throwing flare at them",
-                    "Flary mogą oświetlać i oznaczać tereny. Ale można również nimi podpalać! Nie jest to zbyt efektywny sposób na zabicie kogoś, ale jest.\n\n- Zabij kogoś rzucając w niego flarą");
+                    "Flares can light and mark areas, but they can also set things on fire. Not the most efficient way to kill someone, but it works.\n\n- Kill someone by throwing flare at them",
+                    "Flary mogą oświetlać i oznaczać teren, ale można nimi też coś podpalić. To niezbyt skuteczny sposób na zabicie kogoś, ale działa.\n\n- Zabij kogoś rzucając w niego flarą");
             case "Ach_EmergencyFlare-B":
                 return achDesc + GS.SetString(
                     "\n\n- Kill someone by throwing flare at them",

@@ -54,12 +54,12 @@ public class Interactions : MonoBehaviour {
                 "Break " + this.transform.parent.GetComponent<InteractableScript>().Name + " (" + (int)this.transform.parent.GetComponent<InteractableScript>().Variables.GetFloat(JType.VariableA) + ")", 
                 "Zniszcz " + this.transform.parent.GetComponent<InteractableScript>().Name + " (" + (int)this.transform.parent.GetComponent<InteractableScript>().Variables.GetFloat(JType.VariableA) + ")");
         } else if (Options[ThisOption] == "EscapeTunel") {
-            ReturnThis = GS.GetComponent<GameScript>().SetString("Escape via tunel", "Ucieknij przez tunel");
+            ReturnThis = GS.GetComponent<GameScript>().SetString("Escape via tunnel", "Ucieknij przez tunel");
         } else if (Options[ThisOption] == "Door") {
             if (this.transform.parent.GetComponent<InteractableScript>().Variables.GetInt(JType.Interactable_Type) == 0f) {
                 ReturnThis = GS.GetComponent<GameScript>().SetString("Open", "Otwórz");
             } else if (this.transform.parent.GetComponent<InteractableScript>().Variables.GetInt(JType.Interactable_Type) == 1f) {
-                ReturnThis = GS.GetComponent<GameScript>().SetString("Close", "Zamnkij");
+                ReturnThis = GS.GetComponent<GameScript>().SetString("Close", "Zamknij");
             } else if (this.transform.parent.GetComponent<InteractableScript>().Variables.GetInt(JType.Interactable_Type) == 2f) {
                 ReturnThis = GS.GetComponent<GameScript>().SetString("Locked...", "Zamknięte...");
             }

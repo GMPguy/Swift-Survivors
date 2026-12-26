@@ -709,7 +709,7 @@ public class CanvasScript : MonoBehaviour {
                     if(Hovered) {
                         if (RS.IsCausual)
                             BuffText = GS.SetString(
-                                "Allows you to sprint and jump, when doing stuff.",
+                                "Lets you sprint and jump while performing actions.",
                                 "Pozwala na bieganie i skakanie, podczas wykonywania akcji.");
                         else
                             BuffText = GS.SetString(
@@ -746,8 +746,8 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.GetComponent<GameScript>().SetString(
-                        "Decreases your maximum energy. It might increase when you leave maps, and when you leave hungry.",
-                        "Obniża twoją maksymalną ilość energi. Może się zwiększyć, gdy opuszczasz mapy, lub gdy opuszczasz je głodnym.");
+                        "Decreases your maximum stamina. It can increase when you leave a map, especially if you leave hungry.",
+                        "Obniża maksymalny poziom wytrzymałości. Może wzrosnąć po opuszczeniu mapy, zwłaszcza jeśli zrobisz to, będąc głodnym.");
                 } else if (GetBuffA.name == "Radioactivity" && MainPlayer.Radioactivity > 0f) {
                     GetBuffA.SetActive(true);
                     GetBuffA.transform.GetChild(0).GetComponent<Text>().text = (int)MainPlayer.Radioactivity + "%";
@@ -762,8 +762,8 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You're covered in radioactive materials. Your health decreases, the more radioactive you are.",
-                        "Jesteś pokryty radioaktywnym pyłem. Twoje zdrowie spada, z prędkością zależną od procentu radioaktywności");
+                        "You're covered in radioactive material. The more radioactive you are, the faster you lose health.",
+                        "Jesteś pokryty radioaktywnym pyłem. Im wyższy poziom napromieniowania, tym szybciej tracisz zdrowie.");
                 } else if (GetBuffA.name == "Coldness" && MainPlayer.Coldness > 0f) {
                     GetBuffA.SetActive(true);
                     GetBuffA.transform.GetChild(0).GetComponent<Text>().text = (int)MainPlayer.Coldness + "%";
@@ -778,7 +778,7 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You're cold. If it'll be more than 50%, you'll begin to lose health.",
+                        "You're cold. If your coldness rises above 50%, you'll start losing health.",
                         "Jest ci zimno. Jeżeli będzie więcej niż 50%, zaczniesz tracić zdrowie.");
                 } else if (GetBuffA.name == "Adrenaline" && MainPlayer.Adrenaline > 0f) {
                     GetBuffA.SetActive(true);
@@ -796,7 +796,7 @@ public class CanvasScript : MonoBehaviour {
                     if(Hovered) {
                         if (RS.IsCausual)
                             BuffText = GS.SetString(
-                                "Allows you to sprint and jump, when doing stuff.",
+                                "Lets you sprint and jump while performing actions.",
                                 "Pozwala na bieganie i skakanie, podczas wykonywania akcji.");
                         else
                             BuffText = GS.SetString(
@@ -817,7 +817,7 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You deal more damage, and decreases coldness. Although, it slows you down.",
+                        "You deal more damage and become less cold, but you also move more slowly.",
                         "Zadajesz więcej obrażeń, i zapobiega zamarzaniu. Duża ilość, może ciebie spowolnić.");
                 } else if (GetBuffA.name == "BrokenBone" && MainPlayer.BrokenBone == 1) {
                     GetBuffA.SetActive(true);
@@ -848,7 +848,7 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You move sligtly slower (unless you're in water). If you'll be cold, you'll lose a lot of health.",
+                        "You move slightly slower (unless you're in water). If you get cold, you'll lose a lot of health.",
                         "Poruszasz się nieco wolniej (chyba że jesteś na wodzie). Jeśli będzie ci zimno, stracisz dużo zdrowia.");
                 } else if (GetBuffA.name == "Hot" && MainPlayer.Hot > 0f) {
                     GetBuffA.SetActive(true);
@@ -864,7 +864,7 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You're hot. If it'll be more than 25%, you'll begin to lose health. Use water to cool down.",
+                        "You're hot. If your temperature rises above 25%, you'll start losing health. Use water to cool down.",
                         "Jest ci gorąco. Jeżeli będzie więcej niż 25%, zaczniesz tracić zdrowie. Użyj wody, by się ochłodzić");
                 } else if (GetBuffA.name == "Fire" && MainPlayer.Fire > 0f) {
                     GetBuffA.SetActive(true);
@@ -895,7 +895,7 @@ public class CanvasScript : MonoBehaviour {
                     OffsetB -= 32f;
 
                     if(Hovered) BuffText = GS.SetString(
-                        "You're near a campfire. It can warm you, and you can craft items that need fire.",
+                        "You're near a campfire. It can warm you, and you can craft items that require fire.",
                         "Jesteś obok ogniska. Może cię ogrzać, i można przy nim tworzyć przedmioty wymagające ognia.");
                 } else if (GetBuffA.name == "Dirty" && MainPlayer.Dirty > 0f) {
                     GetBuffA.SetActive(true);
@@ -1025,8 +1025,8 @@ public class CanvasScript : MonoBehaviour {
                                 "You don't smell too good. You should really use a soap or something.",
                                 "Nie pachniesz za ładnie. Powinieneś użyć mydła ot co."),
                             _ => GS.SetString(
-                                "You don't look too good. Have you onsidered using a soap?",
-                                "Nie wyglądasz najlepiej. Zastanawiałeś się nad skorzystaniem z mydła?")  
+                                "You don't look too good. Have you considered using some soap?",
+                                "Nie wyglądasz najlepiej. Może użyjesz mydła?")
                         };
                         DialogOptions = new string[] { "EXIT", "", "", "", "", "", "", "" };
                     } else {
@@ -1039,8 +1039,8 @@ public class CanvasScript : MonoBehaviour {
                                 "Hey there buddy. How's your day?",
                                 "Cześć kolego. Jak tam mija ci dzień?"),
                             2 => GS.SetString(
-                                "Oh look! Finally something that doesn't wanna kill me... I hope.",
-                                "No patrzcie! W końcu coś co niechce mnie zabić... taką mam nadzieję."),
+                                "Oh, look! Finally, something that doesn't want to kill me... I hope.",
+                                "No proszę! W końcu coś, co nie chce mnie zabić... mam taką nadzieję."),
                             1 => GS.SetString(
                                 "Hi how are ya?",
                                 "Cześć jak się masz?"),
@@ -1057,7 +1057,7 @@ public class CanvasScript : MonoBehaviour {
                         if (RS.RoundState == "BeforeWave") {
                             GS.SetText(DialogDesc,
                             "\n\nYou can buy these items for your earned money.",
-                            "\n\nTutaj możesz kupować przedmioty, za zdobyte pieniądze.");
+                            "\n\nTutaj możesz kupować przedmioty za zdobyte pieniądze.");
                             DialogOptions = new string[] { "1TRADE", "2TRADE", "3TRADE", "4TRADE", "5TRADE", "6TRADE", "EXIT", "" };
                         } else {
                             GS.SetText(DialogDesc,
@@ -1068,7 +1068,7 @@ public class CanvasScript : MonoBehaviour {
                     } else {
                         GS.SetText(DialogDesc,
                         "\n\nYou can buy these items for money only.",
-                        "\n\nTutaj możesz kupować przedmioty, tylko za pieniądze.");
+                        "\n\nTutaj możesz kupować przedmioty tylko za pieniądze.");
                         DialogOptions = new string[] { "1TRADE", "2TRADE", "3TRADE", "4TRADE", "5TRADE", "6TRADE", "EXIT", "" };
                     }
                     break;
@@ -1080,7 +1080,7 @@ public class CanvasScript : MonoBehaviour {
                         DialogOptions = new string[] { "EXIT", "", "", "", "", "", "", "" };
                     } else {
                         GS.SetText(DialogDesc,
-                        "\n\nOut of order. Supplies have ran out.",
+                        "\n\nOut of order. The supplies have run out.",
                         "\n\nAutomat przestał działać. Skończyły się zasoby.");
                         DialogOptions = new string[] { "EXIT", "", "", "", "", "", "", "" };
                     }
@@ -1090,24 +1090,24 @@ public class CanvasScript : MonoBehaviour {
 
                     if (TipToView == 0) {
                         GS.SetText(DialogDesc,
-                            "It's obvious that maps, not only differ in layout, but also in type of biomes. The changes are usually visual, but there are few biomes that are special. These biomes are: wasteland, snowy area, and swamp. These biomes contain respectively: high amount of radiation, slowly rising coldness, and waters.",
-                            "Oczywistym jest to, że mapy nie tylko różnią się wyglądem, ale także biomami. Biomy w większości różnią się tylko wyglądem i przedmiotami, jednak kilka biomów zasługuje na szczególną uwagę. Tymi biomami są: pustkowie, śnieżny teren, oraz bagno. Te biomy posiadają odpowiednio: bużą ilość promieniowanie, bardzo zimną temperaturę, oraz dużą ilość wody.");
+                            "Maps differ not only in layout, but also in biome. Most differences are visual, but some biomes have special effects: wastelands have high radiation, snowy areas gradually make you colder, and swamps contain large bodies of water.",
+                            "Mapy różnią się nie tylko układem, ale też biomami. Większość różnic jest wizualna, ale niektóre biomy mają dodatkowe efekty: na pustkowiach występuje silne promieniowanie, na śnieżnych terenach stopniowo marzniesz, a na bagnach znajdują się duże zbiorniki wodne.");
                     } else if (TipToView == 1) {
                         GS.SetText(DialogDesc,
-                            "Some maps may contain so called monuments. Those are specific buildings that contain special types of items called treasures, which have paranormal abilities. You can trade treasures with other survivors like me, for a lot of score. But be careful, monuments are protected by guards, which will kill you if you dare enter their monuments!",
-                            "Niektóre mapy mogą posiadać tak zwane monumenty. Specyficzne rodzaje budynków, które posiadają specjalne typy przedmiotów, zwane skarbami, które posiadają paranormalne cechy. Możesz nimi handlować z innymi niedobitkami, w zamian za dużą ilość punktów. Jednak bądź ostrożny, gdyż monumenty są chronione przez strażników, którzy cię zabiją jeśli wejdziesz na ich teren!");
+                            "Some maps contain monuments: special buildings that hold rare items called treasures. These treasures have unusual abilities and can be traded with other survivors for a lot of cash. Be careful, though; monuments are guarded, and the guards will attack anyone who enters.",
+                            "Na niektórych mapach znajdują się monumenty — specjalne budynki, w których można znaleźć rzadkie przedmioty zwane skarbami. Mają one niezwykłe właściwości i można je wymieniać z innymi niedobitkami na dużą sumę pieniędzy. Uważaj jednak: monumentów pilnują strażnicy, którzy zaatakują każdego, kto wejdzie na ich teren.");
                     } else if (TipToView == 2) {
                         GS.SetText(DialogDesc,
-                            "We survivors, aren't the only ones roaming around those lands. Besides us, also bandits. They're hostile, and they come in many different types. They differ in weaponary and outfits. The weapons they use are: machetes, baseball bats, or guns. Their outfits also determine their stats: gray hoodies mean they're fast, camo outfit mean they have more health, and suits mean they can detect you from bigger distance. They also come in hazmat suits, which means they're all of the previously mentioned.",
-                            "My niedobitkowie, nie jesteśmy jedynymi ludzmi przemieżającymi the ziemie. Poza nami, są też bandyci. Są groźni, i różnią się od siebie bardzo. Różnią się uzbrojeniem i ubraniem. Ich bronie to: maczety, kije basebal'owe, i bronie palne. Ich ubiory także świadczą o tym kim są: ci w dresach są szybcy, ci w ubraniach moro mają więcej zdrowia, a ci w garniturach mogą cię wykryć z większej odległości. Także mogą być ubrani w kombinezonach hazmatycznych, a to oznacza, że mają te wszystkie cechy na raz.");
+                            "We survivors aren't the only ones roaming these lands. Bandits are hostile and come in many varieties, with different weapons and outfits. They use machetes, baseball bats, or guns. Their outfits also affect their abilities: gray hoodies make them faster, camouflage gives them more health, and suits let them detect you from farther away. Some wear hazmat suits and have all of these abilities.",
+                            "Nie jesteśmy jedynymi niedobitkami przemierzającymi te tereny — są tu również bandyci. Są wrogo nastawieni i występują w różnych odmianach, które różnią się uzbrojeniem oraz ubraniem. Używają maczet, kijów bejsbolowych lub broni palnej. Ich stroje wpływają na ich umiejętności: szare bluzy zwiększają szybkość, kamuflaż zapewnia więcej zdrowia, a garnitury pozwalają wykrywać cię z większej odległości. Niektórzy noszą kombinezony ochronne i łączą wszystkie te cechy.");
                     } else if (TipToView == 3) {
                         GS.SetText(DialogDesc,
-                            "We survivors, aren't the only ones roaming around those lands. Besides us, also mutants. They're hostile, and they come in many different types. They mostly differ in their types; there are: normal mutants, fast mutants, strong mutants, acid mutants, and phantom mutants. Acid mutants spit acid at you, while phantom mutants are very hard to detect, with dim blue halo being the only indication of their existence, the rest of mutants are self-explanatory. They'll also increase their basic stats like health/speed/detection range, with each round.",
-                            "My niedobitkowie, nie jesteśmy jedynymi ludzmi przemieżającymi the ziemie. Poza nami, są też bandyci. Są groźni, i różnią się od siebie bardzo. Głównie się różnia typami; mutanci mogą być: normalni, szybcy, silni, trujący, lub fantomowi. Trujący mutańci plują na ciebie kwasem, natomiast fantomowi mutanci są trudni do wykrycia, a niebieski słaby dym jest jedynym śladem ich istnienia, pozostałe rodzaje mutantów mówią same za siebie. Z każdą rundą, podstawowe statystyki mutantów takie jak zdrowie/szybkość/promień wykrywania, będą rosnąć.");
+                            "We survivors aren't the only ones roaming these lands. There are also hostile mutants of several types: regular, fast, strong, acid, and phantom. Acid mutants spit at you, while phantom mutants are hard to detect; a faint blue glow is the only sign of their presence. The other types are self-explanatory. Their health, speed, and detection range increase with each round.",
+                            "Nie jesteśmy jedynymi istotami przemierzającymi te tereny — spotkasz tu również wrogich mutantów. Występują w kilku odmianach: zwykłej, szybkiej, silnej, kwasowej i fantomowej. Mutanty kwasowe plują kwasem, a fantomowe trudno wykryć — jedynym znakiem ich obecności jest słaba, niebieska poświata. Pozostałe odmiany łatwo rozpoznać. Z każdą rundą rosną ich zdrowie, szybkość i zasięg wykrywania.");
                     } else if (TipToView == 4) {
                         GS.SetText(DialogDesc,
-                            "There are many items you can find, but most of them usually can be classified either as food, medicine, or weaponary. But there are also utilities, items that have unique abilities. I won't tell you all of them, but the ones that are deserving of attention are: sleeping bags, grappling hooks, flares, outfits, and money. They respectively can be used to: remove all tiredness, creating rope bridges, light your way and warm you, change your stats like health/speed/inventory space, and can be used in trading, when you don't have the item the trader wants.",
-                            "Jest wiele przedmiotów jakie możesz znaleść, jednak większość klasyfikuje się jako jedzenie, lekarstwa, albo uzbrojenie. Jednakże, istnieją także narzędzia, są to przedmioty z wyjątkowymi zastosowaniami. Nie będe mówił o wszystkich, jednak tymi wartymi wspomnienia są: śpiwory, haki mocujące, flary, ubrania, i pieniądze. Mogą one być użyte odpowiednio do: usuwania zmęczenia, tworzenia mostów liniowych, świecenia i ogrzewania, zmiany statystyk takich jak zdrowie/prędkość/ilość miejsc w inwentarzu, oraz mogą być użyte jako środka płatniczego.");
+                            "You can find many items, most of which are food, medicine, or weapons. There are also utility items with unique uses. Some worth mentioning are sleeping bags, grappling hooks, flares, outfits, and money. They can respectively reduce tiredness, create rope bridges, provide light and warmth, change stats such as health, speed, or inventory capacity, and be used for trading when you don't have the item a trader wants.",
+                            "Możesz znaleźć wiele przedmiotów, z których większość to jedzenie, lekarstwa lub broń. Są też przedmioty użytkowe o wyjątkowych zastosowaniach. Warto wspomnieć o śpiworach, hakach, flarach, ubraniach i pieniądzach. Mogą one kolejno zmniejszać zmęczenie, tworzyć mosty linowe, zapewniać światło i ciepło, zmieniać statystyki, takie jak zdrowie, szybkość czy pojemność ekwipunku, a także służyć do handlu, gdy nie masz przedmiotu, którego chce kupić handlarz.");
                     }
                     DialogOptions = new string[] { "BACK", "EXIT", "", "", "", "", "", "" };
                     break;
@@ -1593,9 +1593,9 @@ public class CanvasScript : MonoBehaviour {
                         ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Przetrwaj tą falę! Statystyki hordy:\n" + "Ilość " + RS.HordeVariables[0] + " (" + RS.HordeVariables[1] + " at once), Moc mutantów " + RS.HordeVariables[2] + "%, Ilość specialnych mutantów " + RS.HordeVariables[3] + "%\n");
                 }
                 if (GS.GameModePrefab.x == 1) {
-                    GS.SetText(ITDetails.transform.GetChild(0).GetComponent<Text>(), ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Gather money, ammo, weaponary, and survive as many waves as possible!\n", ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Zbieraj pieniądze, ammunicję, uzbrojenie, i przeżyj jak najwięcej fal!\n");
+                    GS.SetText(ITDetails.transform.GetChild(0).GetComponent<Text>(), ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Gather money and ammo, and survive as many waves as possible!\n", ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Zbieraj pieniądze i amunicję, aby przeżyć jak najwięcej fal!\n");
                 } else {
-                    GS.SetText(ITDetails.transform.GetChild(0).GetComponent<Text>(), ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Gather resources, food, weaponary, and watch out for any possible dangers!\n", ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Zbieraj zasoby, jedzenie, uzbrojenie, oraz uważaj na wszelkie zagrożenia!\n");
+                    GS.SetText(ITDetails.transform.GetChild(0).GetComponent<Text>(), ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Gather resources and food, and watch out for potential dangers!\n", ITDetails.transform.GetChild(0).GetComponent<Text>().text + "- Zbieraj zasoby i jedzenie oraz uważaj na zagrożenia!\n");
                 }
                 // Details
                 // Item Held
@@ -1898,7 +1898,7 @@ public class CanvasScript : MonoBehaviour {
                         EscapedTextes[2].text = GS.SetString("You were hungry, and therefore: ", "Byłeś głodny, przez co:") + "\n";
                         EscapedTextes[2].color = new Color(1f, 0.75f, 0.75f, 1f);
                     } else if(RS.TempStats.GetInt(JType.RoundScore_Hunger) == 1){
-                        EscapedTextes[2].text = GS.SetString("Your food was at normal level.", "Twoje zaspokojenie głodu było na normalnym poziomie.") + "\n";
+                        EscapedTextes[2].text = GS.SetString("Your food level was normal.", "Twój poziom sytości był prawidłowy.") + "\n";
                         EscapedTextes[2].color = new Color(1f, 1f, 0.75f, 1f);
                     } else if(RS.TempStats.GetInt(JType.RoundScore_Hunger) == 2){
                         EscapedTextes[2].text = GS.SetString("You were well fed, and therefore: ", "Byłeś najedzony, przez co:") + "\n";
@@ -1927,9 +1927,9 @@ public class CanvasScript : MonoBehaviour {
                     if(RS.TempStats.Exists(JType.RoundReward_Adrenaline))
                         EscapedTextes[2].text += GS.SetString("+ You were given a full shot of adrenaline, without taking damage", "+ Otrzymałeś pełen zastrzyk adrenaliny, bez utraty zdrowia") + "\n";
                     if(RS.TempStats.Exists(JType.RoundReward_Treasure))
-                        EscapedTextes[2].text += GS.SetString("+ You were given a treasure, usually found in monuments", "+ Otrzymałeś skarb, znajdywalny w monumentach") + "\n";
+                        EscapedTextes[2].text += GS.SetString("+ You were given a treasure, usually found in monuments", "+ Otrzymałeś skarb, który zwykle można znaleźć w monumentach") + "\n";
                     if(RS.TempStats.Exists(JType.RoundReward_Drunk))
-                        EscapedTextes[2].text += GS.SetString("+ You drank a little, and you've gained ", "+ Wypiłeś trochę, i otrzymałeś ") + RS.TempStats.GetInt(JType.RoundReward_Drunk) + GS.SetString("% of drunkeness", "% pijaństwa") + "\n";
+                        EscapedTextes[2].text += GS.SetString("+ You drank a little and gained ", "+ Wypiłeś trochę i zyskałeś ") + RS.TempStats.GetInt(JType.RoundReward_Drunk) + GS.SetString("% drunkenness", "% pijaństwa") + "\n";
                     if(RS.TempStats.Exists(JType.RoundReward_Money))
                         EscapedTextes[2].text += GS.SetString("+ You got ", "+ Dostałeś ") + RS.TempStats.GetInt(JType.RoundReward_Money) + GS.SetString(" money", " pieniędzy") + "\n";
                     if(MainPlayer.Food[0] > MainPlayer.Food[1])
@@ -1941,7 +1941,7 @@ public class CanvasScript : MonoBehaviour {
 
                     string congrats = response switch {
                         0 => GS.SetString("Good job!", "Dobra robota!"),
-                        1 => GS.SetString("Admirable performance!", "Dostateczne wykonanie!"),
+                        1 => GS.SetString("Admirable performance!", "Godny podziwu występ!"),
                         2 => GS.SetString("Congratulations!", "Gratulacje!"),
                         3 => GS.SetString("Cool", "Fajnie"),
                         4 => GS.SetString("But will you escape next time?", "Ale czy podołasz następnym razem?"),
@@ -2598,62 +2598,62 @@ public class CanvasScript : MonoBehaviour {
                     }
                 } else if (What == "Buff") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nSee that icon above your health bar? That's a buff, and it has somekind of effect on you. Hold TAB to know what it does.",
-                        "PORADA\nWidzisz tą ikonkę nad swoim paskiem zdrowia? To jest buff, i wywołuje jakiś efekt na tobie. Przytrzymaj TABULATOR żeby się dowiedzieć co to jest.");
+                        "HINT\nSee that icon above your health bar? That's a buff, and it has some kind of effect on you. Hold TAB to learn what it does.",
+                        "PORADA\nWidzisz tę ikonę nad paskiem zdrowia? To efekt, który wpływa na twoją postać. Przytrzymaj TAB, aby dowiedzieć się więcej.");
                 } else if (What == "Nuke1") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou have 60 seconds before the nuke drop, you should focus on finding an exit. Exit tunels are located on borders of the map.",
-                        "PORADA\nMasz 60 sekun zanim uderzy bomba nuklearna, lepiej żebyś poszukał wyjścia. Tunele ewakuacyjne znajdują się na granicach mapy.");
+                        "HINT\nThe nuke will drop in 60 seconds. Focus on finding an exit; escape tunnels are located along the map's borders.",
+                        "PORADA\nBomba nuklearna spadnie za 60 sekund. Skup się na znalezieniu wyjścia — tunele ewakuacyjne znajdują się przy krawędziach mapy.");
                 } else if (What == "Nuke2") {
                     GS.GetComponent<GameScript>().SetText(HintText,
                         "HINT\nOH CRAP THE NUKE DROPPED, GET TO AN EXIT, NOW!!!",
                         "PORADA\nO CHOLERA, BOMBA WYBUCHŁA, BIEGNIJ DO WYJŚCIA!!!");
                 } else if (What == "Hungry") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYour hunger meter is almost full. Get something to eat, in order to decrease it.",
-                        "PORADA\nTwój poziom głodu jest prawie pełen. Znajdź coś do jedzenia, żeby go zmniejszyć.");
+                        "HINT\nYour hunger meter is almost full. Find something to eat to reduce your hunger.",
+                        "PORADA\nTwój wskaźnik głodu jest prawie pełny. Znajdź coś do jedzenia, aby zmniejszyć głód.");
                 } else if (What == "Starwing") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou are starving. Get something to eat, or else you'll die!",
-                        "PORADA\nTwój poziom głód jest pełen. Znajdź coś do jedzenia, albo umrzesz!");
+                        "HINT\nYou're starving. Find something to eat or you'll die!",
+                        "PORADA\nUmierasz z głodu. Znajdź coś do jedzenia albo zginiesz!");
                 } else if (What == "HordeStart") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nA horde of mutants will appear soon. Explore this map, and find weapons.",
-                        "PORADA\nFala mutantów zaraz się pojawi. Pozwiedzaj tą mapę, i znajdź jakąś broń.");
+                        "HINT\nA horde of mutants will appear soon. Explore the map and find some weapons.",
+                        "PORADA\nWkrótce pojawi się fala mutantów. Zbadaj mapę i znajdź broń.");
                 } else if (What == "Swimming") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou are now swimming underwater. Use WSAD keys to swim and SPACE to swim up. Watch the oxygen meter, if it depletes, you'll begin to lose health!",
-                        "PORADA\nPływasz pod wodą. Używaj klawiszy WSAD do pływania oraz SPACJI do plynięcia do góry. Uważaj na poziom tlenu, jeśli się skończy, zaczniesz tracić zdrowie!");
+                        "HINT\nYou're swimming underwater. Use the WASD keys to swim and SPACE to swim upward. Watch your oxygen meter; when it runs out, you'll start losing health!",
+                        "PORADA\nPływasz pod wodą. Używaj klawiszy WASD, aby pływać, i SPACJI, aby się wynurzyć. Pilnuj poziomu tlenu — gdy go zabraknie, zaczniesz tracić zdrowie!");
                 } else if (What == "MobMutant") {
                     GS.GetComponent<GameScript>().SetText(HintText,
                         "HINT\nLook at the minimap, there are mutants nearby! They'll attack anyone who comes near them. Their power and types vary depending on how many rounds you've played.",
-                        "PORADA\nSpójż na minimapę, w pobliżu znajdują się mutanci! Mutanci atakują każdego kto się do nich zbliży. Ich siła oraz rodzaj, zależą od tego ilości rund.");
+                        "PORADA\nSpójrz na minimapę — w pobliżu są mutanci! Atakują każdego, kto się do nich zbliży. Ich siła i rodzaj zależą od liczby rozegranych rund.");
                 } else if (What == "MobBandit") {
                     GS.GetComponent<GameScript>().SetText(HintText,
                         "HINT\nLook at the minimap, there are bandits nearby! They're hostile, come in groups, are as powerful as you are, and they might carry guns!",
-                        "PORADA\nSpójż na minimapę, w pobliżu znajdują się bandyci! Są wrodzy, podążają w grupach, są równie silni co ty, i mogą posiadać bronie palne!");
+                        "PORADA\nSpójrz na minimapę — w pobliżu są bandyci! Są wrogo nastawieni, poruszają się w grupach i mogą mieć broń palną.");
                 } else if (What == "MobSurvivor") {
                     GS.GetComponent<GameScript>().SetText(HintText,
                         "HINT\nLook at the minimap, there are survivors nearby. They're friendly, and you can talk to them.",
-                        "PORADA\nSpójż na minimapę, w pobliżu znajdują się niedobitkowie. Są przyjaźnie nastawieni, i możesz z nimi rozmawiać.");
+                        "PORADA\nSpójrz na minimapę — w pobliżu są niedobitkowie. Są przyjaźnie nastawieni i możesz z nimi rozmawiać.");
                 } else if (What == "InteractableExit") {
                     if (RS.GetComponent<RoundScript>().RoundTime <= 30f) {
                         GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou found an exit tunel. It allows you to exit this map and move onto the next round.",
-                        "PORADA\nZnalazłeś tunel ewakuacyjny. Możesz wyjść z tej mapy do następnej za pomocą niego.");
+                        "HINT\nYou found an escape tunnel. Use it to leave this map and move on to the next round.",
+                        "PORADA\nZnalazłeś tunel ewakuacyjny. Możesz nim opuścić mapę i przejść do następnej rundy.");
                     } else {
                         GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou found an exit tunel. It allows you to exit this map and move onto the next round. But you still have some time, you don't need to leave just yet.",
-                        "PORADA\nZnalazłeś tunel ewakuacyjny. Możesz wyjść z tej mapy do następnej za pomocą niego. Masz jednak jeszcze trochę czasu, nie musisz się jeszcze ewakuować.");
+                        "HINT\nYou found an escape tunnel. Use it to leave this map and move on to the next round. You still have time, though, so you don't have to leave yet.",
+                        "PORADA\nZnalazłeś tunel ewakuacyjny. Możesz nim opuścić mapę i przejść do następnej rundy. Masz jednak jeszcze trochę czasu, więc nie musisz się spieszyć.");
                     }
                 } else if (What == "Monument") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nYou have found a monument. Monuments contain treasures, but are guarded by heavily armed personel. If you want to raid it, either be prepared, or use your brain.",
-                        "PORADA\nZnalazłeś monument. Monumenty zawierają skarby, ale są chronione przez ciężko uzbrojony personel. Jeśli chcesz dokonać napadu, uzbroj się, albo użyj mózgu.");
+                        "HINT\nYou found a monument. Monuments contain treasures but are guarded by heavily armed personnel. If you want to raid one, be prepared or use your head.",
+                        "PORADA\nZnalazłeś monument. Znajdziesz w nim skarby, ale strzeże go dobrze uzbrojony personel. Jeśli chcesz go splądrować, przygotuj się albo użyj głowy.");
                 } else if (What == "GettingDark") {
                     GS.GetComponent<GameScript>().SetText(HintText,
-                        "HINT\nIt's dusk already, and the next round will be at night. Find somekind of an item that will provide you a light source.",
-                        "PORADA\nJuż nadszedł zmierzch, a następna runda będzie w nocy. Znajdź jakiś przedmiot który posłuży ci za oświetlenie.");
+                        "HINT\nIt's dusk, and the next round will take place at night. Find an item that provides light.",
+                        "PORADA\nNadchodzi zmierzch, a następna runda odbędzie się nocą. Znajdź przedmiot, który zapewni ci światło.");
                 }
                 ClearHint = Mathf.Lerp(5f, 10f, Mathf.Clamp(HintText.text.Length - 50f, 1f, Mathf.Infinity) / 100f);
             }

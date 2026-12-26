@@ -488,7 +488,7 @@ public class NewMenuScript : MonoBehaviour {
                         case "f_GameOver": LoadingTextes[1].text = GS.SetString("End results menu", "Menu wyników końcowych"); break;
                         case "f_EscapeMap": LoadingTextes[1].text = GS.SetString("Next round", "Następnej rundy"); break;
                         case "f_ResetMap": LoadingTextes[1].text = GS.SetString("Technical difficulties, please stand by", "Problemy techniczne, prosimy zaczekać"); break;
-                        case "f_MainMenu": LoadingTextes[1].text = GS.SetString("Main menu", "Main menu"); break;
+                        case "f_MainMenu": LoadingTextes[1].text = GS.SetString("Main menu", "Menu główne"); break;
                         case "f_StartGame": LoadingTextes[1].text = GS.SetString("Starting a new game", "Tworzenie nowej gry"); break;
                         case "f_LoadGame": LoadingTextes[1].text = GS.SetString("Loading game", "Wczytywanie gry"); break;
                         default: LoadingTextes[1].text = ""; break;
@@ -739,15 +739,15 @@ public class NewMenuScript : MonoBehaviour {
                     WarningAddData = new string[]{
                         "Default",
                         GS.SetString("MODE NOT AVAILABLE", "TRYB NIE DOSTĘPNY"),
-                        GS.SetString("The Horde mode is not available for the public test - it is still being worked on", "Tryb Hordy jest nie dostępny w teście publicznym - jest w trakcie prac"),
+                        GS.SetString("Horde mode is not available in the public test; it is still in development.", "Tryb hordy nie jest dostępny w publicznym teście, ponieważ nadal jest w produkcji."),
                         "",
                         "OK"};
                     break;
-                case "PTwarning":
+                case "PTwarning": // TODO MIGHT UPDATE WARNING FOR 1.1
                     WarningAddData = new string[]{
                         "Default",
                         GS.SetString("WELCOME TO THE PUBLIC TEST!", "WITAMY W TEŚCIE PUBLICZNYM!"),
-                        GS.SetString("Hope you’ve read the warning at the beginning. If you have any feedback, feel free to post in on game’s main page.\n\nIf it’s your first time playing, you might want to use the ‘Survival Manual’. It was written a long time ago, and I was visibly tired when making it – but the information still might be of some use (note: I will rewrite the entirety of it, just not now).\n\nI think that’s all, enjoy the preview!", "Mam nadzieję że przeczytaliście ostrzeżenie. Jeżeli macie jakiś feedback, możecie go wysłać na stronie z grą.\n\nJeśli jest to wasz pierwszy raz, możecie użyć ‘Poradnika Przetrwania’. Został napisany szmat czasu temu, i widocznie byłem zmęczony w trakcie pracy – jednak informacje mogą się wciąż przydać (notka: napiszę całość od początku, tylko nie teraz).\n\nTo chyba wszystko, miłej zabawy!"),
+                        GS.SetString("I hope you read the warning at the beginning. If you have any feedback, feel free to post it on the game's main page.\n\nIf this is your first time playing, you might want to read the 'Survival Manual'. It was written a long time ago, and I was visibly tired while working on it, but the information might still be useful (note: I plan to rewrite it, just not now).\n\nI think that's all. Enjoy the preview!", "Mam nadzieję, że przeczytaliście ostrzeżenie. Jeśli macie uwagi, możecie je opublikować na głównej stronie gry.\n\nJeśli gracie po raz pierwszy, zajrzyjcie do „Podręcznika przetrwania”. Powstał dawno temu, a podczas jego pisania byłem wyraźnie zmęczony, ale zawarte w nim informacje mogą się przydać (uwaga: planuję napisać go od nowa, ale nie teraz).\n\nTo chyba wszystko. Miłej zabawy!"),
                         "",
                         "OK"};
                     break;
@@ -965,7 +965,7 @@ public class NewMenuScript : MonoBehaviour {
                                 CurrentWindow = "Options";
                             break;
                         case "Credits":
-                            MB.GetChild(0).GetComponent<Text>().text = GS.SetString("Credits", "Lista płac");
+                            MB.GetChild(0).GetComponent<Text>().text = GS.SetString("Credits", "Twórcy");
                             if(MB.GetComponent<ButtonScript>().IsHovering && Input.GetMouseButtonDown(0) && intActive<=0f)
                                 CurrentWindow = "Credits";
                             break;
@@ -985,7 +985,7 @@ public class NewMenuScript : MonoBehaviour {
                                 CurrentWindow = "Records";
                             break;
                         case "LoadGame":
-                            MB.GetChild(0).GetComponent<Text>().text = GS.SetString("Game files", "Zapiski gier");
+                            MB.GetChild(0).GetComponent<Text>().text = GS.SetString("Game files", "Pliki zapisów");
                             if(MB.GetComponent<ButtonScript>().IsHovering && Input.GetMouseButtonDown(0) && intActive<=0f)
                                 CurrentWindow = "LoadGame";
                             break;
@@ -1557,7 +1557,7 @@ public class NewMenuScript : MonoBehaviour {
                             }
 
 
-                        string[] GameModes = {GS.SetString("Classic", "Klasyczny"), GS.SetString("Horde", "Horda"), GS.SetString("Casual", "Swobodny")};
+                        string[] GameModes = {GS.SetString("Classic", "Klasyczny"), GS.SetString("Horde", "Horda"), GS.SetString("Casual", "Niedzielny")};
                         string[] DiffLevels = {GS.SetString("Easy", "Łatwy"), GS.SetString("Normal", "Normalny"), GS.SetString("Hard", "Trudny"), GS.SetString("Very hard", "Bardzo trudny"), GS.SetString("HARDCORE", "HARDKOROWY")};
                         JClass SaveSettings = ListOfSaveFiles[SelectedFile].RoundSettings;
                         int[] MD = {SaveSettings.GetInt(JType.RoundSettings_GameMode), SaveSettings.GetInt(JType.RoundSettings_Difficulty)};
@@ -1608,7 +1608,7 @@ public class NewMenuScript : MonoBehaviour {
                                     string[] GameModeDESCs = {
                                             GS.SetString("CLASSIC\nLeap from one map to another, to avoid nukes. Gather resources, and keep yourself fed!", "TRYB KLASYCZNY\nSkacz z mapy na mapę, by unikać bomb atomowych. Zbieraj zasoby, i jedz coś po drodze!"), 
                                             GS.SetString("HORDE\nDefend your position from oncoming hordes of mutants. Don't worry about food and other resources, just shoot the mutants!", "HORDA\nBroń swojej pozycji przed hordami mutantów. Nie przejmuj się jedzeniem i zasobami, tylko mordowaniem mutantów!"), 
-                                            GS.SetString("CASUAL\nSame as classic, albeit simplified. There's no hunger, enemies are easier to kill, and other mechanics have been simplified aswell.", "TRYB NIEDZIELNY\nTaki jak klasyczny, tylko uproszczony. Nie ma głodu, wrogowie są łatwiejsi, i inne mechaniki również zostały uproszczone.")
+                                            GS.SetString("CASUAL\nLike classic mode, but simplified. There's no hunger, enemies are easier to kill, and other mechanics have been simplified as well.", "TRYB NIEDZIELNY\nPodobny do klasycznego, ale uproszczony. Nie ma głodu, wrogowie są łatwiejsi, a pozostałe mechaniki również zostały uproszczone.")
                                         };
                                     GMimage.transform.GetChild(0).GetComponent<Text>().text = GameModeDESCs[GMintegers[0]];
                                     GMtext.text = GS.SetString("Game mode: ", "Tryb gry: ") + GameModes[GMintegers[0]];
@@ -1626,7 +1626,7 @@ public class NewMenuScript : MonoBehaviour {
                                     GMtext.text = GS.SetString("Difficulty level: ", "Poziom trudności: ") + DiffLevels[GMintegers[1]];
 
                                     if (GMoptions[sb].GetComponent<ButtonScript>().IsSelected) {
-                                        PGdesc.text = GS.SetString("Difficulty level\nDetermines the lenght of rounds, rate at which terrain deteriorates, the amount of damage you take, and much more.", "Poziom trudności\nOdpowiada za długość rund, prędkości degradacji środowiska, ilości obrażeń otrzymywanych przez ciebie, i wiele innych.");
+                                        PGdesc.text = GS.SetString("Difficulty level\nDetermines round length, how quickly terrain deteriorates, how much damage you take, and much more.", "Poziom trudności\nWpływa na długość rund, tempo degradacji terenu, otrzymywane obrażenia i wiele innych elementów.");
                                         if(Input.GetMouseButtonDown(0)) GMintegers[1] = (GMintegers[1] + 1)%5;
                                     }
                                     break;
@@ -1747,7 +1747,7 @@ public class NewMenuScript : MonoBehaviour {
             // Stages
             string[] RoundTypeName = {
                 GS.SetString(" round", " rundy"), GS.SetString(" wave", " fali"), GS.SetString(" casual round", " rundy"),
-                GS.SetString(" rounds", " rund"), GS.SetString(" waves", " fal"), GS.SetString(" casual rounds", " swobodnych rund"),};
+                GS.SetString(" rounds", " rund"), GS.SetString(" waves", " fal"), GS.SetString(" casual rounds", " niedzielnych rund"),};
             switch(CheckoutStage){
                 case 0:
                     // Preparations
@@ -2750,7 +2750,7 @@ public class NewMenuScript : MonoBehaviour {
             // Input Functioning
             switch(InputTopic){
                 case "KeyBind":
-                    InputInfo.text = GS.SetString("CHANGE KEYBIND\nPress any key to bind that action to it\npress ESCAPE to cancel, or BACKSPACE to clear", "PRZYPISYWANIE KLAWISZA\nNaciśnij dowolny przycisk, ażeby go przypisać do danej akcji\nnaciśnij ESCAPE żeby to anulować, lub BACKSPACE żeby wycziścić przypisanie");
+                    InputInfo.text = GS.SetString("CHANGE KEYBIND\nPress any key to bind it to this action.\nPress ESCAPE to cancel or BACKSPACE to clear the binding.", "PRZYPISYWANIE KLAWISZA\nNaciśnij dowolny klawisz, aby przypisać go do tej akcji.\nNaciśnij ESCAPE, aby anulować, lub BACKSPACE, aby usunąć przypisanie.");
                     if(Input.GetKeyDown(KeyCode.Escape)){
                         InputTopic = InputSubject = "";
                     } else if(Input.GetKeyDown(KeyCode.Backspace)){
@@ -2765,7 +2765,7 @@ public class NewMenuScript : MonoBehaviour {
                     Focused = GS.SetString("> AWAITING INPUT <", "> NACIŚNIJ COŚ <");
                     break;
                 case "Filename":
-                    InputInfo.text = GS.SetString("CHANGE FILENAME\nUse only letters, numbers, spaces, and maybe a few of special signs.\npress ENTER to accept, or ESCAPE to cancel", "ZMIANA NAZWY PLIKU\nMożesz korzystać tylko z liter, cyfr, spacji, i może tam kilku znaków specjalnych\nnaciśnij ENTER żeby to zaakceptować, lub ESCAPE żeby to anulować");
+                    InputInfo.text = GS.SetString("CHANGE FILENAME\nUse only letters, numbers, spaces, and a few special characters.\nPress ENTER to accept or ESCAPE to cancel.", "ZMIANA NAZWY PLIKU\nMożesz używać tylko liter, cyfr, spacji i kilku znaków specjalnych.\nNaciśnij ENTER, aby zatwierdzić, lub ESCAPE, aby anulować.");
                     InputSubject = InputInput.text;
 
                     if(Input.GetKeyDown(KeyCode.Return)){
@@ -2778,7 +2778,7 @@ public class NewMenuScript : MonoBehaviour {
                     }
                     break;
                 case "Fileseed":
-                    InputInfo.text = GS.SetString("CHANGE SEED\nUse only numbers.\npress ENTER to accept, or ESCAPE to cancel", "ZMIANA NAZWY PLIKU\nMożesz korzystać tylko z cyfr.\nnaciśnij ENTER żeby to zaakceptować, lub ESCAPE żeby to anulować");
+                    InputInfo.text = GS.SetString("CHANGE SEED\nUse numbers only.\nPress ENTER to accept or ESCAPE to cancel.", "ZMIANA ZIARNA\nUżywaj tylko cyfr.\nNaciśnij ENTER, aby zatwierdzić, lub ESCAPE, aby anulować.");
                     InputSubject = InputInput.text;
 
                     if(Input.GetKeyDown(KeyCode.Return)){
@@ -2787,7 +2787,7 @@ public class NewMenuScript : MonoBehaviour {
                         if (int.TryParse(InputSubject, out int seed))
                             GMintegers[4] = seed;
                         else
-                            Pop(GS.SetString("Invalid input - numbers only", "Nieprawidłowy wpis - używaj tylko cyfer"), "Error");
+                            Pop(GS.SetString("Invalid input - numbers only", "Nieprawidłowe dane - używaj tylko cyfr"), "Error");
 
                         InputSubject = "";
                     } else if(Input.GetKeyDown(KeyCode.Escape)){
@@ -2795,7 +2795,7 @@ public class NewMenuScript : MonoBehaviour {
                     }
                     break;
                 case "ChangeProfileName":
-                    InputInfo.text = GS.SetString("CHANGE PROFILE NAME\nUse only letters, numbers, spaces, and maybe a few of special signs.\npress ENTER to accept, or ESCAPE to cancel", "ZMIANA NAZWY PROFILU\nMożesz korzystać tylko z liter, cyfr, spacji, i może tam kilku znaków specjalnych\nnaciśnij ENTER żeby to zaakceptować, lub ESCAPE żeby to anulować");
+                    InputInfo.text = GS.SetString("CHANGE PROFILE NAME\nUse only letters, numbers, spaces, and a few special characters.\nPress ENTER to accept or ESCAPE to cancel.", "ZMIANA NAZWY PROFILU\nMożesz używać tylko liter, cyfr, spacji i kilku znaków specjalnych.\nNaciśnij ENTER, aby zatwierdzić, lub ESCAPE, aby anulować.");
                     InputSubject = InputInput.text;
 
                     if(Input.GetKeyDown(KeyCode.Return)){
@@ -2808,7 +2808,7 @@ public class NewMenuScript : MonoBehaviour {
                     }
                     break;
                 case "NewProfile":
-                    InputInfo.text = GS.SetString("CREATING NEW PROFILE\nType in the name of the new profile, in order to create it.\npress ENTER to create the profile, or ESCAPE to cancel", "TWORZENIE NOWEGO PROFILU\nWpisz nazwę nowego profilu, ażeby go utworzyć\nnaciśnij ENTER żeby to zaakceptować, lub ESCAPE żeby to anulować");
+                    InputInfo.text = GS.SetString("CREATE NEW PROFILE\nEnter a name for the new profile.\nPress ENTER to create it or ESCAPE to cancel.", "TWORZENIE NOWEGO PROFILU\nWpisz nazwę nowego profilu.\nNaciśnij ENTER, aby go utworzyć, lub ESCAPE, aby anulować.");
                     InputSubject = InputInput.text;
 
                     if(Input.GetKeyDown(KeyCode.Return)){

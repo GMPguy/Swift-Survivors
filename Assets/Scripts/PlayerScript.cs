@@ -2279,14 +2279,14 @@ public class PlayerScript : MonoBehaviour {
                             FlashColor = new Color32(128, 255, 0, 155);
                             break;
                         case 73:
-                            FoodName = GS.SetString("Preztel", "Precla");
+                            FoodName = GS.SetString("Pretzel", "Precla");
                             DrinkOrWhat = 0;
                             HungerToAddSub = 60f;
                             FoodColor = new Color32(204, 148, 109, 255);
                             FlashColor = new Color32(128, 255, 0, 155);
                             break;
                         case 74:
-                            FoodName = GS.SetString("Cheeseburger", "Chesseburgera");
+                            FoodName = GS.SetString("Cheeseburger", "Cheeseburgera");
                             DrinkOrWhat = 0;
                             HungerToAddSub = 120f;
                             FoodColor = new Color32(255, 155, 0, 255);
@@ -2328,7 +2328,7 @@ public class PlayerScript : MonoBehaviour {
                             FlashColor = new Color32(128, 255, 0, 155);
                             break;
                         case 79:
-                            FoodName = GS.SetString("Cola", "Kolę");
+                            FoodName = GS.SetString("Cola", "Colę");
                             ConsumeAnimation = "Drink";
                             DrinkOrWhat = 1;
                             HydrationToAdd = 30f;
@@ -2400,7 +2400,7 @@ public class PlayerScript : MonoBehaviour {
                             FlashColor = new Color32(0, 255, 0, 155);
                             break;
                         case 117:
-                            FoodName = GS.SetString("Salmon", "Łosośa");
+                            FoodName = GS.SetString("Salmon", "Łososia");
                             DrinkOrWhat = 0;
                             HungerToAddSub = 120f;
                             FoodColor = new Color32(216, 224, 234, 0);
@@ -2724,10 +2724,10 @@ public class PlayerScript : MonoBehaviour {
                         // Left overs from food
                         if (LeftOver != null && Random.Range(0f, 1f) < LeftOverChance) {
                             InvGet(LeftOver, 0);
-                            MessageAboutIt = GS.SetString("Left over ", "Pozostał");
+                            MessageAboutIt = GS.SetString("Leftover: ", "Pozostałość: ");
                             MessageAboutIt += LeftOver.GetInt(JType.ID) switch {
-                                173 => GS.SetString("an empty bottle", "a pusta butelka"),
-                                174 => GS.SetString("an empty can", "a pusta puszka"),
+                                173 => GS.SetString("an empty bottle", "pusta butelka"),
+                                174 => GS.SetString("an empty can", "pusta puszka"),
                                 _ => ""
                             };
                             GS.Mess(MessageAboutIt, "Good");
@@ -5072,7 +5072,7 @@ public class PlayerScript : MonoBehaviour {
                 } else if (DamageType == "Hot") {
                     KilledBy = GS.SetString("You died due to heat stroke.", "Dostałeś udaru cieplnego.");
                 } else if (DamageType == "Fire") {
-                    KilledBy = GS.SetString("You've burnt down.", "Spaliłeś się.");
+                    KilledBy = GS.SetString("You burned to death.", "Spaliłeś się.");
                 } else if (DamageType == "Overdose") {
                     KilledBy = GS.SetString("You died due to overdose.", "Umarłeś z przedawkowania.");
                 } else if (DamageType == "Drowning") {

@@ -1463,12 +1463,12 @@ public class GameScript : MonoBehaviour {
                 new JClass (79, JTemplate.BasicItemStackable)
             ),
             new(this, new string[]{"Beer", "Piwo"},
-                new string[]{"A bottle of fermented wheat water. Drinking will result in 15 seconds of drunkeness", "Butleka z fermentowanym sokiem z przenicy. Wypicie spowoduje 15 sekund upicia."},
+                new string[]{"A bottle of fermented wheat drink. Drinking it causes 15 seconds of drunkenness.", "Butelka fermentowanego napoju pszennego. Wypicie go powoduje 15 sekund upojenia."},
                 new JClass (80, JTemplate.BasicItemStackable),
                 new (10f, 100f, 0f)
             ),
             new(this, new string[]{"Vodka", "Wódka"},
-                new string[]{"A bottle of fermented potato water. Drinking will result in 45 seconds of drunkeness", "Butelka z fermentowaną wodą z ziemniaków. Wypicie spowoduje 45 sekund upicia."},
+                new string[]{"A bottle of fermented potato drink. Drinking it causes 45 seconds of drunkenness.", "Butelka fermentowanego napoju ziemniaczanego. Wypicie go powoduje 45 sekund upojenia."},
                 new JClass (81, JTemplate.BasicItemStackable),
                 new (10f, 100f, 0f)
             ),
@@ -1983,7 +1983,7 @@ public class GameScript : MonoBehaviour {
                 new (5f, 0f, 0f)
             ),
             new(this, new string[]{"Cheap wine", "Tanie wino"},
-                new string[]{"Château de Jabol, year 2005. Drinking will result in 30 seconds of drunkeness. Contains sulfites.", "Château de Jabol, rocznik 2005. Wypicie spowoduje 30 sekund upicia. Zawiera siarczyny."},
+                new string[]{"Château de Jabol, 2005 vintage. Drinking it causes 30 seconds of drunkenness. Contains sulfites.", "Château de Jabol, rocznik 2005. Wypicie powoduje 30 sekund upojenia. Zawiera siarczyny."},
                 new JClass (165, JTemplate.BasicItemStackable)
             ),
             new(this, new string[]{"Raw meat", "Surowe mięso"},
@@ -2447,7 +2447,7 @@ public class GameScript : MonoBehaviour {
                 Result = SetString("Treasures found: ", "Znalezione skarby: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_ItemsUnderwaterFound:
-                Result = SetString("Items found underwater: ", "Znalezione pod wodą przedmioty: ") + ((JInt) stat).Value;
+                Result = SetString("Items found while underwater: ", "Przedmioty znalezione pod wodą: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_ObjectsDestroyed:
                 Result = SetString("Objects destroyed: ", "Zniszczono obiektów: ") + ((JInt) stat).Value;
@@ -2459,7 +2459,7 @@ public class GameScript : MonoBehaviour {
                 Result = SetString("Chests opened: ", "Otwarto skrzyń: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_PickedLocks:
-                Result = SetString("Picked locks: ", "Otwarto wytrychem: ") + ((JInt) stat).Value;
+                Result = SetString("Locks picked: ", "Zamki otwarte wytrychem: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_Killed:
                 Result = SetString("Killed: ", "Zabitych: ") + ((JInt) stat).Value;
@@ -2483,49 +2483,49 @@ public class GameScript : MonoBehaviour {
                 Result = SetString("Damage dealt: ", "Zadanych obrażeń: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_MapDiscovered:
-                Result = SetString("Map discovered: ", "Odkrycie mapy: ") + ((JInt) stat).Value;
+                Result = SetString("Map discovered: ", "Odkryte fragmenty mapy: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_SurvivedTime:
-                Result = SetString("Survived time: ", "Przetrwany czas:") + SecondsToTime(((JInt) stat).Value);
+                Result = SetString("Time survived: ", "Czas przetrwania: ") + SecondsToTime(((JInt) stat).Value);
                 break;
             case JType.Stats_TotalRounds:
-                Result = SetString("Total amount of rounds: ", "Całkowita liczba przetrwanych rund: ") + ((JInt) stat).Value;
+                Result = SetString("Total rounds: ", "Łączna liczba rund: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_TotalCasualRounds:
-                Result = SetString("Total amount of rounds in casual mode: ", "Całkowita liczba przetrwanych rund w trybie swobodnym: ") + ((JInt) stat).Value;
+                Result = SetString("Rounds survived in casual mode: ", "Rundy przetrwane w trybie niedzielnym: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_TotalWaves:
-                Result = SetString("Total amount of horde waves: ", "Całkowita liczba przetrwanych fal hordy: ") + ((JInt) stat).Value;
+                Result = SetString("Total horde waves: ", "Łączna liczba fal hordy: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_TotalScore:
-                Result = SetString("Total amount of gained score: ", "Suma uzbieranych wyników: ") + ((JInt) stat).Value;
+                Result = SetString("Total score: ", "Łączny wynik: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_HighestScore:
-                Result = SetString("The highest score: ", "Najwyższy wynik: ") + ((JInt) stat).Value;
+                Result = SetString("Highest score: ", "Najwyższy wynik: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_MostRounds:
                 Result = SetString("Most rounds in a row: ", "Najwięcej przeżytych rund: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_MostCasualRounds:
-                Result = SetString("Most rounds in a row, in casual mode: ", "Najwięcej przeżytych rund, w trybie swobodnym: ") + ((JInt) stat).Value;
+                Result = SetString("Most rounds in a row in casual mode: ", "Najwięcej przeżytych rund w trybie niedzielnym: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_MostWaves:
                 Result = SetString("Most horde waves in a row: ", "Najwięcej przeżytych fal hordy: ") + ((JInt) stat).Value;
                 break;
             case JType.Stats_LongestSurvivedTime:
-                Result = SetString("Longest time survived: ", "Najdłuższy czas przetrwany:") + SecondsToTime(((JInt) stat).Value);
+                Result = SetString("Longest survival time: ", "Najdłuższy czas przetrwania: ") + SecondsToTime(((JInt) stat).Value);
                 break;
             case JType.RoundSettings_ProfileDependance:
-                Result = SetString("Profile independent - those stats won't be saved", "Niezależne od profilu - te statystyki nie zostaną zapisane");
+                Result = SetString("Profile-independent; these stats won't be saved", "Niezależne od profilu; te statystyki nie zostaną zapisane");
                 break;
             case JType.RoundScore_Stats_TreasuresSold:
                 Result = SetString("Treasures sold: ", "Sprzedane skarby: ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_TradeBuy:
-                Result = SetString("Trades (items bought): ", "Handle (kupiono): ") + ((JInt) stat).Value;
+                Result = SetString("Trades (items bought): ", "Transakcje (kupione przedmioty): ") + ((JInt) stat).Value;
                 break;
             case JType.RoundScore_Stats_TradeSell:
-                Result = SetString("Trades (items sold): ", "Handle (sprzedano): ") + ((JInt) stat).Value;
+                Result = SetString("Trades (items sold): ", "Transakcje (sprzedane przedmioty): ") + ((JInt) stat).Value;
                 break;
             case JType.RoundReward_Adrenaline: case JType.RoundReward_Drunk: case JType.RoundReward_Healed: case JType.RoundReward_Item: case JType.RoundReward_Money: case JType.RoundReward_Treasure:
             case JType.RoundPunishment_Damaged: case JType.RoundPunishment_Dirty: case JType.RoundPunishment_ItemLost: case JType.RoundPunishment_NoAmmo: case JType.RoundPunishment_Tired: case JType.RoundPunishment_Wet:
