@@ -416,6 +416,8 @@ public enum JType {
     Profile_Achievement_Carp,
     Profile_Achievement_Garbage,
     Profile_Achievement_Npc,
+    Profile_Achievement_Crafted,
+    Profile_Achievement_Builded,
     Profile_Achievement_Completed,
     HealthCurrent,
     HealthMaximum,

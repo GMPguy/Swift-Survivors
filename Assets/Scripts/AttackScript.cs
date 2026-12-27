@@ -1142,6 +1142,7 @@ public class AttackScript : MonoBehaviour {
                     } else if (GunName == "Bouquet" && Chance < 25) {
                         Attacker.GetComponent<PlayerScript>().InvGet(WchichItemWasHeld, 1);
                         MS.React("Bouquet", 4f, this.transform.position);
+                        GS.PS.AchProg("Ach_Friendship", -1);
                     } else if (GunName == "Prod") {
                         MS.React("Shocked", 4f, this.transform.position);
                     }

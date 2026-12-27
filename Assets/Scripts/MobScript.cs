@@ -1365,6 +1365,11 @@ public class MobScript : MonoBehaviour {
                                 GS.PS.AchProg("Ach_Murderer", -1);
                             if(Ach_Headshot == 3) 
                                 GS.PS.AchProg("Ach_Headshot", -1);
+                            if (ClassOfMob == "Liquidator") {
+                                leadAggresor.GetComponent<PlayerScript>().Ach_Liquidators += 1;
+                                if (leadAggresor.GetComponent<PlayerScript>().Ach_Liquidators >= 6)
+                                    GS.PS.AchProg("Ach_Liquidators", -1);
+                            }
                         }
                     }
                 }

@@ -29,7 +29,9 @@ public class PlayerScript : MonoBehaviour {
     public JClass[] Equipment; // ct for category, tr for turn on/off
     public int CurrentItemHeld = 0;
     public int MaxInventorySlots = 4;
+    // Achievement stuff
     float Ach_Umbrella = 0f;
+    public int Ach_Liquidators = 0;
     // Inventory
     // Building
     public string currBuild = "";
@@ -4328,6 +4330,8 @@ public class PlayerScript : MonoBehaviour {
                                             scans.Add(ScanItem);
                                 }
 
+                                // TODO: add plant and chest scans
+
                                 for (int spawnScan = 0; spawnScan < scans.Count; spawnScan++) {
                                     GameObject CreateScan = Instantiate(ScannersScan) as GameObject;
                                     CreateScan.transform.position = Scanner.transform.GetChild(1).position;
@@ -4696,6 +4700,8 @@ public class PlayerScript : MonoBehaviour {
                 CantUseItem = 0.5f;
                 InvGet(CurrentItemHeld, 1);
                 currBuild = "";
+
+                GS.PS.AchProg("Ach_Engineer", 0, ("vbuild_", 1));
             }
         } else {
             objBuild.gameObject.SetActive(false);

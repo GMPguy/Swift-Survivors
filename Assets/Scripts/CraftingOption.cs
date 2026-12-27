@@ -16,6 +16,8 @@ public class CraftingOption : MonoBehaviour {
     public JClass[] TheResources;
     public string Special;
     public float[] CraftingTime = new float[] { 1f, 0f }; // Actuall, current
+
+    public string AchievementSpecial;
     // For Button
     public GameObject COIcon;
     public GameObject[] COResIcons;
@@ -166,6 +168,10 @@ public class CraftingOption : MonoBehaviour {
                             foreach (JClass SpawnItem in Results) {
                                 MainPlayer.InvGet(SpawnItem, 0);
                             }
+
+                            GS.PS.AchProg("Ach_Engineer", 0, ("vcraft_", 1));
+                            if (AchievementSpecial != "")
+                                GS.PS.AchProg(AchievementSpecial, -1);
 
                             MainCanvas.SetCraftOptions();
                         }

@@ -280,6 +280,11 @@ public class ProfileScript : MonoBehaviour{
                 AddItem("Ach_UnderwaterTreasure", "Achievements", "Achievements", 0, "va_5;"); // Works
                 AddItem("Ach_EmergencyFlare", "Achievements", "Achievements", 0, "va_1;"); // Works
                 AddItem("Ach_Shanked", "Achievements", "Achievements", 0, "va_1;"); //
+
+                AddItem("Ach_Herbalist", "Achievements", "Achievements", 0, "va_10;"); // Works?
+                AddItem("Ach_Friendship", "Achievements", "Achievements", 0, "va_5;"); // Works?
+                AddItem("Ach_Liquidators", "Achievements", "Achievements", 0, "va_1;"); // Works?
+                AddItem("Ach_Engineer", "Achievements", "Achievements", 0, "va_1;vcraft_0;vbuild_0;"); // Works?
                 return "";
             case "Save":
                 return "";
@@ -303,10 +308,14 @@ public class ProfileScript : MonoBehaviour{
                             if(Achievements[ap].GetInt(JType.Profile_Achievement_Carp) == 1 && Achievements[ap].GetInt(JType.Profile_Achievement_Garbage) == 1 && Achievements[ap].GetInt(JType.Profile_Achievement_Npc) == 1) 
                                 AchProg("Ach_Fisherman", -1);
                             break;
+                        case "Ach_Engineer":
+                            if(Achievements[ap].GetInt(JType.Profile_Achievement_Crafted) >= 15 && Achievements[ap].GetInt(JType.Profile_Achievement_Builded) >= 15) 
+                                AchProg("Ach_Engineer", -1);
+                            break;
                     }
-                } else if(Achievements[ap].GetInt(JType.Profile_Achievement_Progress) > 0){
+                } else if (Achievements[ap].GetInt(JType.Profile_Achievement_Progress) > 0){
                     Achievements[ap].SetInt(JType.Profile_Achievement_Progress, scValue, Maths.Add);
-                    if(Achievements[ap].GetInt(JType.Profile_Achievement_Progress) <= 0){
+                    if (Achievements[ap].GetInt(JType.Profile_Achievement_Progress) <= 0){
                         Achievements[ap].SetInt(JType.Profile_Achievement_Completed, 1);
                         GameObject.Find("_NewMenu").GetComponent<NewMenuScript>().PopupQueue.Add("type_Achievement;achname_" + achName);
                     }
@@ -338,6 +347,9 @@ public class ProfileScript : MonoBehaviour{
             case "vcarp_": achievement.SetInt(JType.Profile_Achievement_Carp, value); break;
             case "vgarbage_": achievement.SetInt(JType.Profile_Achievement_Garbage, value); break;
             case "vnpc_": achievement.SetInt(JType.Profile_Achievement_Npc, value); break;
+
+            case "vcraft_": achievement.SetInt(JType.Profile_Achievement_Crafted, value); break;
+            case "vbuild_": achievement.SetInt(JType.Profile_Achievement_Builded, value); break;
         }
     }
 
@@ -360,6 +372,10 @@ public class ProfileScript : MonoBehaviour{
                 item.SetInt(JType.Profile_Achievement_Garbage, int.Parse(value.Substring(9)));
             else if(value.StartsWith("vnpc_")) 
                 item.SetInt(JType.Profile_Achievement_Npc, int.Parse(value.Substring(5)));
+            else if(value.StartsWith("vcraft_")) 
+                item.SetInt(JType.Profile_Achievement_Crafted, int.Parse(value.Substring(7)));
+            else if(value.StartsWith("vbuild_")) 
+                item.SetInt(JType.Profile_Achievement_Builded, int.Parse(value.Substring(7)));
         }
         return item;
     }
@@ -561,6 +577,10 @@ public class ProfileScript : MonoBehaviour{
             case "Ach_UnderwaterTreasure": return GS.SetString("Underwater treasures", "Podwodne skarby");
             case "Ach_EmergencyFlare": return GS.SetString("Emergency flare", "Flara awaryjna");
             case "Ach_Shanked": return GS.SetString("Shanked", "Shanked");
+            case "Ach_Herbalist": return GS.SetString("Herbalist", "Zielarz");
+            case "Ach_Friendship": return GS.SetString("Friendship", "Przyjaciele");
+            case "Ach_Liquidators": return GS.SetString("Invincible", "Niezwyciężony");
+            case "Ach_Engineer": return GS.SetString("Engineer", "Inżynier");
 
             default: return "";
         }
@@ -777,6 +797,38 @@ public class ProfileScript : MonoBehaviour{
                 return achDesc + GS.SetString(
                     "\n\n- Get drunk\n- Kill someone with 1 hit using a knife",
                     "\n\n- Upij się\n- Zabij kogoś 1 uderzeniem noża");
+            case "Ach_Herbalist-A":
+                return GS.SetString(
+                    "Everyone can pick up flowers, but only skilled survivalists can use them to their fullest potential.\n\n- Craft 10 items from harvested plants",
+                    "Każdy potrafi zbierać kwiatki, ale tylko profesjonaliści potrafią używać ich w pełni ich możliwości.\n\n- Stwórz 10 przedmiotów z zebranych roślin");
+            case "Ach_Herbalist-B":
+                return achDesc + GS.SetString(
+                    "\n\n- Craft 10 items from harvested plants",
+                    "\n\n- Stwórz 10 przedmiotów z zebranych roślin");
+            case "Ach_Friendship-A":
+                return GS.SetString(
+                    "The true swift survivors were the friends we made along the way.\n\n- Give bouquet to 5 bandits",
+                    "Prawdziwymi niedobitkami są przyjaciele których spotkaliśmy na drodze.\n\n- Przekaż bukiety 5 bandytom");
+            case "Ach_Friendship-B":
+                return achDesc + GS.SetString(
+                    "\n\n- Give bouquet to 5 bandits",
+                    "\n\n- Przekaż bukiety 5 bandytom");
+            case "Ach_Invincible-A":
+                return GS.SetString(
+                    "You don't fear death, you actively chase it. Even better: you are death incarnate!\n\n- Kill 6 liquidators in one playthrough",
+                    "Nie boisz się śmierci, ty ganiasz za nią. Jeszcze lepiej: to ty jesteś śmiercią!\n\n- Zabij 6 likwidatorów w jednej grze");
+            case "Ach_Invincible-B":
+                return achDesc + GS.SetString(
+                    "\n\n- Kill 5 liquidators in one round",
+                    "\n\n- Zabij 5 likwidatorów w jednej rundzie");
+            case "Ach_Engineer-A":
+                return achDesc + GS.SetString(
+                    "... with epic skill and epic gear. Trust me, I'm an engineer! Oh shi...\n\n- Craft 15 items\n- Place 15 buildings",
+                    "... z epickim skillem I gearem. Zaufaj mi, jestem inżynierem! O cie chu...\n\n- Stwórz 15 przedmiotów\n- Postaw 15 budowli");
+            case "Ach_Engineer-B":
+                return achDesc + GS.SetString(
+                    "\n\n- Craft 15 items\n- Place 15 buildings",
+                    "\n\n- Stwórz 15 przedmiotów\n- Postaw 15 budowli");
 
             default:
                 return "";
