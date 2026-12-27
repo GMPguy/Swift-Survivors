@@ -1917,7 +1917,7 @@ public class CanvasScript : MonoBehaviour {
                     if(RS.TempStats.Exists(JType.RoundPunishment_Damaged))
                         EscapedTextes[2].text += GS.SetString("- You lost ", "- Straciłeś ") + RS.TempStats.GetInt(JType.RoundPunishment_Damaged) + GS.SetString(" points of health", " punktów życia") + "\n";
                     if(RS.TempStats.Exists(JType.RoundPunishment_NoAmmo))
-                        EscapedTextes[2].text += GS.SetString("- All variables of your items, have been set to zero", "- Wszystkie zmienne twoich przedmiotów, spadły do zera") + "\n";
+                        EscapedTextes[2].text += GS.SetString("- All of your items have been 'weakened'", "- Wszystkie twoje przedmioty zostały 'osłabione'") + "\n";
                     if(RS.TempStats.Exists(JType.RoundPunishment_Dirty))
                         EscapedTextes[2].text +=  GS.SetString("- You got dirty by ", "- Pobrudziłeś się o ") + RS.TempStats.GetInt(JType.RoundPunishment_Dirty) + "%\n";
                     if(RS.TempStats.Exists(JType.RoundReward_Item))

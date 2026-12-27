@@ -310,7 +310,7 @@ public class PlayerScript : MonoBehaviour {
                         break;
                     case "AthletesKit":
                         InvGet(GS.ItemCache[51].startVariables, 0, 1);
-                        InvGet(GS.ItemCache[100].startVariables, 0, 1);
+                        InvGet(GS.ItemCache[180].startVariables, 0, 1);
                         InvGet(GS.ItemCache[18].startVariables, 0, 10);
                         // Sport shoes 51
                         // Lunar shoes 180
@@ -1443,14 +1443,12 @@ public class PlayerScript : MonoBehaviour {
         switch(Spec){
             case 1: // remove item
                 if(Inventory[Where].Exists(JType.Item_StackQuantity) && Inventory[Where].GetInt(JType.Item_StackQuantity) > stackAmount) {
-                    Debug.Log($"Zastane quantity {Inventory[Where].GetInt(JType.Item_StackQuantity)} remove by {stackAmount}");
                     
                     int itemID = Inventory[Where].GetInt(JType.ID);
                     int keepStack = Inventory[Where].GetInt(JType.Item_StackQuantity) - stackAmount;
                     Inventory[Where] = new JClass(GS.ItemCache[itemID].startVariables);
                     Inventory[Where].SetInt(JType.Item_StackQuantity, keepStack);//= GS.SetSemiClass(Inventory[at], "sq", keepStack.ToString());
                 
-                    Debug.Log($"Remainder {Inventory[Where].GetInt(JType.Item_StackQuantity)}");
                 } else 
                     Inventory[Where] = new (0, JTemplate.JustID);
                 break;
@@ -1484,6 +1482,7 @@ public class PlayerScript : MonoBehaviour {
 
         switch(Spec){
             case 0: // Add item
+                What = new JClass(What);
                 string cash = What.GetString(JType.Item_Cacheable);
 
                 if(cash == ""){
@@ -2995,7 +2994,7 @@ public class PlayerScript : MonoBehaviour {
                         );
                     }
 
-                   if (GS.ReceiveButtonPress("AltAction", "Hold") > 0f && CantUseItem <= 0f && CheckStamina(ParryDrain, 0) && ParryDrain> -1f) {
+                   if (GS.ReceiveButtonPress("AltAction", "Hold") > 0f) {
                         if (currID == 191) {
                             // Boomwhacker boom
                             if (boomwackerHoldoff <= 0) {
@@ -3006,7 +3005,7 @@ public class PlayerScript : MonoBehaviour {
                                 whack.GetComponent<EffectScript>().EffectName = "Boomwhacker" + bwScale;
                             }
                             boomwackerHoldoff = 2;
-                        } else {
+                        } else if (CantUseItem <= 0f && CheckStamina(ParryDrain, 0) && ParryDrain> -1f) {
                             // Parry
                             CantUseItem = ParryCooldown;
                             CantSwitchItem = ParryCooldown;
@@ -4328,6 +4327,18 @@ public class PlayerScript : MonoBehaviour {
                                     foreach (GameObject ScanItem in GameObject.FindGameObjectsWithTag("Interactable"))
                                         if ((int)ScanItem.GetComponent<InteractableScript>().Variables.GetInt(JType.ID) == 2)
                                             scans.Add(ScanItem);
+                                } else if (Inventory[CurrentItemHeld].GetInt(JType.Item_ScanOption) == 4) {
+                                    // Chest
+                                    Scanner.transform.GetChild(0).GetChild(0).GetChild(1).GetComponent<Text>().text = "ChestScan-" + LookDir.transform.eulerAngles.x + ";" + LookDir.transform.eulerAngles.y;
+                                    foreach (GameObject ScanItem in GameObject.FindGameObjectsWithTag("Chest"))
+                                        if ((int)ScanItem.GetComponent<ChestScript>().State == 0 && Vector3.Distance(this.transform.position, ScanItem.transform.position) < 200f)
+                                            scans.Add(ScanItem);
+                                } else if (Inventory[CurrentItemHeld].GetInt(JType.Item_ScanOption) == 5) {
+                                    // Plant
+                                    Scanner.transform.GetChild(0).GetChild(0).GetChild(1).GetComponent<Text>().text = "PlantScan-" + LookDir.transform.eulerAngles.x + ";" + LookDir.transform.eulerAngles.y;
+                                    foreach (GameObject ScanItem in GameObject.FindGameObjectsWithTag("Plant"))
+                                        if (Vector3.Distance(this.transform.position, ScanItem.transform.position) < 200f)
+                                            scans.Add(ScanItem);
                                 }
 
                                 // TODO: add plant and chest scans
@@ -4366,7 +4377,7 @@ public class PlayerScript : MonoBehaviour {
                             CantUseItem = 0.5f;
                             CantSwitchItem = 0.5f;
                             MainCanvas.PlaySoundBank("S_NVON");
-                            Inventory[CurrentItemHeld].SetInt(JType.Item_ScanOption, (Inventory[CurrentItemHeld].GetInt(JType.Item_ScanOption) + 1) % 4);
+                            Inventory[CurrentItemHeld].SetInt(JType.Item_ScanOption, (Inventory[CurrentItemHeld].GetInt(JType.Item_ScanOption) + 1) % 6);
                             scanBuffer = 0f;
                         }
                     }

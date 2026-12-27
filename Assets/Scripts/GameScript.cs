@@ -598,25 +598,43 @@ public class GameScript : MonoBehaviour {
         int profileDependance = NeueScore[0].GetInt(JType.RoundSettings_ProfileDependance);
 
         if (profileDependance != 1) {
+            // MAIN SCORE
             JType roundsType = gameMode switch {
                 0 => JType.Stats_TotalRounds,
                 2 => JType.Stats_TotalCasualRounds,
                 _ => JType.Stats_TotalWaves
             };
+
             PS.Statistics.SetInt(roundsType, rounds, Maths.Add);
             PS.Statistics.SetInt(JType.Stats_TotalScore, score, Maths.Add);
+
             if (score > PS.Statistics.GetInt(JType.Stats_HighestScore))
                 PS.Statistics.SetInt(JType.Stats_HighestScore, score);
+
             JType mostRoundsType = gameMode switch {
                 0 => JType.Stats_MostRounds,
                 2 => JType.Stats_MostCasualRounds,
                 _ => JType.Stats_MostWaves
             };
+
             if (rounds > PS.Statistics.GetInt(mostRoundsType))
                 PS.Statistics.SetInt(mostRoundsType, rounds);
+
             int survivedTime = NeueScore[1].GetInt(JType.RoundScore_Stats_SurvivedTime);
             if (survivedTime > PS.Statistics.GetInt(JType.Stats_LongestSurvivedTime))
                 PS.Statistics.SetInt(JType.Stats_LongestSurvivedTime, survivedTime);
+            
+            // MISC SCORE
+            for (int pv = 0; pv < NeueScore[1].Values.Count; pv++) {
+                JEntry entry = NeueScore[1].Values[pv];
+
+                switch (entry) {
+                    case JInt:
+                        JInt entryInt = (JInt) entry;
+                        PS.Statistics.SetInt(entryInt.Name, entryInt.Value);
+                        break;
+                }
+            }
         }
 
         // Remove rewards and whatnot
@@ -1999,7 +2017,8 @@ public class GameScript : MonoBehaviour {
             ),
             new(this, new string[]{"Watermelon", "Arbuz"},
                 new string[]{"A very big fruit. Should be smashed/sliced into smaller pieces first.", "Bardzo duży owoc. Przed spożyciem potnij/rozłup na mniejsze kawałki."},
-                new JClass (168, JTemplate.BasicItemStackable)
+                new JClass (168, JTemplate.BasicItemStackable),
+                new (5f, 25f, 0f)
             ),
             new(this, new string[]{"Watermelon slice", "Kawałek arbuza"},
                 new string[]{"Delicious yet watery slice of melon. It has ability to rehydrate you, but you can also get stained with water.", "Pyszny kawałek arbuza. Spożycie go cię nawodni, ale również można się przy tym poplamić."},
@@ -2435,10 +2454,10 @@ public class GameScript : MonoBehaviour {
     }
 
     public string GetStatName(JEntry stat, int what = 0){
-
+        // 0 returns name, 1 returns whenever it's main
         string Result = "null";
+        bool isMain = false;
 
-        // TODO: Stat importance          
         switch(stat.Name){
             case JType.RoundScore_Stats_ItemsFound:
                 Result = SetString("Items found: ", "Znalezione przedmioty: ") + ((JInt) stat).Value;
@@ -2489,31 +2508,40 @@ public class GameScript : MonoBehaviour {
                 Result = SetString("Time survived: ", "Czas przetrwania: ") + SecondsToTime(((JInt) stat).Value);
                 break;
             case JType.Stats_TotalRounds:
-                Result = SetString("Total rounds: ", "Łączna liczba rund: ") + ((JInt) stat).Value;
+                Result = SetString("Total rounds in classic mode: ", "Łączna liczba rund w trybie klasycznym: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_TotalCasualRounds:
-                Result = SetString("Rounds survived in casual mode: ", "Rundy przetrwane w trybie niedzielnym: ") + ((JInt) stat).Value;
+                Result = SetString("Total rounds in casual mode: ", "Łączna liczba rund w trybie niedzielnym: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_TotalWaves:
                 Result = SetString("Total horde waves: ", "Łączna liczba fal hordy: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_TotalScore:
                 Result = SetString("Total score: ", "Łączny wynik: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_HighestScore:
                 Result = SetString("Highest score: ", "Najwyższy wynik: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_MostRounds:
-                Result = SetString("Most rounds in a row: ", "Najwięcej przeżytych rund: ") + ((JInt) stat).Value;
+                Result = SetString("Most rounds in a row in classic mode: ", "Najwięcej przeżytych rund w trybie klasycznym: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_MostCasualRounds:
                 Result = SetString("Most rounds in a row in casual mode: ", "Najwięcej przeżytych rund w trybie niedzielnym: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_MostWaves:
                 Result = SetString("Most horde waves in a row: ", "Najwięcej przeżytych fal hordy: ") + ((JInt) stat).Value;
+                isMain = true;
                 break;
             case JType.Stats_LongestSurvivedTime:
                 Result = SetString("Longest survival time: ", "Najdłuższy czas przetrwania: ") + SecondsToTime(((JInt) stat).Value);
+                isMain = true;
                 break;
             case JType.RoundSettings_ProfileDependance:
                 Result = SetString("Profile-independent; these stats won't be saved", "Niezależne od profilu; te statystyki nie zostaną zapisane");
@@ -2539,8 +2567,11 @@ public class GameScript : MonoBehaviour {
                 Debug.LogError("Uknown stat type: " + stat.Name);
                 break;
         }
-        
-        return Result;
+
+        if (what == 0)
+            return Result;
+        else
+            return isMain ? "Main" : "Misc";
 
     }
 

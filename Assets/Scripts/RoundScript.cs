@@ -1126,8 +1126,10 @@ public class RoundScript : MonoBehaviour {
                             case "4":
                                 // NoAmmo
                                 for(int LoseAmmo = 0; LoseAmmo < MainPlayer.MaxInventorySlots; LoseAmmo ++){
-                                    if(MainPlayer.Inventory[LoseAmmo].Exists(JType.VariableA)) 
-                                        MainPlayer.Inventory[LoseAmmo].SetFloat(JType.VariableA, 0f);
+                                    if(MainPlayer.Inventory[LoseAmmo].Exists(JType.VariableA)) {
+                                        float prevVarA = MainPlayer.Inventory[LoseAmmo].GetFloat(JType.VariableA);
+                                        MainPlayer.Inventory[LoseAmmo].SetFloat(JType.VariableA, Mathf.Clamp01(prevVarA));
+                                    }
                                 }
                                 SetScore(JType.RoundPunishment_NoAmmo, "1");
                                 break;

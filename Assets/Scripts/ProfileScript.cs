@@ -89,9 +89,7 @@ public class ProfileScript : MonoBehaviour{
                 int nItems = (int)Random.Range(0f, 2.9f);
                 string nRewards = GS.SetString("\n\nRewards:", "\n\nNagrody:");
 
-                if(nItems > 0) {
-                    nRewards += "\n- " + nItems + GS.SetString(" new items in inventory", " nowe przedmioty w ekwipunku");
-                
+                if(nItems > 0) {                
                     // Actually give rewards
                     string[,] items = {
                         {"SurvivalKit", "Kits", "Kits"},
@@ -813,14 +811,14 @@ public class ProfileScript : MonoBehaviour{
                 return achDesc + GS.SetString(
                     "\n\n- Give bouquet to 5 bandits",
                     "\n\n- Przekaż bukiety 5 bandytom");
-            case "Ach_Invincible-A":
+            case "Ach_Liquidators-A":
                 return GS.SetString(
-                    "You don't fear death, you actively chase it. Even better: you are death incarnate!\n\n- Kill 6 liquidators in one playthrough",
-                    "Nie boisz się śmierci, ty ganiasz za nią. Jeszcze lepiej: to ty jesteś śmiercią!\n\n- Zabij 6 likwidatorów w jednej grze");
-            case "Ach_Invincible-B":
+                    "You don't fear death, you actively chase it. Even better: you are death incarnate!\n\n- Kill 6 liquidators in one round",
+                    "Nie boisz się śmierci, ty ganiasz za nią. Jeszcze lepiej: to ty jesteś śmiercią!\n\n- Zabij 6 likwidatorów w jednej rundzie");
+            case "Ach_Liquidators-B":
                 return achDesc + GS.SetString(
-                    "\n\n- Kill 5 liquidators in one round",
-                    "\n\n- Zabij 5 likwidatorów w jednej rundzie");
+                    "\n\n- Kill 6 liquidators in one round",
+                    "\n\n- Zabij 6 likwidatorów w jednej rundzie");
             case "Ach_Engineer-A":
                 return achDesc + GS.SetString(
                     "... with epic skill and epic gear. Trust me, I'm an engineer! Oh shi...\n\n- Craft 15 items\n- Place 15 buildings",

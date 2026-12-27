@@ -1757,7 +1757,7 @@ public class NewMenuScript : MonoBehaviour {
                     RSgamemode = GS.NeueScore[0].GetInt(JType.RoundSettings_GameMode);
                     RSdifflevel = GS.NeueScore[0].GetInt(JType.RoundSettings_Difficulty);
                     RSscore = GS.NeueScore[0].GetInt(JType.RoundSettings_Score);
-                    RSrounds = GS.NeueScore[0].GetInt(JType.RoundSettings_Round);
+                    RSrounds = GS.NeueScore[0].GetInt(JType.RoundSettings_Round) - 1;
 
                     // TODO: is it deep or shallow?
                     RStempstats = new (GS.NeueScore[1].Values);// GS.NeueScore[1].GetList();
@@ -2065,21 +2065,22 @@ public class NewMenuScript : MonoBehaviour {
                 List<string> Misc = new List<string>();
 
                 foreach(JEntry stat in PS.Statistics.Values)
-                    if(stat is JInt value)
-                        Main.Add(stat.Name + ": " + value.Value);
-                
-                for(int adder = 0; adder < Main.ToArray().Length + Misc.ToArray().Length; adder++){
-                    if(adder < Main.ToArray().Length) {
-                        if(adder == 0)
-                            toPMstats.Add(GS.SetString("MAIN SCORE", "GŁÓWNE WYNIKI"));
+                    if (GS.GetStatName(stat, 1) == "Main")
+                        Main.Add(GS.GetStatName(stat, 0));
+                    else
+                        Misc.Add(GS.GetStatName(stat, 0));
 
-                        toPMstats.Add(Main.ToArray()[adder]);
-                    } else {
-                        if(adder == Main.ToArray().Length) 
-                            toPMstats.Add(""); toPMstats.Add(GS.SetString("MISCELLANEOUS STATS", "GŁOWNE STATYSTYKI"));
+                if (Main.Count > 0) {
+                    toPMstats.Add(GS.SetString("MAIN SCORE", "GŁÓWNE WYNIKI"));
+                    for (int a = 0; a < Main.Count; a++)
+                        toPMstats.Add(Main[a]);
+                }
 
-                        toPMstats.Add(Misc.ToArray()[adder-Main.ToArray().Length]);
-                    }
+                if (Misc.Count > 0) {
+                    toPMstats.Add("");
+                    toPMstats.Add(GS.SetString("MISCELLANEOUS STATS", "GŁOWNE STATYSTYKI"));
+                    for (int a = 0; a < Misc.Count; a++)
+                        toPMstats.Add(Misc[a]);
                 }
 
                 PMstats = toPMstats.ToArray();
