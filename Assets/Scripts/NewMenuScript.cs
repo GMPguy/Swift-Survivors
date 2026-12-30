@@ -1825,8 +1825,11 @@ public class NewMenuScript : MonoBehaviour {
                         ScoreRoundText.text = Prevtext;
                     } else if (ToCheckout == RSrounds){
                         ToCheckout ++;
-                        if (RSscore == 0 && RSrounds == 0) {
-                            Prevtext += GS.SetString("nor have you gained any score", "i nie zdobyłeś żadnego wyniku");
+                        if (RSscore == 0) {
+                            if (RSrounds == 0)
+                                Prevtext += GS.SetString("nor have you gained any score", "i nie zdobyłeś żadnego wyniku");
+                            else
+                                Prevtext += GS.SetString("and yet you gained no score... how?", "i nie zdobyłeś żadnego wyniku... jakim cudem?");
                             ScoreRoundText.text = Prevtext;
                         }
                         FadeInValue = 1f;
@@ -1880,8 +1883,12 @@ public class NewMenuScript : MonoBehaviour {
                     if(RSrounds <= 0) ScoreRoundText.text = GS.SetString("You haven't survived a single ", "Nie przetrwałeś żadnej ") + RoundTypeName[RSgamemode] + "\n";
                     else ScoreRoundText.text = GS.SetString("You have survived ", "Przetrwałeś ") + RSrounds.ToString() + RoundTypeName[RSgamemode+3] + "\n";
 
-                    if(RSscore <= 0) ScoreRoundText.text += GS.SetString("nor have you gained any score ", "i nie zdobyłeś żadnego wyniku ")+ "\n\n";
-                    else ScoreRoundText.text += GS.SetString("Score gained ", "Zdobyty wynik ") + RSscore.ToString() + "\n\n";
+                    if(RSscore <= 0) 
+                        ScoreRoundText.text += RSrounds > 0 
+                            ? GS.SetString("nor have you gained any score ", "i nie zdobyłeś żadnego wyniku ") + "\n\n"
+                            : GS.SetString("and yet you gained no score... how?", "i nie zdobyłeś żadnego wyniku... jakim cudem?") + "\n\n";
+                    else
+                        ScoreRoundText.text += GS.SetString("Score gained ", "Zdobyty wynik ") + RSscore.ToString() + "\n\n";
 
                     if(RStempstats.Count > 0) ScoreRoundText.text += GS.SetString("Aditional statistics:", "Dodatkowe statystyki:");
                     else if (RSscore > 0 || RSrounds > 0) ScoreRoundText.text += GS.SetString("No aditional statistics", "Brak dodatkowych statystyki");

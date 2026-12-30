@@ -34,6 +34,7 @@ public class AttackScript : MonoBehaviour {
     // References
     public GameObject AcidSpit;
     public GameObject Panzerfaust;
+    public GameObject Firework;
     public GameObject Arrow;
     public GameObject Bullet;
     public GameObject BulletCase;
@@ -380,13 +381,16 @@ public class AttackScript : MonoBehaviour {
                 AttackMechanic = "HitScan";
                 AttackType = "Melee";
                 break;
-            case "Rocket": case "GrenadeLauncher": case "Bazooka":
+            case "Rocket": case "GrenadeLauncher": case "Bazooka": case "Firework":
                 AttackMobDamage = 0f;
                 AttackPushForce = new float[] { 10f, 10f };
                 AttackPropertyDamage = 0f;
                 if (GunName == "Bazooka") {
                     AttackSpeeds = new float[] { 50f, 0f };
                     Lifetime = new float[] { 1f, 0f };
+                } else if (GunName == "Firework") {
+                    AttackSpeeds = new float[] {100f, 10f};
+                    Lifetime = new float[] {1f, 0f};
                 } else {
                     AttackSpeeds = new float[] { 50f, 10f };
                     Lifetime = new float[] { 5f, 0f };
@@ -397,6 +401,13 @@ public class AttackScript : MonoBehaviour {
                 AttackType = "Rocket";
                 if (GunName == "Rocket" || GunName == "Bazooka") {
                     Panzerfaust.SetActive(true);
+                } else if (GunName == "Firework") {
+                    AttackType = "Firework";
+                    Firework.SetActive(true);
+
+                    float whistleChance = Random.value;
+                    if (whistleChance > .75f)
+                        Firework.transform.GetChild(0).GetComponent<AudioSource>().Play();
                 } else {
                     Grenade.SetActive(true);
                 }
@@ -684,31 +695,31 @@ public class AttackScript : MonoBehaviour {
                 GunfiresoundSettings = new string[]{ Swings[(int)Random.Range(0f, 2.9f)], "100", "Invisible" };
                 break;
             case "MutantSpit":
-            GameObject Gunfire2 = Instantiate(EffectPrefab) as GameObject;
-            Gunfire2.GetComponent<EffectScript>().EffectName = "Spit";
-            Gunfire2.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
-            Gunfire2.transform.eulerAngles = this.transform.eulerAngles;
+                GameObject Gunfire2 = Instantiate(EffectPrefab) as GameObject;
+                Gunfire2.GetComponent<EffectScript>().EffectName = "Spit";
+                Gunfire2.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
+                Gunfire2.transform.eulerAngles = this.transform.eulerAngles;
                 break;
             case "Chainsaw":
                 GunfiresoundSettings = new string[]{ "Chainsaw", "100", "Invisible" };
                 break;
             case "Arrow":
-            GameObject Gunfire4 = Instantiate(EffectPrefab) as GameObject;
-            Gunfire4.GetComponent<EffectScript>().EffectName = "Arrow";
-            Gunfire4.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
-            Gunfire4.transform.eulerAngles = this.transform.eulerAngles;
+                GameObject Gunfire4 = Instantiate(EffectPrefab) as GameObject;
+                Gunfire4.GetComponent<EffectScript>().EffectName = "Arrow";
+                Gunfire4.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
+                Gunfire4.transform.eulerAngles = this.transform.eulerAngles;
                 break;
             case "Rocket":
-            GameObject Gunfire5 = Instantiate(EffectPrefab) as GameObject;
-            Gunfire5.GetComponent<EffectScript>().EffectName = "Rocket";
-            Gunfire5.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
-            Gunfire5.transform.eulerAngles = this.transform.eulerAngles;
+                GameObject Gunfire5 = Instantiate(EffectPrefab) as GameObject;
+                Gunfire5.GetComponent<EffectScript>().EffectName = "Rocket";
+                Gunfire5.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
+                Gunfire5.transform.eulerAngles = this.transform.eulerAngles;
                 break;
             case "GrenadeLauncher":
-            GameObject Gunfire6 = Instantiate(EffectPrefab) as GameObject;
-            Gunfire6.GetComponent<EffectScript>().EffectName = "GrenadeLauncher";
-            Gunfire6.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
-            Gunfire6.transform.eulerAngles = this.transform.eulerAngles;
+                GameObject Gunfire6 = Instantiate(EffectPrefab) as GameObject;
+                Gunfire6.GetComponent<EffectScript>().EffectName = "GrenadeLauncher";
+                Gunfire6.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
+                Gunfire6.transform.eulerAngles = this.transform.eulerAngles;
                 break;
             case "LightningBolt":
                 GameObject Gunfire7 = Instantiate(EffectPrefab) as GameObject;
@@ -720,6 +731,12 @@ public class AttackScript : MonoBehaviour {
                     LightningBolt.transform.Rotate(new Vector3(0f, 0f, Random.Range(0f, 360f)));
                     LightningBolt.transform.GetChild(0).GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, Random.Range(0f, 1f));
                 }
+                break;
+            case "Firework":
+                GameObject Gunfire11 = Instantiate(EffectPrefab) as GameObject;
+                Gunfire11.GetComponent<EffectScript>().EffectName = "Firework";
+                Gunfire11.transform.position = Slimend.transform.position + (Slimend.transform.forward / 2f);
+                Gunfire11.transform.eulerAngles = this.transform.eulerAngles;
                 break;
             case "Prod":
                 GunfiresoundSettings = new string[]{ "LightningBolt", "100", "Invisible" };
@@ -1236,6 +1253,12 @@ public class AttackScript : MonoBehaviour {
                 Boom.transform.position = this.transform.position;
                 Boom.GetComponent<SpecialScript>().TypeOfSpecial = "Explosion";
                 Boom.GetComponent<SpecialScript>().ExplosionRange = 6f;
+                Boom.GetComponent<SpecialScript>().CausedBy = Attacker;
+            } else if (AttackType == "Firework" && HitWater == false) {
+                GameObject Boom = Instantiate(SpecialPrefab) as GameObject;
+                Boom.transform.position = this.transform.position;
+                Boom.GetComponent<SpecialScript>().TypeOfSpecial = "Firework";
+                Boom.GetComponent<SpecialScript>().ExplosionRange = 1f;
                 Boom.GetComponent<SpecialScript>().CausedBy = Attacker;
             } else if (GunName == "FlameThrower") {
                 Destroy(FlameThrower);

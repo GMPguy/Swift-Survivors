@@ -74,6 +74,7 @@ public class RoundScript : MonoBehaviour {
     public GameObject SkyboxObj;
     public Texture[] SkyboxImages;
     public Sprite[] CloudImages;
+    public Transform SkyboxPhantom;
     float2 FogSizes;
 
     public List<Vector3> SpawnPoints;
@@ -977,8 +978,10 @@ public class RoundScript : MonoBehaviour {
 
         if(MainPlayer) {
             SkyboxObj.transform.position = MainPlayer.MainCamera.position;
-            for(int SC = 0; SC < SkyboxObj.transform.GetChild(0).childCount; SC ++){
-                GameObject SkyboxChild = SkyboxObj.transform.GetChild(0).GetChild(SC).gameObject;
+
+            // Skybox control
+            for(int SC = 0; SC < SkyboxObj.transform.GetChild(1).childCount; SC ++){
+                GameObject SkyboxChild = SkyboxObj.transform.GetChild(1).GetChild(SC).gameObject;
                 if(SkyboxChild.name == "Fog") {
                     SkyboxChild.transform.eulerAngles = new Vector3(0f, MainPlayer.MainCamera.eulerAngles.y, 0f);
                     SkyboxChild.transform.GetChild(0).GetComponent<MeshRenderer>().material.color = RenderSettings.fogColor;
@@ -1018,6 +1021,19 @@ public class RoundScript : MonoBehaviour {
                     }
                 }
             }
+
+            // Phantom plane control
+            float3 offsets = new float3(
+                MainPlayer.MainCamera.position.x / 250f,
+                MainPlayer.MainCamera.position.y / 250f,
+                MainPlayer.MainCamera.position.z / 250f
+            );
+
+            SkyboxPhantom.localPosition = new Vector3 (
+                offsets.x * -.5f,
+                offsets.y * -.5f,
+                offsets.z * -.5f
+            );
         }
 
     }
@@ -1214,7 +1230,7 @@ public class RoundScript : MonoBehaviour {
 
         FoodItems = new int[] { 1, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 19, 20, 21, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 119, 120, 121, 122, 123, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 194 };
         Utilities = new int[] { 2, 11, 12, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 124, 125, 126, 127, 128, 129, 176, 177, 178, 179, 180};
-        Weapons = new int[] { 14, 15, 16, 27, 28, 29, 31, 32, 34, 35, 36, 38, 40, 41, 42, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 108, 109, 110, 111, 112, 113, 114, 115, 132, 133, 134, 135, 136, 137, 138, 139, 152, 153, 154, 155, 156, 157, 159, 160, 189, 190, 191, 192};
+        Weapons = new int[] { 14, 15, 16, 27, 28, 29, 31, 32, 34, 35, 36, 38, 40, 41, 42, 55, 56, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67, 68, 69, 108, 109, 110, 111, 112, 113, 114, 115, 132, 133, 134, 135, 136, 137, 138, 139, 152, 153, 154, 155, 156, 157, 159, 160, 189, 190, 191, 192, 198};
         AmmoItems = new int[] { 30, 33, 37, 39, 63, 158 };
         HealingItems = new int[] { 22, 23, 24, 25, 26, 106, 107 };
         AttachmentItems = new int[] { 100, 101, 102, 103, 104, 105 };
@@ -1618,12 +1634,12 @@ public class RoundScript : MonoBehaviour {
 
         if(HasSet){
 
-            SkyboxObj.transform.eulerAngles = new Vector3(0f, GameObject.Find("Sun").transform.eulerAngles.y - 180f, 0f);
-            for(int GetSB = 0; GetSB < SkyboxObj.transform.childCount; GetSB ++){
+            //SkyboxObj.transform.eulerAngles = new Vector3(0f, GameObject.Find("Sun").transform.eulerAngles.y - 180f, 0f);
+            for(int GetSB = 1; GetSB < SkyboxObj.transform.childCount; GetSB ++){
                 GameObject GotSkybox = SkyboxObj.transform.GetChild(GetSB).gameObject;
                 if(GotSkybox.name == WhichSkybox){
                     GotSkybox.SetActive(true);
-                    GotSkybox.transform.SetSiblingIndex(0);
+                    GotSkybox.transform.SetSiblingIndex(1);
                     string SkyboxImage = "Plain";
 
                     switch(WhichSkybox){
@@ -1698,6 +1714,23 @@ public class RoundScript : MonoBehaviour {
             }
         }
 
+    }
+
+    // Moves object into skybox' phantom field
+    public void SkyboxMakePhantom (Transform phantom, float mapEdge = 250f) {
+        float phantomPlaneSize = 1f;
+
+        // Set parent and position
+        float xScalar = phantom.position.x / mapEdge;
+        float yScalar = phantom.position.y / mapEdge;
+        float zScalar = phantom.position.z / mapEdge;
+
+        phantom.SetParent(SkyboxPhantom);
+        phantom.localPosition = new Vector3 (xScalar, yScalar, zScalar) * phantomPlaneSize;
+
+        // Set scale
+        phantom.localScale /= mapEdge;
+        phantom.localScale /= phantomPlaneSize;
     }
 
     public GameObject GetItemModel (string ItemID, JClass additionalData = default) {

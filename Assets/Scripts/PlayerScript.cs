@@ -721,6 +721,8 @@ public class PlayerScript : MonoBehaviour {
                         InWater = true;
                         if (Inventory[CurrentItemHeld].GetInt(JType.ID) != 87 && GS.GameModePrefab.x != 1) {
                             Wet += 0.04f;
+                            if (GS.Biome == 6)
+                                Dirty += 0.02f;
                         }
                     } else {
                         InWater = false;
@@ -3781,7 +3783,7 @@ public class PlayerScript : MonoBehaviour {
                         ItemsShown.GetComponent<Animator>().Play(PlayItemAnim("Grenade", Inventory[CurrentItemHeld].GetInt(JType.ID)));
                     }
                     break;
-                case 67: case 114:
+                case 67: case 114: case 198:
                     if (GS.ReceiveButtonPress("Action", "Hold") > 0f && CantUseItem <= 0f) {
                         CantUseItem = 1.5f;
 
@@ -3789,6 +3791,10 @@ public class PlayerScript : MonoBehaviour {
                             ItemsShown.GetComponent<Animator>().Play("Panzerfaust-Shoot", 0, 0f);
                             CantSwitchItem = 1f;
                             RS.Attack(new string[]{ "Rocket", "Inventory" + CurrentItemHeld }, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
+                        } else if (Inventory[CurrentItemHeld].GetInt(JType.ID) == 198) {
+                            ItemsShown.GetComponent<Animator>().Play("Panzerfaust-Shoot", 0, 0f);
+                            CantSwitchItem = 1f;
+                            RS.Attack(new string[]{ "Firework", "Inventory" + CurrentItemHeld }, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
                         } else if (Inventory[CurrentItemHeld].GetInt(JType.ID) == 114) {
                             GameObject.Find("MainCanvas").GetComponent<CanvasScript>().Flash(new Color32(255, 255, 255, 128), new float[]{0.5f, 0.5f});
                             RS.Attack(new string[]{ "LightningBolt", "Inventory" + CurrentItemHeld, "GunSpread0" }, LookDir.position, LookDir.forward, this.gameObject, SlimEnd);
@@ -5527,7 +5533,7 @@ public class PlayerScript : MonoBehaviour {
             case 66: case 110: case 131: case 133:
                 PlayThis = "Grenade-" + WhatAnim;
                 break;
-            case 67:
+            case 67: case 198:
                 PlayThis = "Panzerfaust-" + WhatAnim;
                 break;
             case 87:

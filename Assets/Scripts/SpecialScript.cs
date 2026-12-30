@@ -20,6 +20,17 @@ public class SpecialScript : MonoBehaviour {
     public GameObject MolotowEffect;
     public GameObject Lightning;
     public SpriteRenderer RadioactivityZone;
+
+    public GameObject Firework;
+    public GameObject[] Firework_Objects;
+    public GameObject[] Firework_Crackling;
+    public Firework_Stage[] Firework_Procedure;
+    public int Firework_Spectatle;
+    public Light Firework_Light;
+    public float2 Firework_FlashTime;
+    public float3 Firework_FlashFlicker;
+    public Material[] Firework_Materials_Stars;
+
     Transform SB;
     public float ExplosionRange = 1f;
     public float[] Struck;
@@ -81,7 +92,7 @@ public class SpecialScript : MonoBehaviour {
                 if (AboveWater_Flashbang == true) {
                     FlashbangEffect.SetActive(true);
                     lifetime = 3f;
-                    Flashbeng(this.transform.position);
+                    Flashbeng(this.transform.position, ExplosionRange);
                     this.GetComponent<Light>().enabled = true;
                     this.GetComponent<Light>().intensity = 50f;
                     this.GetComponent<Light>().range = ExplosionRange;
@@ -110,7 +121,7 @@ public class SpecialScript : MonoBehaviour {
                     MolotowEffect.SetActive(true);
                     MolotowEffect.transform.localScale = Vector3.one * ExplosionRange;
                     lifetime = 3f;
-                    Molotow(this.transform.position);
+                    Molotow(this.transform.position, ExplosionRange);
                     this.GetComponent<Light>().enabled = true;
                     this.GetComponent<Light>().intensity = 1f;
                     this.GetComponent<Light>().range = ExplosionRange;
@@ -138,6 +149,48 @@ public class SpecialScript : MonoBehaviour {
                 RadioactivityZone.gameObject.SetActive(true);
                 lifetime = float.MaxValue;
                 RadioactivityZone.color = new (0f, .5f, 0f, ExplosionRange > 0f ? Mathf.Lerp(0.25f, 1f, ExplosionRange / 10f) : 0f);
+                break;
+            case "Firework":
+                Firework.SetActive(true);
+                lifetime = 5f;
+
+                // Lethal
+                Flashbeng(this.transform.position, 5f);
+                Molotow(this.transform.position, 10f);
+
+                // Visual
+                bool addSparkles = Random.value > .9f;
+
+                float timeToNext = 0f;
+                float intensity = Random.Range(.1f, 1f);
+
+                int stages = Mathf.Max((int)Random.Range(-2, Mathf.Lerp(10, 2, intensity)), 1);
+
+                float clusterRadius = Random.value * Mathf.Lerp(0f, 10f, intensity * intensity);
+                Vector3 BangPosition = this.transform.position;
+
+                Firework_Spectatle = 0;
+                Firework_Procedure = new Firework_Stage [stages];
+
+                for (int ast = 1; ast <= stages; ast++) {
+                    bool thisOneSparks = ast == stages && addSparkles;
+                    if (thisOneSparks)
+                        timeToNext += 1f;
+
+                    Firework_Procedure[ast - 1] = new Firework_Stage {
+                        BangPosition = BangPosition,
+                        FireworkObject = thisOneSparks 
+                            ? Random.Range(1, Firework_Crackling.Length) 
+                            : Random.Range(1, Firework_Objects.Length),
+                        FireworkTime = timeToNext,
+                        DoesSpark = thisOneSparks
+                    };
+
+                    BangPosition += new Vector3 (Random.Range(-1f, 1f), Random.value, Random.Range(-1f, 1f)) * clusterRadius;
+                    timeToNext += intensity;
+                }
+
+                lifetime = timeToNext * 1.5f;
                 break;
         }
 		
@@ -263,6 +316,121 @@ public class SpecialScript : MonoBehaviour {
                     }
                 }
                 break;
+            case "Firework":
+                if (Firework_Spectatle < Firework_Procedure.Length) {
+                    Firework_Stage stage = Firework_Procedure[Firework_Spectatle];
+
+                    // Stage control
+                    if (stage.FireworkTime > 0)
+                        stage.FireworkTime -= Time.fixedDeltaTime;
+                    else {
+                        Firework_Spectatle += 1;
+
+                        GameObject newFirework = GameObject.Instantiate(stage.DoesSpark 
+                            ? Firework_Crackling[stage.FireworkObject]
+                            : Firework_Objects[stage.FireworkObject]
+                        );
+
+                        ParticleSystem part = newFirework.GetComponent<ParticleSystem>();
+                        ParticleSystem.MainModule partMain = part.main;
+                        ParticleSystem.TrailModule partTrail = part.trails;
+                        ParticleSystemRenderer partRend = part.GetComponent<ParticleSystemRenderer>();
+
+                        string fireworkName = stage.DoesSpark 
+                            ? Firework_Crackling[stage.FireworkObject].name
+                            : Firework_Objects[stage.FireworkObject].name;
+
+                        newFirework.transform.position = stage.BangPosition;
+                        newFirework.transform.Rotate(new Vector3 (
+                            Random.Range(-15f, 15f),
+                            Random.Range(-15f, 15f),
+                            Random.Range(-15f, 15f)
+                        ));
+
+                        // Firework specific
+                        float FlashTime = 0f;
+                        float3 FlashFlicker = new float3 (0f, 0f, 0f);
+                        float2 scaleModifier = new float2(1f, 2f);
+
+                        switch (fireworkName) {
+                            case "Crackling1":
+                                partMain.startColor = FireworkColor_Metalic(Random.value, Random.Range(0f, 1f));
+                                FlashTime = 1f;
+                                FlashFlicker = new float3 (1f, 5f, 10f);
+                                break;
+                            case "Crackling2":
+                                partMain.startColor = FireworkColor_Metalic(Random.value, Random.Range(0f, 1f));
+                                FlashTime = 1f;
+                                FlashFlicker = new float3 (1f, 5f, 10f);
+                                break;
+                            
+                            case "Dahlia":
+                                partMain.startColor = FireworkColor_Hue(Random.value);
+                                partRend.material = Firework_Materials_Stars[Random.Range(0, Firework_Materials_Stars.Length)];
+
+                                FlashTime = 4f;
+                                FlashFlicker = new float3 (10f, 10f, 1f);
+                                break;
+                            case "Palm":
+                                partTrail.colorOverTrail = FireworkColor_Metalic(Random.value, 1f);
+
+                                FlashTime = 4f;
+                                FlashFlicker = new float3 (5f, 5f, 1f);
+                                break;
+                            case "Horsetail": case "Willow": case "Comet": case "Brocade":
+                                partMain.startColor = FireworkColor_Hue(Random.value);
+                                partTrail.colorOverTrail = new ParticleSystem.MinMaxGradient(FireworkColor_Metalic(Random.value, 1f));
+                                partRend.material = Firework_Materials_Stars[Random.Range(0, Firework_Materials_Stars.Length)];
+
+                                FlashTime = 2f;
+                                FlashFlicker = new float3 (5f, 5f, 1f);
+                                break;
+                            case "Strobbing":
+                                partMain.startColor = FireworkColor_Hue(Random.value);
+                                partRend.material = Firework_Materials_Stars[Random.Range(0, Firework_Materials_Stars.Length)];
+
+                                FlashTime = 4f;
+                                FlashFlicker = new float3 (1f, 5f, 2f);
+                                break;
+                        }
+
+                        Firework_Light.transform.position = stage.BangPosition;
+                        Firework_Light.color = partMain.startColor.color;
+
+                        newFirework.transform.localScale = Vector3.one * Random.Range(scaleModifier.x, scaleModifier.y);
+
+                        Firework_FlashTime = new float2 (FlashTime, FlashTime);
+                        Firework_FlashFlicker = FlashFlicker;
+
+                        if (Vector3.Distance(GameObject.Find("MainCamera").transform.position, stage.BangPosition) > RenderSettings.fogEndDistance) {
+                            newFirework.transform.localScale *= 1.5f;
+                            newFirework.layer = RS.SkyboxObj.layer;
+                        }
+
+                        part.GetComponent<AudioSource>().Play();
+
+                        part.Clear();
+                        part.Play();
+
+                        Molotow(stage.BangPosition, 5f);
+                        Flashbeng(stage.BangPosition, 5f);
+                    }
+                }
+
+                // Light control
+                if (Firework_FlashTime.x > 0f) {
+                    Firework_FlashTime.x -= Time.fixedDeltaTime;
+
+                    float timePower = Firework_FlashTime.x / Firework_FlashTime.y;
+                    float flickerPower = Mathf.Lerp(
+                        Firework_FlashFlicker.x,
+                        Firework_FlashFlicker.y,
+                        Mathf.PerlinNoise1D(Time.timeSinceLevelLoad / Firework_FlashFlicker.z)
+                    );
+
+                    Firework_Light.intensity = Mathf.Pow(timePower, 3f) * flickerPower;
+                }
+                break;
         }
 		
 	}
@@ -354,17 +522,17 @@ public class SpecialScript : MonoBehaviour {
 
     }
 
-    void Flashbeng(Vector3 Where) {
+    void Flashbeng(Vector3 Where, float range) {
 
-        if (Vector3.Distance(PS.transform.position, Where) < ExplosionRange) {
-            float DistPerCent = 1f - (Vector3.Distance(PS.transform.position, Where) / ExplosionRange);
+        if (Vector3.Distance(PS.transform.position, Where) < range) {
+            float DistPerCent = 1f - (Vector3.Distance(PS.transform.position, Where) / range);
             bool GotHit = false;
             this.transform.LookAt(PS.transform.position);
             Ray CheckForHit = new Ray(this.transform.position, this.transform.forward);
             RaycastHit CheckForHitA;
             if(Vector3.Distance(PS.transform.position, Where) < 1.25f){
                 GotHit = true;
-            } else if (Physics.Raycast(CheckForHit, out CheckForHitA, ExplosionRange, GS.IgnoreMaks1)) {
+            } else if (Physics.Raycast(CheckForHit, out CheckForHitA, range, GS.IgnoreMaks1)) {
                 if (CheckForHitA.collider.transform.root.gameObject == PS.gameObject) {
                     GotHit = true;
                 }
@@ -385,15 +553,15 @@ public class SpecialScript : MonoBehaviour {
         }
 
         foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-            if (Vector3.Distance(FoundMob.transform.position, Where) < ExplosionRange) {
-                float DistPerCent = 1f - (Vector3.Distance(FoundMob.transform.position, Where) / ExplosionRange);
+            if (Vector3.Distance(FoundMob.transform.position, Where) < range) {
+                float DistPerCent = 1f - (Vector3.Distance(FoundMob.transform.position, Where) / range);
                 bool GotHit = false;
                 this.transform.LookAt(FoundMob.transform.position);
                 Ray CheckForHit = new Ray(this.transform.position, this.transform.forward);
                 RaycastHit CheckForHitA;
                 if (Vector3.Distance(FoundMob.transform.position, Where) < 1.25f) {
                     GotHit = true;
-                } else if (Physics.Raycast(CheckForHit, out CheckForHitA, ExplosionRange, GS.IgnoreMaks1)) {
+                } else if (Physics.Raycast(CheckForHit, out CheckForHitA, range, GS.IgnoreMaks1)) {
                     if (CheckForHitA.collider.gameObject == FoundMob) {
                         GotHit = true;
                     }
@@ -412,17 +580,17 @@ public class SpecialScript : MonoBehaviour {
 
     }
 
-    void Molotow(Vector3 Where) {
+    void Molotow(Vector3 Where, float range) {
 
-        if (Vector3.Distance(PS.transform.position, Where) < ExplosionRange) {
-            float DistPerCent = 1f - (Vector3.Distance(PS.transform.position, Where) / ExplosionRange);
+        if (Vector3.Distance(PS.transform.position, Where) < range) {
+            float DistPerCent = 1f - (Vector3.Distance(PS.transform.position, Where) / range);
             bool GotHit = false;
             this.transform.LookAt(PS.transform.position);
             Ray CheckForHit = new Ray(this.transform.position, this.transform.forward);
             RaycastHit CheckForHitA;
             if(Vector3.Distance(PS.transform.position, Where) < 1.25f){
                 GotHit = true;
-            } else if (Physics.Raycast(CheckForHit, out CheckForHitA, ExplosionRange, GS.IgnoreMaks1)) {
+            } else if (Physics.Raycast(CheckForHit, out CheckForHitA, range, GS.IgnoreMaks1)) {
                 if (CheckForHitA.collider.transform.root.gameObject == PS.gameObject) {
                     GotHit = true;
                 }
@@ -433,15 +601,15 @@ public class SpecialScript : MonoBehaviour {
         }
 
         foreach (GameObject FoundMob in GameObject.FindGameObjectsWithTag("Mob")) {
-            if (Vector3.Distance(FoundMob.transform.position, Where) < ExplosionRange) {
-                float DistPerCent = 1f - (Vector3.Distance(FoundMob.transform.position, Where) / ExplosionRange);
+            if (Vector3.Distance(FoundMob.transform.position, Where) < range) {
+                float DistPerCent = 1f - (Vector3.Distance(FoundMob.transform.position, Where) / range);
                 bool GotHit = false;
                 this.transform.LookAt(FoundMob.transform.position);
                 Ray CheckForHit = new Ray(this.transform.position, this.transform.forward);
                 RaycastHit CheckForHitA;
                 if (Vector3.Distance(FoundMob.transform.position, Where) < 1.25f) {
                     GotHit = true;
-                } else if (Physics.Raycast(CheckForHit, out CheckForHitA, ExplosionRange, GS.IgnoreMaks1)) {
+                } else if (Physics.Raycast(CheckForHit, out CheckForHitA, range, GS.IgnoreMaks1)) {
                     if (CheckForHitA.collider.gameObject == FoundMob) {
                         GotHit = true;
                     }
@@ -454,6 +622,30 @@ public class SpecialScript : MonoBehaviour {
 
         this.transform.eulerAngles = Vector3.zero;
 
+    }
+
+    public class Firework_Stage {
+        public Vector3 BangPosition;
+        public int FireworkObject;
+        public float FireworkTime;
+        public bool DoesSpark; 
+    }
+
+    public Color FireworkColor_Hue (float value) =>
+        Color.HSVToRGB(value % 1f, 1f, 1f);
+
+    public Color FireworkColor_Metalic (float metal, float whitelerp) {
+        Color32[] metals = {
+            new Color32 (255, 170, 155, 255), // Iron
+            new Color32 (255, 175, 25, 255), // Bronze
+            new Color32 (255, 225, 0, 255), // Gold
+            new Color32 (255, 255, 200, 255), // White gold
+            new Color32 (100, 100, 155, 255), // Silver
+            new Color32 (100, 225, 155, 255), // Copper
+            new Color32 (155, 225, 255, 255), // Steel
+        };
+
+        return Color.Lerp(Color.white, metals[(int)(metal * metals.Length)], whitelerp);
     }
 
 }

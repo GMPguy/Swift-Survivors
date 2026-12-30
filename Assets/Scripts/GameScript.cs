@@ -2179,6 +2179,10 @@ public class GameScript : MonoBehaviour {
                 new string[]{"A cup of mint tea. Can rehydrate you, restore your stamina, and reset your food points.", "Filiżanka naparu z mięty. Nawadnia, przywraca wytrzymałość, oraz resetuje punkty jedzenia."},
                 new JClass (197, JTemplate.BasicItemStackable)
             ),
+            new(this, new string[]{"Firework", "Petarda"},
+                new string[]{"You can fire it into sky for a pretty spectacle. Don't fire it at people tho, you could blind or burn them!", "Można ją wystrzelić w niebo, dla ładnego spektaklu. Tylko nie strzelaj w ludzi, bo możesz ich oślepić lub podpalić!"},
+                new JClass (198, JTemplate.BasicItemStackable)
+            ),
         };
 
         // filler

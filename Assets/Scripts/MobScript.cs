@@ -22,7 +22,7 @@ public class MobScript : MonoBehaviour {
     public float AttackCooldown = 1f;
     public string AttackType = "";
     public JClass ItemHeld;
-    public float[] DetectionRange;
+    public float[] DetectionRange; // detection range, give up chase range
     public float[] MovementSpeed;
     public GameObject MoveDir;
     // Buffs
@@ -730,7 +730,7 @@ public class MobScript : MonoBehaviour {
                 ClassOfMob = "Liquidator";
                 MobHealth = new float[] { 50f, 50f };
                 MovementSpeed = new float[] { 5f, 10f };
-                DetectionRange = new float[] { 75f, 75f, 25f };
+                DetectionRange = new float[] { 50f, 75f, 25f };
                 WhichSubModels = "Liquidator";
                 int PickWeapon4 = Random.Range(1, 11);
                 switch(PickWeapon4){

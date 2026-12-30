@@ -151,13 +151,16 @@ public class EffectScript : MonoBehaviour {
                 BullethitMetal.GetComponent<AudioSource>().pitch = Random.Range(0.75f, 1f);
                 Lifetime = 5f;
                 break;
-            case "Swing": case "Spit": case "Chainsaw": case "Arrow": case "Suppressor": case "GrenadeLauncher": case "LightningBolt": case "FlameThrower": case "WaterGun": case "FireExtinguisher":
+            case "Swing": case "Spit": case "Chainsaw": case "Arrow": case "Suppressor": case "GrenadeLauncher": case "LightningBolt": case "FlameThrower": case "WaterGun": case "FireExtinguisher": case "Firework":
                 JustSoundsClip = EffectName;
                 if (EffectName == "Surpressor" || EffectName == "WaterGun") {
                     BulletCase.SetActive(true);
                     BulletDelay = Lifetime;
                 } else if (EffectName == "Swing"){
                     JustSoundsClip = "Swing" + (int)Random.Range(1f, 3.9f);
+                    JustSound.pitch = Random.Range(0.75f, 1f);
+                } else if (EffectName == "Firework") {
+                    JustSoundsClip = "Firework_Fire" + (int)Random.Range(1f, 2.9f);
                     JustSound.pitch = Random.Range(0.75f, 1f);
                 }
                 Lifetime = 5f;
